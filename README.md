@@ -4,6 +4,8 @@ This repository contains computer-assisted proofs of four sharp spectral bounds 
 
 Each case pairs a written proof with executable checks. The papers explain why the finite calculations suffice. The verifiers check the constructions and certificates with exact arithmetic. Numerical optimization, linear programming (LP) and sum-of-squares (SOS) relaxations helped find the certificates.
 
+A companion paper, expected to appear on arXiv soon, will link to this repository.
+
 ## Locally PSD spectra
 
 A real symmetric matrix is $d$-locally PSD if every principal submatrix of order at most $d$ is positive semidefinite. Let $t_{n,d,k}$ be the smallest real $t$ for which a $d$-locally PSD matrix has spectrum consisting of $n-k$ copies of $1$ and $k$ copies of $t$. For each case below, the feasible values are exactly $t\geq t_{n,d,k}$.
@@ -40,6 +42,12 @@ For **seven columns**, linear and polynomial certificates exclude 602 of 604 cla
 ## Why Plücker coordinates appear
 
 Both problems can be expressed using a rank-$k$ orthogonal projection $P=U^\top U$. The spectral problem studies principal blocks of $I+(t-1)P$, while GTZ asks for a principal block of $P$ with a large least eigenvalue. The maximal minors $p_I=\det U_I$ are Plücker coordinates. Their squares turn determinant tests into linear inequalities, and polynomial relations among the signed minors impose additional constraints.
+
+## Human and AI contributions
+
+The Plücker coordinate formulation of both problems is joint work by Jose Acevedo, Grigoriy Blekherman, Sebastian Debus, Seokbin Lee, and Cordian Riener. Seokbin Lee, the fourth author, used ChatGPT 6.2 and ChatGPT 6.3 Astra to find infeasibility certificates for all six cases. This repository reflects that collaboration between humans and AI.
+
+Lee also used ChatGPT 6.3 Astra to organize the repository and draft this README, then made minor edits to the draft.
 
 ## Running the verifiers
 
