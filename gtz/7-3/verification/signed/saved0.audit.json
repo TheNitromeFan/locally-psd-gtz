@@ -1,0 +1,28 @@
+{
+  "roots": 20204,
+  "nodes": 1615320,
+  "splits": 797558,
+  "retained": 214,
+  "order": 0,
+  "gram": 393,
+  "local": 100,
+  "lp": 816824,
+  "direct": 211,
+  "interval": 20,
+  "weights": 66416928,
+  "seconds": 1016.1705000000001,
+  "from": 0,
+  "to": 20204,
+  "status": "PASS",
+  "version": 2,
+  "branch": 0,
+  "replay": "independent",
+  "mode": "contiguous_shards",
+  "reports": [
+    "saved0.0-8192.json",
+    "saved0.8192-14336.json",
+    "saved0.14336-16384.json",
+    "saved0.16384-18432.json",
+    "saved0.18432-20204.json"
+  ]
+}

@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.97in,bottom=0.94in,left=1in,right=1in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{09685F}
+
+\usepackage[hidelinks]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\pv}{\mathcal P}
+\newcommand{\gtz}{\mathrm{GTZ}(7,3)}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\smcode}[1]{{\small\texttt{#1}}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\bfseries #1.}\enspace}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\makeatletter
+\def\ps@gtz{\def\@oddhead{\vbox{\hbox to\textwidth{\small Real GTZ \enspace / \enspace Seven rows and three columns\hfil Verification report}\vskip4pt\hrule height.35pt}}\def\@oddfoot{\hfil\thepage\hfil}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{gtz}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em}
+\linespread{1.13}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\emergencystretch 1em
+\raggedbottom
+
+\hypersetup{pdftitle={The GTZ conjecture for seven rows and three columns}}
+\begin{document}
+\thispagestyle{empty}
+\begingroup
+\color{ink}
+{\color{teal}\hrule height 1.2pt}
+\vspace{9pt}
+{\small\bfseries REAL GRASSMANNIAN \quad / \quad $\mathrm{Gr}(3,7)$
+\hfill 12 DECEMBER 2026\par}
+\vspace{30pt}
+{\Huge\bfseries The GTZ conjecture for seven rows\par}
+\vspace{7pt}
+{\LARGE Signed and squared Pl\"ucker coordinates\par}
+\vspace{16pt}
+{\large Every real $7\times3$ matrix with orthonormal columns has a
+three-row submatrix with smallest singular value at least $1/\sqrt7$.
+The construction in Section~1 attains this bound.\par}
+\vspace{18pt}
+{\color{teal}\hrule height .5pt}
+\vspace{12pt}
+{\large\bfseries\color{teal} The two remaining families\par}
+The first certificates exclude $602$ of the $604$ classes of marked
+families up to permutation. A maximum-volume pivot divides the two
+remaining families into three charts. The table counts the input boxes
+in each chart and those left unresolved after the final pass.
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Marked triples & Shared pivot rows & Input boxes & Unresolved\\
+\midrule
+None & --- & 625,035 & \textbf{0}\\
+One  & One & 299,364 & \textbf{0}\\
+One  & Zero & 581,283 & \textbf{0}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The inputs are closed boxes in real coordinates. Further subdivision
+gives $4{,}230{,}801$ final leaves. An exact test excludes each one.
+
+\vspace{12pt}
+{\large\bfseries\color{teal} How the proof works\par}
+Squaring the minors turns spectral tests into linear inequalities.
+Retaining their signs lets the verifier use determinant identities to
+constrain the squares. Numerical optimization proposes multipliers for
+the linear programs. Integer arithmetic verifies each contradiction,
+and local polynomial estimates handle neighborhoods of known
+equality frames.
+\vfill
+{\color{teal}\hrule height .5pt}
+\vspace{8pt}
+{\small Goreinov, Tyrtyshnikov and Zamarashkin\hfill
+\textbf{Computer-assisted proof}\par}
+\endgroup
+\clearpage
+\section{Sharp bound and squared minors}
+\textbf{Theorem.}
+For a real matrix $U$ with seven rows and three orthonormal columns,
+write $P=UU^\T$. Then
+\[
+ \boxed{\displaystyle
+ \beta_{7,3}=\min_{U^\T U=I_3}\ \max_{|B|=3}
+          \lambda_{\min}(P[B])=\frac17 .}
+\]
+The maximum is over all $35$ sets of three row indices.
+Since $P[B]=U_BU_B^\T$, a selected block has smallest singular value
+at least $1/\sqrt 7$, or equivalently inverse operator norm at most
+$\sqrt 7$. The proof of the lower bound uses a finite computation.
+
+\topic{A frame attaining the bound}
+Let $m=(2,2,2,1)$ and $z_i=\sqrt{(1-m_i/7)/3}$ for $1\le i\le4$.
+Then $\|z\|=1$. Choose the columns of $V\in\R^{4\times3}$ to be an
+orthonormal basis of $z^\perp$. For each $i$, include $m_i$ copies of
+$V_i/\sqrt{m_i}$ as rows of $U$. This preserves the column Gram matrix.
+Two equal selected rows force the least eigenvalue to vanish.
+For three distinct types $R$, conjugating $P[B]-I_3/7$ by the diagonal
+matrix of the corresponding $\sqrt{m_i}$ gives
+\[
+ D_R-z_Rz_R^\T,\qquad D_R=\diag(1-m_i/7)_{i\in R}.
+\]
+It is positive semidefinite and singular because
+$z_R^\T D_R^{-1}z_R=1$. Thus every selection of three distinct types
+has least eigenvalue exactly $1/7$.
+
+\topic{The strict counterexample}
+Assume every least eigenvalue is below $1/7$. This open condition
+survives small perturbations within the real Stiefel manifold. We may
+assume every three-row minor of $U$ and every principal minor of
+$P-I_7/7$ is nonzero. Each excluded equation defines a proper analytic
+zero set, as seen by testing a suitable coordinate three-plane.
+The manifold is connected, so their finite union has empty interior.
+
+\topic{Linear spectral tests}
+For any full-rank matrix $Y$ spanning the same plane, set
+$p_I=\det Y_I$, $q_I=p_I^2$, $G=Y^\T Y$ and $N=\det G=\sum_I q_I>0$.
+Then $P=YG^{-1}Y^\T$. Cauchy--Binet and the determinant lemma give,
+for every set $B$,
+\begin{equation}\label{eq:gen}
+ N\det(I+tP[B])=\det(G+tY_B^\T Y_B)
+       =\sum_{|I|=3}(1+t)^{|I\cap B|}q_I .
+\end{equation}
+At $t=-7$ the right side is $h_B=\sum_I(-6)^{|I\cap B|}q_I$.
+The substitution $q_I=p_I^2$ makes this test linear. Section~4
+explains how to retain the restrictions linking different minors.
+
+\topic{Notation}
+For an orthonormal frame the signed Pl\"ucker coordinates are
+$\det U_I$ and their squares sum to one. Changing the basis of the
+plane by $Y=UR$ multiplies every square and $N$ by $\det(R)^2$.
+Thus $q_I/N$ is the normalized squared coordinate in every chart.
+
+\sect{The two families left by the finite reduction}
+Write $u_i$ for row $i$ as a column vector, $d_i=\|u_i\|^2$ and
+$B_S=\sum_{i\in S}u_iu_i^\T$. For triples $S$, $B_S$ and $P[S]$
+have the same eigenvalues. We explain the inputs to the enumeration
+in the supporting papers.
+
+\topic{Leverage bounds}
+A strict counterexample has $1/7<d_i<5/7$.
+Indeed, if $d_i\le1/7$, the other six rows have column Gram matrix
+$H\succeq(6/7)I_3$. Apply the verified six-row bound $1/6$ after
+multiplying those rows by $H^{-1/2}$. Undoing this change gives a
+selection with column Gram matrix at least $H/6\succeq I_3/7$.
+
+For the upper bound, rotate a row with $d=d_i\ge5/7$ to
+$(\sqrt d,0,0)$ and write the remaining rows as $(b_j,v_j^\T)$.
+The $v_j$ form a rank-two isometry. Set $\gamma=1/(7d-1)$.
+The weights $w_j=1/7+2\gamma b_j^2$ sum to
+$6/7+2\gamma(1-d)\le1$. Weighted rank-two selection
+(proved in the six-row report, Section~5) gives two rows $T$ with
+$V_TV_T^\T\succeq\diag(w_j)_{j\in T}$. Adjoining row $i$ gives a good
+triple by the Schur complement, since
+$2\diag(b_j^2)_{j\in T}\succeq b_T b_T^\T$.
+
+For clarity, the rank-two input follows by writing
+$I_2=\sum w_j a_j a_j^\T$ with $a_j=v_j/\sqrt{w_j}$. A dependence
+of more than three nonzero summands lets one decrease the support
+while maintaining the identity and a weight sum at most one. Use the
+sign of the dependence with nonpositive coefficient sum and stop at
+the first zero weight. On at most three rows the result follows from
+orthogonality or weighted complement duality with rank one.
+Undoing the row scalings transfers the selected pair back to $V$.
+
+\topic{Signs and intersections}
+Every triple has largest eigenvalue above $3/7$. Otherwise the
+complementary four rows have Gram matrix at least $4I_3/7$.
+After whitening, their projection is $I_4-zz^\T$ for a unit vector $z$.
+Omit an index maximizing $z_i^2$. The remaining triple has least
+eigenvalue at least $1/4$ after whitening and $1/7$ before.
+
+Mark $S$ if the middle eigenvalue is below $1/7$. There are two
+negative eigenvalues of $7B_S-I_3$ for a marked triple and one for
+an unmarked triple. Thus $h_S<0$ on marked triples and $h_S>0$
+elsewhere. If two marked triples were disjoint, their two-dimensional
+low eigenspaces would share a unit vector. The sum of their two
+Gram matrices would have a Rayleigh quotient below $2/7$, whereas
+it equals $I_3-u_i u_i^\T\succeq(2/7)I_3$ for the remaining row $i$.
+
+\topic{Exhaustion up to permutation}
+The initial verification counts the $1{,}278{,}686$ intersecting
+families and checks a partition into $604$ orbits under the $5040$
+permutations. Rational linear contradictions exclude $568$ orbits.
+Positive polynomial identities modulo the Pl\"ucker ideal exclude $24$
+more, and the follow-up identities and transfers exclude another $10$.
+The only remaining masks are $0$ and $1$, representing the empty
+family and a singleton. The repository includes these preceding proofs,
+their analytic hypotheses and all four groups of finite checks.
+
+\sect{Three maximum-volume charts}
+Choose $J$ maximizing $|\det U_J|$ and take $Y=UU_J^{-1}$ with the
+pivot rows in increasing order. These three rows form $I_3$.
+The other four form a matrix $X$. Here $p_J=q_J=1$,
+$|p_I|\le1$ and $G=I_3+X^\T X$. Every entry of $X$ is, up to sign,
+a one-row exchange minor, hence belongs to $[-1,1]$. In particular,
+\begin{equation}\label{eq:pivot}
+ P[J]=G^{-1},\qquad
+ \lambda_{\max}(X^\T X)>6,\qquad \|X\|_F^2>6 .
+\end{equation}
+The last two inequalities follow from failure at the pivot itself.
+
+\topic{A marked triple meets the pivot in at most one row}
+For a triple $A$, the matrix
+$K_A=7Y_A^\T Y_A-G$ is congruent to $7B_A-I_3$.
+If $A=J$, this is $6I_3-X^\T X$. Its negative eigenspace has
+dimension at most one since $\tr(X^\T X)\le12$.
+
+If two rows are shared, permute columns so that these rows are
+$e_1^\T,e_2^\T$. Let $a$ be the first two entries of the new row
+and $b_1,b_2,b_3$ the first two entries of the other free rows,
+viewed as columns. The restriction of $K_A$ to those coordinates is
+\[
+ 6aa^\T+\sum_{i=1}^3(2I_2-b_i b_i^\T)\succeq0,
+\]
+since $\|b_i\|^2\le2$. This rules out a two-dimensional negative
+subspace. Both cases contradict the marked inertia.
+
+\topic{Chambers used in the computation}
+Labels start at zero. Concatenated digits denote row sets in order.
+When present, the marked triple is $012$. The entries $x_0,\ldots,x_{11}$
+are those of $X$ in row-major order. Signs make the first row and
+first column nonnegative in each chamber.
+\begin{center}\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+ID & Family & $J$ & Free rows & Further conditions\\
+\midrule
+0 & Empty & 012 & 3456 & $x_0\ge |x_j|\ (\forall j),\ x_1\ge x_2,\ x_3\ge x_6\ge x_9$\\
+1 & Singleton & 234 & 0156 & $x_0\ge x_3,\ x_6\ge x_9,\ x_1\ge x_2$\\
+2 & Singleton & 345 & 0126 & $x_0\ge |x_j|\ (j<9),\ x_1\ge x_2,\ x_3\ge x_6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In charts 0 and 2 move a largest absolute entry of the indicated
+rectangle to the first position, fix signs and sort the allowed
+remaining rows and columns. In chart 1 first sort the two row pairs
+by absolute first-column entries, fix signs and sort the two unmarked
+columns. These operations preserve pivot and marking roles. Ties are
+allowed. The initial cover for chart 0 uses pivot $345$ and free rows
+$0126$. Mapping these lists in order to $012$ and $3456$ leaves $X$
+unchanged.
+
+These symmetries act directly on a frame. Changing a pivot row sign
+changes the corresponding column sign of $X$ when the pivot is
+renormalized. Each free row sign can be chosen independently.
+Permuting pivot rows has the analogous effect on columns. Every
+operation preserves the spectra of corresponding compressions.
+
+\sect{An LP in signed and squared Pl\"ucker coordinates}
+For a fixed box in $X$ we construct a polytope containing the data of
+every possible strict counterexample in that box. Each point has $35$
+signed coordinates $p_I$ and $35$ nonnegative coordinates $q_I$.
+It suffices to disprove feasibility in this larger set. Passing an LP
+test by itself would establish neither the signs nor decomposability.
+
+\topic{Why the squares alone lose information}
+Take $q_I=1/35$ for all triples in unit normalization. Then
+$h_B=(4-18\cdot6+12\cdot36-216)/35=112/35>0$ for every triple.
+This passes the empty-family determinant signs. Yet the real relation
+\[
+ p_{012}p_{034}-p_{013}p_{024}+p_{014}p_{023}=0
+\]
+would sum three terms of absolute value $1/35$ to zero, which is
+impossible. This example motivates keeping both sets of variables.
+
+\topic{Spectral rows}
+Keep $h_B\ge0$ for unmarked $B$ and $-h_A\ge0$
+for the marked triple, when present. In the original unit normalization
+$L_3(B)=\det(7P[B]-I_3)$, so $h_B=-N L_3(B)$. For a marked triple add
+\[
+ -N e_2(7P[A]-I_3)
+   =\sum_{|I|=3}(-3,11,-24,-108)_{|A\cap I|}\,q_I\ \ge0 ,
+\]
+with the coefficient tuple indexed from zero. Indeed the shifted
+eigenvalues have the form $-a,-b,c$ with $0<a,b\le1$ and $c>2$.
+Then $e_2=ab-c(a+b)<0$. The coefficients follow by expanding
+\eqref{eq:gen}. The LP uses weak inequalities throughout.
+
+\topic{Determinant identities}
+For a two- or three-row exchange $p_j$,
+expand its determinant along a free row $a$. If $Y_j^{(a,c)}$ replaces
+that row by $e_c^\T$ in its original position, then
+\[
+ p_j=\sum_c x_{ac}\det Y_j^{(a,c)}
+      =\sum_{i,k}s_{ik}p_i p_k,\qquad s_{ik}\in\{-1,1\}.
+\]
+In this formula $x_{ac}$ denotes an entry of $X$. Every nonzero
+summand becomes a product of two signed minors after sorting the
+row indices. For example a two-row exchange gives, up to orientation,
+$x_{a1}x_{b2}-x_{a2}x_{b1}$. Deduplication leaves $18$ identities with
+two terms and $12$ with three. The independent evaluator constructs all
+$35$ determinant polynomials and confirms the identities symbolically.
+
+\topic{Interval initialization}
+The chart scale is $S=2^{16}$. The
+pivot is fixed to one, one-row minors come directly from $X$, and the
+other signed minors start in $[-1,1]$. Evaluate the two-term identities
+by interval products and sums and intersect their bounds with the
+target intervals. Then do the same for all three-term identities.
+Round endpoints outwards on the scale $T=2^{24}$. Squaring the
+resulting intervals and again rounding outwards gives bounds on $q$,
+using zero as the minimum if the interval crosses zero.
+An empty intersection excludes the box. In all other cases the
+coordinates are continuous throughout the enclosures.
+
+\sect{An exact contradiction from affine bounds}
+\topic{Secants and tangents}
+For $p\in[l,h]$ and $q=p^2$, impose
+\[
+ (l+h)p-lh-q\ge0,\qquad q-2tp+t^2\ge0 .
+\]
+The first row is $(p-l)(h-p)\ge0$. The second is $(p-t)^2\ge0$,
+used at $l,h$ and a grid midpoint. All three choices are valid even
+for degenerate intervals.
+
+\topic{Bilinear bounds}
+For $x\in[l,h]$, $y\in[L,H]$, one has
+\[
+ xy\le ay+bx-ab\qquad
+   \text{for }(a,b)\in\{(l,H),(h,L)\}.
+\]
+The inequality reverses at $(l,L),(h,H)$, by the sign of $(x-a)(y-b)$.
+For each $\epsilon=\pm1$, substitute termwise upper bounds into
+$\epsilon(\sum s_{ik}p_ip_k-p_j)=0$, using lower planes on products
+with negative coefficient. This makes an affine expression
+nonnegative. Use every such combination of planes, along with the
+order conditions from Section~3.
+
+\topic{Certificate}
+For a variable $z$ with integer endpoint numerators
+$l,h$ on scale $T$, substitute
+$z=(l+h+(h-l)u)/(2T)$, $-1\le u\le1$.
+Multiplication by $2T^2$ makes each row integral, say
+$c_r+a_r^\T u\ge0$ in vector notation. Given nonnegative integer
+multipliers $w_r$, a contradiction follows from
+\begin{equation}\label{eq:negative}
+ \boxed{\displaystyle
+ \sum_r w_r c_r+\sum_j\left|\sum_r w_r a_{rj}\right|<0 .}
+\end{equation}
+In fact the left side maximizes the combined row over the entire
+unit box. Feasibility would force this maximum to be nonnegative.
+Rows valid throughout the box can be dropped. A single row suffices
+when its own maximum is negative.
+
+\topic{Arithmetic}
+Floating-point cyclic projections propose the weights.
+The independent program builds the rows again and evaluates
+\eqref{eq:negative} using integers. The determinant row has coefficient
+sum in absolute value $216+12\cdot36+18\cdot6+4=760$ before scaling.
+Each signed variable contributes at most $2T$ times its coefficient
+to the unscaled numerator norm, since $|l+h|+|h-l|\le2T$. Thus the
+scaled row norm is at most $1520T^2<2^{59}$. The shorter square,
+bilinear and order rows also fit. More conservatively, each stored row
+has at most $36$ signed 64-bit terms including the constant. With
+at most $640$ weights of size at most $2^{40}$, the total absolute sum
+is below $640\cdot36\cdot 2^{103}<2^{118}$. Signed 128-bit arithmetic
+suffices even before cancellation.
+\sect{Inequalities for the initial covers}
+The signed computation starts from smaller boxes obtained by interval
+subdivision of the three whole chambers. We give the derivations behind
+the initial linear rows. All inequalities can be weakened to include
+equality for interval arithmetic.
+
+\topic{Trace and pair tests}
+Equation~\eqref{eq:gen} yields
+$N e_j(P[S])=\sum_I\binom{|I\cap S|}{j}q_I$. We use the leverage
+bounds of Section~2 and, for triples $S$ and pairs $D$, the inequalities
+\[
+ \frac9{14}<\tr B_S<\frac{15}7,\qquad
+ 35a-98b>8,\quad a=\tr P[D],\quad b=\det P[D].
+\]
+The upper trace bound follows from one low eigenvalue. If
+$s=\tr B_S\le9/14$, then $H=(6/7)I_3-B_S\succ0$. Convexity gives
+$\tr H^{-1}\le 2/(6/7)+1/(6/7-s)\le7$ by concentrating the trace in
+one eigenvalue. The four other rows have Gram sum $H+I_3/7$.
+Thus $\sum_{i\notin S}u_i^\T H^{-1}u_i\le4$. Removing a row whose
+summand is at most one leaves three rows with Gram matrix at least
+$I_3/7$, a contradiction.
+
+If $35a-98b\le8$, then
+$b-a/7+1/49\ge(21a-6)/98>0$ and $a>2/7$, so
+$P[D]-I_2/7\succ0$. Interlacing makes all five triples containing
+$D$ unmarked. Yet summing \eqref{eq:gen} at $t=-7$ gives
+$\sum_{S\supset D,\,|S|=3} h_S/N=70a-196b-16\le0$.
+
+\topic{Spectral boxes}
+Write the three eigenvalues in increasing order.
+An unmarked triple has them in
+$[0,1/7]\times[1/7,6/7]\times[3/7,1]$.
+The upper bound on the middle eigenvalue follows because the
+complement contains an unmarked triple, so its Gram sum has middle
+eigenvalue above $1/7$. For a triple disjoint from the marked $A$ the
+top eigenvalue exceeds $6/7$. Use a low direction of $B_A$
+perpendicular to the single remaining row.
+
+A marked $A$ has two eigenvalues in $[0,1/7]$ and the third above
+$13/21$. To see this, sum $h_S$ over the four triples disjoint from
+$A$. The sum is positive with coefficients $(-108,60,-17,4)$ by overlap
+with $A$. Dividing by $N$, each overlap mass of order $r$ is the
+coefficient of $z^r$ in
+$\prod_{i=1}^3(1-\lambda_i+\lambda_i z)$ by \eqref{eq:gen}.
+The sum is therefore separately affine. Its maximum on
+$[0,1/7]^2\times[0,13/21]$ is zero by evaluation at the eight corners.
+The auxiliary row checker uses the same corner test on every spectral
+row in the initial covers.
+
+For example, put $A_r(S)=\sum_{|I\cap S|=r}q_I$.
+The overlap row $-129 A_0+144 A_1-24 A_2+4 A_3\ge0$ for an
+unmarked $S$ is checked simply by substituting the four coefficients
+of the product at each of its eight spectral corners. Every interior
+value is a convex combination of those corner values.
+
+\sect{Marked exchanges and interval propagation}
+\topic{Further rows for the singleton}
+If $A$ is marked,
+$\tr B_A<9/7$. For a pair $D\subset A$, interlacing and
+$\tr P[D]>2/7$ give $\det(P[D]-I_2/7)<0$ and $\tr P[D]<8/7$.
+A disjoint triple has trace above $1$ by subtracting the marked
+trace and the remaining leverage from $3$.
+
+Put $C=A^c$. Take two indices $a,b\in A$ and $c\in C$.
+Temporarily use $abc$ as an invertible pivot, placing the pair first.
+Write $v$ for the first two coordinates of the third marked row and
+$w_\ell$ for those of each $\ell\in C\setminus\{c\}$, as columns.
+The two-dimensional restriction
+$6(I_2+vv^\T)-\sum_\ell w_\ell w_\ell^\T$ has a negative direction.
+Consequently $\sum_\ell\|w_\ell\|^2>6$. Taking the trace after
+whitening by $I_2+vv^\T$ also gives
+\[
+ \sum_\ell\bigl(\|w_\ell\|^2+\det(v,w_\ell)^2\bigr)
+      >6(1+\|v\|^2).
+\]
+Cramer's rule translates these into twelve pair inequalities and
+four inequalities indexed by $c$. For example the first becomes
+$\sum_\ell(q_{ac\ell}+q_{bc\ell})>6q_{abc}$.
+For the second, multiplying by $q_{abc}$ makes each
+$\det(v,w_\ell)^2$ the remaining squared exchange minor. The result is
+\[
+ \sum_{i\in A,\,\ell\in C\setminus\{c\}}q_{ic\ell}
+    >6\sum_{\{a,b\}\subset A}q_{abc},\qquad c\in C.
+\]
+For each $c\in A$ use $A$ as pivot and restrict to its other axes.
+This gives three more rows
+$\sum_{i\in A\setminus\{c\},\,\ell\in C} q_{ic\ell}>6q_A$.
+Here subscripts on squares are unordered.
+
+\topic{Checking the coefficient lists}
+With the pivot bounds of
+Section~3, chart 0 uses $106$ structural and $175$ spectral rows.
+Each singleton chart uses $169$ structural and $187$ spectral rows.
+Chart 1 also includes $16$ nonnegative rational combinations.
+The auxiliary script checks all the coefficients and all four copies
+of the combinations directly against the archived tables.
+
+\topic{Tightening the box}
+For a necessary row $\sum_i a_i q_i\ge0$,
+let $M$ be its maximum on the current intervals. Reject if $M<0$.
+Otherwise each $q_i$ with $a_i\ne0$ must be within $M/|a_i|$ of its
+maximizing endpoint. One can transfer this information to absolute
+minor bounds by square roots. Preserve all allowed signs. For a
+two-row minor $\delta=ad-bc$, one may intersect the range of $a$ with
+$(\delta+bc)/d$ if the denominator excludes zero. All roundings enclose
+the true intervals. The integer replay checks the recorded restrictions,
+including their order of application.
+
+\sect{Gram tests and coverage of the three charts}
+\topic{Pivot bounds}
+Inequality~\eqref{eq:pivot} permits rejection when
+either $X^\T X$ or $XX^\T$ has maximum absolute row sum at most six.
+The trace condition can tighten fixed-sign entries using
+$x_i^2>6-\sum_{j\ne i}\max x_j^2$, with each maximum taken over its
+current interval.
+
+Some initial tests show directly that $6I_3-X^\T X\succeq0$.
+Let $[L_{ij},U_{ij}]$ enclose each entry of this symmetric matrix.
+A lower bound on its quadratic form at $z$ is given by the form
+on $|z|$ with diagonal $L_{ii}$ and off-diagonals
+$-\max(|L_{ij}|,|U_{ij}|)$. Another lower bound acts on $z$ with
+off-diagonal midpoints and diagonal $L_{ii}$ reduced by the sum of
+the off-diagonal radii in row $i$. This uses
+$2|z_i z_j|\le z_i^2+z_j^2$. Nonnegativity of every principal
+minor certifies positive semidefiniteness.
+
+\topic{Marked inertia}
+In both singleton charts put
+\[
+ K_A=7Y_A^\T Y_A-G=\begin{pmatrix}k&v^\T\\v&D\end{pmatrix}.
+\]
+In chart 1, $k=6+6x_0^2+6x_3^2-x_6^2-x_9^2\ge4$.
+In chart 2 the last row of $X$ has squared norm at most $3$.
+The first nine entries therefore have sum of squares above $3$,
+so $x_0^2>1/3$ and $k\ge6x_0^2-1-x_9^2>0$. This justifies starting
+$x_0$ at $37837/65536$, rounding $1/\sqrt3$ down.
+
+Since $K_A$ has two negative eigenvalues, its Schur complement gives
+$vv^\T-kD\succeq0$. A negative interval upper bound on
+$(w^\T v)^2-k(w^\T D w)$ for any fixed $w$ rejects the entire box.
+The product uses the full interval for $k$. A uniformly positive
+definite two-dimensional restriction also gives a contradiction.
+
+\topic{From chambers to signed inputs}
+Start the six first-row and
+first-column coordinates in $[0,1]$, the others in $[-1,1]$, and
+apply the stated chamber restrictions. The initial passes in charts
+0 and 2 each visit one million nodes. In chart 1 the first two passes
+visit $623{,}291$ and $260{,}872$ nodes. The next pass processes
+$231{,}597$ of $238{,}510$ roots, leaving $6{,}913$ untouched roots
+followed by $292{,}386$ children. Processing those untouched roots
+gives $6{,}978$ further children. Joining these lists in order gives
+$299{,}364$ boxes. The checker verifies the partition and each transfer.
+
+At each stage, a split must keep both children. A box that reaches
+a computational limit is retained. The bound for a deleted box must
+hold on its full contracted interval. Thus the amount of computation
+spent on any individual box cannot invalidate the enclosure.
+
+\sect{Local certificates at equality}
+The strict support test can fail on boxes containing an attaining
+frame. We handle these boxes by local determinant inequalities.
+For each certified center use a local frame $Y(x)=D(R_0+E(x))$
+with fixed invertible pivot rows and twelve variable entries in $E$.
+Here $D^2$ and $R_0$ are rational. Let $P(x)$ be the projection onto
+the column space. For each active triple $B$, meaning one whose
+least eigenvalue at the center equals $1/7$, set
+\[
+ f_B(x)=343\det(Y(x)^\T Y(x))\det(P(x)[B]-I_3/7).
+\]
+This is $-h_B$ in the local frame by \eqref{eq:gen}. Changing frame
+multiplies this expression by a positive squared determinant. Squaring
+the minors cancels the radicals from $D$, so its coefficients are rational.
+
+\topic{A strict sign away from the center}
+For each coordinate $i$
+and sign $\eta=\pm1$, the local checker verifies an exact identity
+\[
+ H_{i,\eta}(x)=\sum_B w_{i,\eta,B} f_B(x)
+         =\eta x_i+R_{i,\eta}(x),\qquad w_{i,\eta,B}\ge0.
+\]
+Let $K_{i,\eta,d}$ be the sum of absolute degree-$d$ coefficients
+of the combined remainder after cancellation. At the certified radius
+$\rho_*$ all $24$ sums $\sum_{d=2}^6 K_{i,\eta,d}\rho_*^{d-1}$
+are strictly below one. For $0<\rho=\|x\|_\infty\le\rho_*$ choose
+$\eta x_i=\rho$. Then $H_{i,\eta}>0$, so some active $f_B>0$.
+
+To recover the least eigenvalue, let $g>0$ bound the two larger
+shifted eigenvalues of every active triple from below at the center.
+Use $\sigma\le\sigma_{\min}(Y(0))$ and
+$\|Y(x)-Y(0)\|_2\le\delta<\sigma$. The two projection gaps give
+\[
+ \|P(x)-P(0)\|_2\le\delta\bigl((\sigma-\delta)^{-1}+\sigma^{-1}\bigr)<g.
+\]
+The first bound follows by writing
+$(I-P(0))P(x)=(I-P(0))(Y(x)-Y(0))Y(x)^+$ and reversing the roles.
+The second is checked with rational constants. The two larger shifted
+eigenvalues stay positive, so the positive determinant forces the
+smallest to be positive too. At the center the target holds directly.
+
+\topic{Whole-box inclusion}
+In chart 0 we use $20$ centers of radius $1/256$, $12$ of radius
+$1/128$ and $13$ of radius $1/64$. Chart 2 uses four centers of radius
+$1/64$. The radii are entrywise in $X$.
+The checker compares both endpoints against signed square roots by
+exact sign and square tests. Only containment of the entire box allows
+this exit. The proof needs no classification of all equality points.
+\sect{Coverage and conclusion}
+Every initial or signed tree starts from a closed real box. A valid
+contraction preserves all possible counterexamples. A split replaces
+the parent by two closed subboxes with a shared face. Thus induction
+on the recorded tree covers all admissible points by its rejected and
+retained leaves, including points on every split boundary.
+
+The three initial covers visit $3{,}122{,}673$ nodes and supply
+$1{,}505{,}682$ starting boxes. The following table counts only the
+subsequent signed LP passes. Each retained box becomes exactly one
+input of the next pass in its chart.
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Chart & Pass & Inputs & Nodes visited & Retained\\
+\midrule
+0\quad Empty & 1 & 625,035 & 1,411,725 & 23,236\\
+ & 2 & 23,236 & 1,796,836 & 238\\
+ & 3 & 238 & 43,964 & 0\\
+\midrule
+1\quad One shared row & 1 & 299,364 & 945,418 & 0\\
+\midrule
+2\quad Disjoint & 1 & 581,283 & 1,545,977 & 22,577\\
+ & 2 & 22,577 & 1,257,549 & 8\\
+ & 3 & 8 & 510 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Reconciliation}
+There are $7{,}001{,}979$ signed node visits, including
+$46{,}059$ retained leaves visited again as roots. Joining across
+passes gives $2{,}725{,}119$ splits and
+$1{,}505{,}682+2{,}725{,}119=4{,}230{,}801$ final leaves.
+The exact rejection counts agree with this identity.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Chart & Gram & Local & Interval & Single row & LP combination\\
+\midrule
+0 & 101,489 & 140 & 4,683 & 1,763 & 1,818,968\\
+1 & 1,454 & 0 & 10 & 77 & 620,850\\
+2 & 5,184 & 14 & 4,163 & 196 & 1,671,810\\
+\midrule
+Total & 108,127 & 154 & 8,856 & 2,036 & 4,111,628\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Conclusion}
+No retained box remains. The three charts exclude
+both remaining marked families, completing the $604$ cases of the
+finite reduction. A nongeneric strict counterexample would imply a
+generic one by openness. Therefore every real isometry admits a triple
+with least eigenvalue at least $1/7$. The frame in Section~1 proves
+sharpness, so $\boxed{\beta_{7,3}=1/7}$.
+
+\sect{Worked example from the empty family}
+Here is a short, independently checkable certificate for one actual
+box. It illustrates the role of the signed coordinates in Section~5.
+Take input $115$ (numbering from zero) of the first signed pass in
+chart 0. The record has identifier $1000115$ and depth $23$.
+Its matrix satisfies the entrywise bounds
+\[
+ \frac14\begin{pmatrix}
+ 3&3&3\\3&-1&0\\0&2&-4\\0&2&0
+ \end{pmatrix}\ \le X\le\
+ \frac14\begin{pmatrix}
+ 4&4&4\\4&0&1\\2&4&-2\\2&4&2
+ \end{pmatrix}.
+\]
+Initialize all $35$ minor intervals by Section~4. In particular,
+\[
+ p_{013}\in[3/4,1],\quad p_{015},p_{025}\in[-1,-1/2],\quad
+ p_{023}\in[-1,-3/4],\quad p_{035}\in[-1,-3/4].
+\]
+
+\topic{Six inequalities}
+Consider $H=6h_{012}+h_{026}$. Both
+spectral rows are nonnegative. Maximizing $H$ on the squared intervals
+alone gives $62027/256$, which is inconclusive. Let $S_I$ denote the
+nonnegative secant $(l_I+h_I')p_I-l_Ih_I'-q_I$ for a signed interval
+$[l_I,h_I']$. The pivot is $012$, and the two-row expansion gives
+$p_{035}=p_{013}p_{025}-p_{023}p_{015}$. Two upper planes give
+\[
+ \begin{aligned}
+ p_{013}p_{025}&\le 1+p_{025}-p_{013},\\
+ -p_{023}p_{015}&\le 3/8+p_{023}/2+3p_{015}/4.
+ \end{aligned}
+\]
+Subtract $p_{035}$ from the sum of the right sides to obtain a
+nonnegative affine row $M$.
+
+\topic{Collect the coefficients}
+Every feasible point would satisfy
+\[
+ H+216(S_{013}+S_{015}+S_{025})+432M\ge0.
+\]
+The constant is $216$. The signed part is
+$216(-p_{013}/4+p_{025}/2+p_{023}-2p_{035})$,
+whose maximum is $351/2$. For the squared part take the overlap
+coefficients of $H$, subtract $216$ at $013,015,025$ and maximize
+each term at its appropriate endpoint. The sum of the maxima is
+$-102037/256$. Consequently the entire expression is bounded above by
+\[
+ 216+\frac{351}{2}-\frac{102037}{256}
+     =-\frac{1813}{256}<0.
+\]
+The script \smcode{auxiliary/worked\_box.py} reads the box from the
+recorded \smcode{P4} leaf and derives all the bounds using rational
+arithmetic independently of the C++ reader.
+\sect{How to check the proof}
+The mathematical arguments above and in the supporting papers explain
+why the finite checks suffice. All paths on this page start in the
+\smcode{gtz/7-3} directory.
+
+\topic{Reproduction}
+Use Python 3.11 or newer and a C++17 compiler supporting signed
+128-bit integers. Keep assertions enabled. The verifier uses the
+six-row certificates in \smcode{../6-3/verification} as a shared input.
+Run
+\begin{center}
+\smcode{python -B -S verification/verify\_all.py --jobs 6}
+\end{center}
+The worker count affects scheduling only. To inspect the recorded
+results, input hashes, ordered transfers and worked example without
+regenerating the entire computation, replace \smcode{--jobs 6} with
+\smcode{--check-record}.
+
+\topic{Supporting papers}
+{\raggedright The six papers in \smcode{supplements} follow the proof in stages.
+Section~5 of \smcode{initial\_reduction.pdf} gives the seven-row
+reduction. Section~2 of \smcode{further\_exclusions.pdf} treats the
+next ten classes. The papers \smcode{conic\_boundary.pdf} and
+\smcode{local\_certificates.pdf} give the endpoint arguments and
+coordinate conversions. The marked exchanges and the partition of the
+queue are in \smcode{initial\_covers.pdf}. The independent arithmetic
+checks for the signed trees are in \smcode{signed\_verification.pdf}.\par}
+
+\topic{Verification files}
+The following paths are relative to \smcode{verification}.
+\begin{itemize}\raggedright
+\setlength{\itemsep}{3pt}
+\item \smcode{reduction} contains the finite enumeration and
+certificates excluding 602 classes. The \smcode{local} checks regenerate
+the seven neighborhood reports used to derive the 49 centers.
+\item The initial covers are in \smcode{empty}, \smcode{shared} and
+\smcode{disjoint}. The regenerated lists must match the three inputs
+in \smcode{frontiers} by SHA-256.
+\item \smcode{signed/forests.json} specifies the tree order. The C++
+reader checks every node. The independent evaluator in
+\smcode{independent/audit\_node\_fast.hpp} derives the determinants,
+rows and contraction bounds again. The verifier compares the transfers
+in order, byte for byte.
+\item \smcode{layout.json} maps the files to the paths encoded in the
+trees. The launcher assembles them in a temporary directory.
+The original verification record is in \smcode{records/replay.json}.
+\end{itemize}
+
+\topic{Numerical reproducibility}
+The trees store the projection stopping steps used to regenerate the
+multipliers. The recorded run checked $355{,}563{,}400$ nonzero integer
+weights. Differences in binary64 arithmetic may prevent a witness from
+being reproduced. In that event the reader fails. Only the exact
+integer inequality~\eqref{eq:negative} certifies an LP rejection.
+\end{document}

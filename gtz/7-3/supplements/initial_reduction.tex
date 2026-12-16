@@ -1,0 +1,651 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\ExactSOSCount}{24}
+\newcommand{\ExactConstantCount}{23}
+\newcommand{\ExactStrictCount}{1}
+\newcommand{\RemainingCount}{12}
+\title{The initial reduction for real GTZ$(7,3)$\\and its exact certificates}
+\author{}
+\date{30 November 2026}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\maketitle
+\noindent\textbf{Scope of this report.}
+The first reduction excludes $568$ of the $604$ permutation classes by
+rational linear identities and $24$ more by degree-four certificates.
+The follow-up report \emph{Exact progress on the remaining GTZ$(7,3)$ cases}
+excludes ten of the twelve classes left here.
+The main proof of GTZ$(7,3)$ completes the argument for the two remaining families.
+Statements about open cases below refer to the date of this report.
+\par\medskip
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Question and status}
+For a real $n\times k$ matrix $U$ with $U^{\mathsf T}U=I_k$, write
+\[
+ F_{n,k}(U)=\max_{S\in\binom{[n]}k}\lambda_{\min}(U_S^{\mathsf T}U_S),
+ \qquad \beta_{n,k}=\min_{U^{\mathsf T}U=I_k}F_{n,k}(U).
+\]
+The GTZ assertion is $\beta_{n,k}\ge 1/n$. The constructions in
+Section~\ref{sec:sharp} show $\beta_{n,k}\le1/n$ for $n>k$.
+Thus the remaining issue is the universal lower bound, including highly
+unequal row norms. We use the previously verified real $(6,3)$ theorem
+as an input wherever explicitly indicated. Other analytic inputs are
+weighted rank-two selection and its complement duality; these were also
+proved in the preceding six-row manuscript. The weighted rank-two theorem
+appears as Theorem 1.1 of Sun~\cite{Sun}.
+
+All computational exclusions stated as exact have rational or integer
+certificates checked without an optimization solver. Numerical SDP
+feasibility is reported separately and is not a GTZ counterexample.
+
+\section{The polynomial formulation}
+Let $p_I=\det U_I$, $q_I=p_I^2$, and $N=\sum_Iq_I=1$. For a $k$-set $S$ put
+\[
+ B_S=U_S^{\mathsf T}U_S,\qquad
+ A_a(S)=\sum_{|I\cap S|=a}q_I\quad(0\le a\le k).
+\]
+Cauchy--Binet gives $e_j(B_S)=\sum_a\binom aj A_a(S)$. Consequently
+\begin{equation}\label{eq:general}
+ e_r(B_S-tI_k)=\sum_{a=0}^k A_a(S)
+ \sum_{j=0}^r(-t)^{r-j}\binom{k-j}{r-j}\binom aj.
+\end{equation}
+Every test is quadratic in the Pl\"ucker coordinates, regardless of $k$.
+Here $p$ must also satisfy the usual quadratic Pl\"ucker relations.
+
+For a real symmetric matrix $C$, all its eigenvalues are nonnegative
+if and only if all $e_r(C)$ are nonnegative. One direction is immediate.
+For the other, $\det(xI+C)=x^k+e_1(C)x^{k-1}+\cdots+e_k(C)$ is positive
+for $x>0$ when all coefficients are nonnegative, whereas a negative
+eigenvalue of $C$ would give a positive root. Thus a hypothetical strict
+counterexample is a finite disjunction of strict quadratic failures,
+one for every $S$. The challenge is to cover this disjunction efficiently
+and find positivity identities on the Grassmannian.
+
+\subsection{The seven-row tests}
+At $t=1/7$, use $L_1=7e_1$, $L_2=49e_2$, $L_3=343e_3$ of the shifted
+matrix. In the order $A_0,A_1,A_2,A_3$, their coefficients are
+\begin{equation}\label{eq:7tests}
+\begin{array}{c|rrrr}
+ &A_0&A_1&A_2&A_3\\ \hline
+L_1&-3&4&11&18\\
+L_2&3&-11&24&108\\
+L_3&-1&6&-36&216
+\end{array}
+\end{equation}
+These are homogeneous forms; their interpretation as the displayed
+elementary functions uses $N=1$.
+
+\section{Limits of deletion and elimination for seven rows}
+\subsection{Ordinary deletion}
+If $d_i=\|u_i\|^2<1$, delete row $i$ and whiten the remaining rows by
+$(I_3-u_iu_i^{\mathsf T})^{-1/2}$. Applying the six-row theorem gives
+a triple with
+\begin{equation}\label{eq:delete}
+ B_S\succeq\frac{I_3-u_iu_i^{\mathsf T}}6
+ \succeq\frac{1-d_i}{6}I_3.
+\end{equation}
+This proves GTZ$(7,3)$ if some $d_i\le1/7$, but does not reach $1/7$
+for arbitrary row norms.
+
+\subsection{Eliminating a dependent outer product creates weights}
+Put $a_i=\sqrt n\,u_i$. Then
+\[
+ I_3=\sum_{i=1}^n\frac1n a_ia_i^{\mathsf T}.
+\]
+If more than six nonzero terms remain, the outer products are dependent
+in $\Sym_3$. Orient a dependence $\gamma$ so $\sum_i\gamma_i\le0$.
+Moving the weights along this dependence until one vanishes preserves
+the identity and does not increase the total weight. Iterating yields
+\begin{equation}\label{eq:weighted6}
+ I_3=\sum_{i\in R}\alpha_i a_ia_i^{\mathsf T},
+ \quad |R|\le6,\quad \alpha_i>0,\quad\sum_i\alpha_i\le1.
+\end{equation}
+The isometry $W_i=\sqrt{\alpha_i}a_i$ now needs a \emph{weighted} conclusion:
+\begin{equation}\label{eq:weightedgoal}
+ W_SW_S^{\mathsf T}\succeq\diag(\alpha_i:i\in S).
+\end{equation}
+Diagonal congruence would then give $A_SA_S^{\mathsf T}\succeq I_3$.
+The ordinary six-row theorem gives a threshold $I_3/6$, which does not
+imply~\eqref{eq:weightedgoal} for arbitrary surviving weights.
+
+In fact, weighted rank-three selection on six rows would prove ordinary
+rank-three GTZ for \emph{every} row count by~\eqref{eq:weighted6}.
+Conversely, all-row-count ordinary rank-three GTZ implies the weighted
+statement. For rational weights $\alpha_i=m_i/M$, repeat row
+$W_i/\sqrt{m_i}$ exactly $m_i$ times and append zero rows to reach $M$.
+A good three-row block must use distinct original indices, and congruence
+gives~\eqref{eq:weightedgoal}. Approximate arbitrary positive weights of
+sum at most one by rational ones and use the finiteness of the selected
+triples and closedness of the PSD cone. Smaller supports follow from
+weighted ranks one and two by complement duality. The missing weighted
+statement is therefore a substantial strengthening of the six-row result.
+
+For a one-row elimination from a seven-row frame, the weighted data have
+the extra restriction
+\begin{equation}\label{eq:rankonedefect}
+ H=I_3-\frac17\sum_{i=1}^6\alpha_i^{-1}W_iW_i^{\mathsf T}
+ \succeq0,\qquad \rank H\le1.
+\end{equation}
+Indeed $H=u_7u_7^{\mathsf T}$. Conversely, any data satisfying this
+identity embed in a seven-row isometry by adjoining a row with outer
+product $H$. A weighted theorem for this restricted class would suffice,
+but is not supplied by the unweighted six-row theorem.
+
+\section{Analytic results that do transfer}
+\subsection{A weighted pivot lemma}
+\begin{lemma}\label{lem:pivot}
+Let $W$ be a real $m\times3$ isometry, let $w_j>0$, and put
+$s=\sum_jw_j$. If some row $i$ has $d=\|W_i\|^2>w_i$ and
+\begin{equation}\label{eq:pivot}
+ s-w_i+\frac{2w_i(1-d)}{d-w_i}\le1,
+\end{equation}
+then some three-row block satisfies
+$W_SW_S^{\mathsf T}\succeq\diag(w_j:j\in S)$.
+The lemma does not require $s\le1$ separately.
+\end{lemma}
+\begin{proof}
+Rotate so $W_i=(\sqrt d,0,0)$. Write the other rows $(b_j,v_j)$, where
+the $v_j$ form an isometry in rank two and $\sum_{j\ne i}b_j^2=1-d$.
+Set $\gamma=w_i/(d-w_i)$ and
+$\widetilde w_j=w_j+2\gamma b_j^2$. Their sum is at most one by
+\eqref{eq:pivot}, so weighted rank-two selection gives two indices $T$
+with $V_TV_T^{\mathsf T}\succeq\diag(\widetilde w_j)$.
+The pivot Schur complement is
+\[
+ V_TV_T^{\mathsf T}-\diag(w_j)-\gamma b_Tb_T^{\mathsf T}\succeq0,
+\]
+because $2\diag(b^2,c^2)-(b,c)^{\mathsf T}(b,c)
+=(b,-c)^{\mathsf T}(b,-c)\succeq0$.
+\end{proof}
+For $s=1$, condition~\eqref{eq:pivot} is equivalent to
+$d\ge(2+w_i)/3$. At uniform weights $1/7$ it proves that a strict
+seven-row counterexample must have $d_i<5/7$ for every $i$.
+
+\subsection{Equal row norms in rank three}
+\begin{theorem}\label{thm:equal}
+If $n=7$ or $8$ and all rows of $U$ have squared norm $3/n$, then
+$F_{n,3}(U)\ge1/n$. More strongly, for $n=7$,
+\[
+ F_{7,3}(U)\ge\frac{12-\sqrt{39}}{35}
+ =0.1644286286\ldots>\frac17.
+\]
+For $n=8$, the equal-row-norm optimum is exactly $1/8$.
+\end{theorem}
+\begin{proof}
+Let $a_i=\sqrt n\,u_i$, so $\|a_i\|^2=3$.
+A nonzero dependence $\sum_i\gamma_i a_ia_i^{\mathsf T}=0$ exists
+because $n>6$. Taking traces gives $\sum_i\gamma_i=0$.
+Write $P=\max_i\gamma_i>0$ and $M=\max_i(-\gamma_i)>0$.
+At the two endpoints of the admissible weight segment, some surviving
+weight is at least $(1+P/M)/n$ or $(1+M/P)/n$, respectively. At one
+endpoint there is therefore a weight $\alpha_i\ge2/n$.
+All remaining weights sum to one, and the isometry
+$W_j=\sqrt{\alpha_j}a_j$ has pivot leverage $3\alpha_i$.
+The pivot criterion with targets $\alpha_j$ becomes
+$3\alpha_i\ge(2+\alpha_i)/3$, or $\alpha_i\ge1/4$.
+This holds for $n=7,8$. Congruence yields the assertion.
+
+For the stronger seven-row bound use targets $c\alpha_j$.
+At $\alpha_i\ge2/7$ the modified rank-two weights have sum at most
+\[
+ \frac{5c}{7}+\frac{2c}{7(3-c)}.
+\]
+This is one at $c=(12-\sqrt{39})/5$, since $5c^2-24c+21=0$.
+Congruence gives $U_SU_S^{\mathsf T}\succeq(c/7)I_3$.
+For $n=8$, double each row of a regular tetrahedral isometry, dividing
+each copy by $\sqrt2$. Its squared row norms are all $3/8$. A triple of distinct
+directions has spectrum $(1/8,1/2,1/2)$; all other triples are singular.
+\end{proof}
+This argument uses weighted rank-two selection, not the six-row
+computer-assisted theorem.
+
+\begin{theorem}\label{thm:near}
+GTZ$(7,3)$ holds whenever
+\[
+ \min_i\|u_i\|^2\ge
+ \delta_0:=\frac{22+\sqrt{211}}{91}=0.4013828467\ldots.
+\]
+\end{theorem}
+\begin{proof}
+Put $r=7\min_i\|u_i\|^2$. The same two-endpoint argument supplies
+a surviving weight $\alpha_i\ge2/7$, even when the row norms are unequal.
+The chosen endpoint need not decrease the sum of weights. Its sum
+$s$ nevertheless satisfies $s\le3/r$ by taking the trace of the isotropic
+decomposition. Write $r_i=\|a_i\|^2\ge r$.
+For targets $\alpha_j$, the pivot condition is
+\[
+ (r_i-1)(1-s)+(3r_i-1)\alpha_i-2\ge0.
+\]
+When $r\ge(22+\sqrt{211})/13$, its derivative in $r_i$ is
+$1-s+3\alpha_i\ge1-3/r+6/7>0$. The expression is increasing in
+$\alpha_i$ and decreasing in $s$, so it is at least
+\[
+ (r-1)(1-3/r)+(3r-1)\frac27-2
+ =\frac{13r-44+21/r}{7}\ge0.
+\]
+The last inequality is $13r^2-44r+21\ge0$ on its larger-root branch.
+\end{proof}
+For use in rational polynomial relaxations, a strict counterexample must
+have some $d_i<\delta_0<289/720$. Since $\sum_i d_i=3$, Cauchy--Schwarz
+on the other six deviations from $3/7$ gives the strict variance bound
+\[
+ \sum_i(d_i-3/7)^2>\frac76\left(\frac37-\frac{289}{720}\right)^2.
+\]
+Its homogeneous integer form is
+\begin{equation}\label{eq:variance}
+ V=21772800\sum_i d_i^2-28012369N^2>0,
+ \qquad d_i=\sum_{I\ni i}q_I.
+\end{equation}
+
+\subsection{A universal interval for seven rows}
+Combining deletion with the same weighted-pivot argument gives
+\begin{equation}\label{eq:interval}
+ b\le\beta_{7,3}\le\frac17,
+ \qquad b=0.1087679262\ldots,
+\end{equation}
+where $b$ is the unique root in $(0.10,0.12)$ of
+\begin{equation}\label{eq:bpoly}
+ 228b^3+b^2-12b+1=0.
+\end{equation}
+This is a proved bound from this investigation, not a claim that $b$ is
+optimal or the best bound in the literature.
+To verify it, put $r_*=7-42b\in(2,3)$ and $c=7b=(7-r_*)/6$.
+If the minimum leverage is at most $r_*/7$,~\eqref{eq:delete} gives $b$.
+Otherwise choose an elimination endpoint with $\alpha_i\ge2/7$.
+Its total weight is at most $3/r_*$, and its pivot norm parameter is
+at least $r_*$. With targets $c\alpha_j$, the modified rank-two weight
+sum is bounded above by
+\[
+ c\left(\frac3{r_*}-\frac27\right)
+ +\frac{2c(1-2r_*/7)}{r_*-c}=1.
+\]
+For fixed total weight this expression decreases as the actual pivot
+weight and norm increase. For the norm derivative, use
+$d=\alpha_i r_i\le1$ and $r_i>c$, so
+$2c(c\alpha_i-1)/(r_i-c)^2<0$. The denominator is positive since $r_*>c$.
+The equality is equivalent to
+$38r_*^3-805r_*^2+2156r_*-1029=0$, and substitution gives
+\eqref{eq:bpoly}. Thus the pivot lemma applies and yields $b$.
+
+\subsection{Low outer-product span}
+More generally, GTZ$(n,3)$ holds if
+$\dim\operatorname{span}\{u_iu_i^{\mathsf T}\}\le5$.
+Eliminate weights to at most five support points and use weighted
+rank-three selection, which follows from weighted rank two by complement
+duality in these row counts. This includes at most five projective row
+directions and, equivalently for the span condition, rows lying on a
+possibly degenerate homogeneous conic in $\R\mathbb P^2$.
+For the same reason GTZ$(8,4)$ holds if its outer-product span has
+dimension at most six.
+
+\section{Exact canonical reduction for seven rows}\label{sec:branches}
+Suppose, for contradiction, that $F_{7,3}(U)<1/7$. The strict inequality
+persists under a sufficiently small perturbation. We may therefore
+avoid the finitely many proper algebraic zero sets for ordinary and
+shifted minors. No attainment configuration is assumed generic; the
+perturbation concerns only a hypothetical strict counterexample.
+
+\subsection{Necessary scalar inequalities}
+Write $d_i=P_{ii}$ for $P=UU^{\mathsf T}$. The following inequalities hold:
+\begin{align}
+ \frac17<d_i<\frac57,\label{eq:strip}\\
+ \frac9{14}<\tr B_S<\frac{15}7\quad(|S|=3),\label{eq:trace}\\
+ 35a_T-98b_T>8\quad(|T|=2),\label{eq:pair}
+\end{align}
+where $a_T=\tr P[T]$ and $b_T=\det P[T]$.
+The strip follows from deletion and Lemma~\ref{lem:pivot}.
+The trace upper bound follows because one eigenvalue is below $1/7$
+and the other two are at most one.
+
+For the trace lower bound, assume $s=\tr B_S\le9/14$ and set
+$H=(6/7)I_3-B_S\succ0$. Convexity, or concentration of the nonnegative
+eigenvalue sum into one coordinate, gives
+\[
+ \tr H^{-1}\le\frac2{6/7}+\frac1{6/7-s}\le7.
+\]
+The four complementary rows have total Gram $H+I_3/7$. Hence
+\[
+ \sum_{j\notin S}u_j^{\mathsf T}H^{-1}u_j
+ =3+\frac17\tr H^{-1}\le4.
+\]
+One of them has $H^{-1}$-leverage at most one. Deleting it leaves a
+three-row Gram at least $I_3/7$, a contradiction.
+
+For~\eqref{eq:pair}, suppose $35a_T-98b_T\le8$.
+Since $a_T>2/7$, one obtains
+\[
+ b_T-\frac{a_T}7+\frac1{49}\ge\frac{21a_T-6}{98}>0.
+\]
+Thus $P[T]-I_2/7\succ0$. Every triple containing $T$ has middle
+eigenvalue above $1/7$, so its shifted determinant is negative.
+But the exact sum of these five determinants, scaled as in
+\eqref{eq:7tests}, is
+\[
+ \sum_{S\supset T}L_3(S)=196b_T-70a_T+16\ge0,
+\]
+a contradiction.
+
+Every bad triple also has $\lambda_{\max}(B_S)>3/7$.
+Otherwise its four-row complement has Gram at least $4I_3/7$;
+whitening and the known $(4,3)$ result gives a good triple.
+
+\subsection{Marked triples are pairwise intersecting}
+Mark $S$ precisely when $L_3(S)>0$. Because $\tr B_S>3/7$, a bad
+marked triple has exactly two eigenvalues below $1/7$, and $L_2(S)<0$.
+Every unmarked triple has $L_3(S)<0$.
+
+If marked triples $S,T$ were disjoint, their two-dimensional low
+eigenspaces would intersect nontrivially. For a vector in that intersection,
+the Rayleigh quotient of $B_S+B_T$ is below $2/7$. The remaining row $i$
+satisfies $B_S+B_T=I_3-u_iu_i^{\mathsf T}$, so $d_i>5/7$,
+contradicting~\eqref{eq:strip}. Thus the marked family $\calM$ is an
+intersecting family of triples.
+
+Further strict inequalities used in the exact linear reduction are
+\begin{align*}
+ \tr B_S&<9/7 &&(S\in\calM),\\
+ 7a_T-49b_T-1&>0 &&(T\subset S\in\calM, |T|=2),\\
+ a_T&<8/7 &&(T\subset S\in\calM, |T|=2),\\
+ \tr B_T&>1 &&(T\cap S=\varnothing, S\in\calM, |T|=3).
+\end{align*}
+The first follows from two low eigenvalues. Pair interlacing gives the
+second and third. For the final inequality subtract the marked trace
+and the remaining row leverage from $\tr P=3$.
+
+\subsection{Finite enumeration and exact exclusions}
+There are exactly 1,278,686 labeled intersecting families of triples on
+seven vertices, forming 604 orbits under $S_7$. The numbers of orbits by
+family size $0,1,\ldots,15$ are
+\[
+ (1,1,2,7,20,43,83,120,125,98,63,25,10,4,1,1).
+\]
+The verifier independently counts the labeled families by an
+independent-set recursion in the Kneser graph, generates all 5040 label
+permutations, and verifies that the recorded orbits are disjoint and
+cover the full count.
+
+All preceding inequalities are linear in $q_I=p_I^2$. For 568 orbits
+we have positive rational combinations of strict-negative inequalities
+whose collected coefficients on the nonnegative $q_I$ are nonnegative.
+These are exact Farkas contradictions. There are 13,896 positive
+multipliers in this part of the data. The other 36 cases have exact
+strictly feasible points in the \emph{relaxation} on $q$; these are not
+asserted to lift to real Pl\"ucker vectors.
+
+Of those 36, \ExactSOSCount{} further branches have now been excluded
+by exact degree-four positivity certificates. They have the form
+\begin{equation}\label{eq:branchcert}
+ \sum_{g\in\operatorname{Stab}(\calM)}g\cdot
+ \left(T+\sum_b z_b^{\mathsf T}Q_bz_b
+ +\sum_{a,I}\mu_{aI}h_a p_I^2
+ +\sum_{a,b}\nu_{ab}h_ah_b\right)\in\calI_{3,7},
+\end{equation}
+where $T$ is either a positive multiple of $N^2$ or a positive multiple
+of $Np_K^2$, $Q_b\succeq0$ on their stated bases,
+$\mu_{aI},\nu_{ab}>0$ for the listed atoms, and all $h_a\ge0$ on the
+corresponding closed branch. The certificate may omit the last family.
+The ideal $\calI_{3,7}$ is the ordinary Pl\"ucker ideal. On the
+Grassmannian the left side is zero, but on the hypothesized branch it
+is strictly positive because $N=1$ and the hypothetical strict
+counterexample has been perturbed to have every $p_K\ne0$.
+
+Some certificates also use linear facets of the elementary-symmetric
+image of an eigenvalue box. For marked triples the containing box is
+$[0,1/7]\times[0,1/7]\times[3/7,1]$; for unmarked triples it is
+$[0,1/7]\times[1/7,1]\times[3/7,1]$. A linear function of
+$(1,e_1,e_2,e_3)$ is separately affine in the three eigenvalues, so its
+nonnegativity on the eight corners proves its nonnegativity throughout
+the box. The verifier checks these corner inequalities exactly.
+
+The independent verification checks all generator formulas, the full
+oriented stabilizer action, exact Gram positivity by fraction-free
+elimination, and an expansion followed by ordinary Pl\"ucker
+straightening. It does not trust floating-point solver status or a
+numerically reduced quotient. A representative certificate, branch
+32815, has 27 positive definite Gram blocks and 636 positive product
+atoms; its stabilizer sum expands to 1195 monomials and reduces to zero
+in 765 exact straightening steps.
+
+There are \ExactConstantCount{} certificates with a positive $N^2$ term
+and \ExactStrictCount{} strictness certificate. The latter excludes
+branch 102, whose marked triples are
+$\{124,125,134,135\}$: it uses target $Np_{234}^2$, 15 explicit
+quadratic squares, and 41 positive generator products or square
+localizers, all with exact positive rational weights. Its identity
+forces a minor to vanish, contradicting the generic full-spark
+perturbation of a strict counterexample. It therefore has a different
+logical role from a constant-positive refutation of a closed branch.
+
+At this checkpoint \RemainingCount{} classes are unresolved. Their
+binary-mask identifiers, defined using lexicographically ordered triples,
+appear in the table below. In particular branches 0, 1
+and 32803 remain: their closures contain exact endpoint frames. A
+strictly positive constant certificate cannot exclude a set that actually
+contains an endpoint frame. Such branches require an identity that uses
+strictness or a suitable generic nonvanishing target.
+\begin{center}\begin{tabular}{rl}\toprule
+Identifier & Marked triples (one-based row labels)\\\midrule
+0 & $\varnothing$\\
+1 & $\{123\}$\\
+3 & $\{123, 124\}$\\
+7 & $\{123, 124, 125\}$\\
+15 & $\{123, 124, 125, 126\}$\\
+35 & $\{123, 124, 134\}$\\
+36 & $\{125, 134\}$\\
+37 & $\{123, 125, 134\}$\\
+39 & $\{123, 124, 125, 134\}$\\
+44 & $\{125, 126, 134\}$\\
+32803 & $\{123, 124, 134, 234\}$\\
+32804 & $\{125, 134, 234\}$\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Further exact bounds for the tetrahedral marked family}
+One remaining case has all four triples of $A=\{1,2,3,4\}$ marked;
+write $C=\{5,6,7\}$. The following additional strict inequalities hold:
+\begin{align*}
+ \tr B_C&>12/7, &L_2(C)&>15,\\
+ 63a_T-81b_T&>49\quad(T\subset C,\ |T|=2),\\
+ 49e_2(B_A)&<15, &49\det B_A&<1.
+\end{align*}
+They imply $d_i>2/7$ for $i\in C$ and $a_T>1$ for pairs in $C$.
+Here $B_A=U_A^{\mathsf T}U_A$ is a $3\times3$ right Gram, while the
+shifted $4\times4$ row Gram also has the extra eigenvalue $-1/7$.
+
+For a short derivation, write the eigenvalues of $B_A$ as
+$x\le y\le z$, set $a=7x,b=7y,c=7z$, and let $u=a+b,v=ab$.
+Interlacing gives $a<1$; the bad complementary triple gives $6<c\le7$.
+The positive sum of the four marked determinants is
+\[
+ F=\sum_{S\in\binom A3}L_3(S)
+ =(c-2)v+(3-2c)u+3c-4>0.
+\]
+If $b\le1$, then $u<2$. If $b>1$, then $v<u-1$ and
+$F<(c-1)(2-u)$, so again $u<2$. Therefore $\tr B_C>12/7$ and $v<1$,
+which immediately give both bounds on $B_A$.
+Moreover the coefficient of $a$ in $F$ is
+$(c-2)b+3-2c<-1$, since $b<2$. Thus
+$b<(3c-4)/(2c-3)<14/9$, giving $\lambda_2(B_C)>7/9$.
+For each pair in $C$, its larger eigenvalue is above $7/9$, while
+its smaller one is below $5/7$. Multiplying these strict inequalities
+gives $63a_T-81b_T-49>0$.
+Finally
+\[
+ L_2(C)=108-12c-(12-c)u+v.
+\]
+Use $F>0$ to bound $v$ below. The resulting coefficient of $u$ is
+$(c^2-12c+21)/(c-2)<0$, so $u<2$ yields
+$L_2(C)>85-10c\ge15$. These are additional necessary constraints,
+not an exclusion of this remaining branch.
+
+\section{An exact obstruction to the degree-four relaxation}\label{sec:obstruction}
+Consider branch 0, in which every shifted triple determinant is negative.
+Let $\mathcal E$ be a linear functional on homogeneous quartics in the
+35 Pl\"ucker variables, invariant under row sign changes and oriented
+row permutations. Its seven nonzero signed-orbit representatives are
+specified by the following table; every value is divided by 7385.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Monomial & Numerator of $\mathcal E$\\\midrule
+$p_{123}^{4}$&7\\
+$p_{123}^{2}p_{124}^{2}$&6\\
+$p_{123}^{2}p_{145}^{2}$&6\\
+$p_{123}^{2}p_{456}^{2}$&6\\
+$p_{123}p_{124}p_{135}p_{145}$&3\\
+$p_{123}p_{124}p_{356}p_{456}$&2\\
+$p_{123}p_{145}p_{246}p_{356}$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Odd row-parity monomials have value zero. Permutations include the
+orientation sign required to sort each Pl\"ucker index.
+
+The accompanying standard-library program verifies exactly that:
+\begin{enumerate}
+\item $\mathcal E(N^2)=1$;
+\item $\mathcal E(Qm)=0$ for every ordinary quadratic Pl\"ucker relation
+$Q$ and every quadratic monomial $m$;
+\item the moment matrix on all 630 quadratic monomials is PSD, has rank
+490, and its kernel is precisely the 140-dimensional quadratic
+Pl\"ucker ideal;
+\item all 280 listed degree-two localizer matrices are strictly positive,
+including those for $-L_3(S)$, both diagonal bounds, both trace bounds,
+every universal pair bound, and the four spectral-box facet types
+$(-11,12,0,0)$, $(0,0,0,1)$, $(1,-6,36,-216)$ and $(1,0,0,0)$ in
+intersection-coefficient notation;
+\item every product of two of these 280 quadratic generators has strictly
+positive expectation (the smallest numerator is 6);
+\item the quartic variance form in~\eqref{eq:variance} has
+$\mathcal E(V)=1167758935/7385>0$.
+\end{enumerate}
+For example, with $h_S=-L_3(S)=\sum_I(-6)^{|I\cap S|}q_I$, one has
+\[
+ \mathcal E(h_Sp_I^2)=
+ \frac{673,\ 666,\ 708,\ 456}{7385}
+ \quad\text{for }|I\cap S|=0,1,2,3,
+\]
+respectively. Mixed entries vanish. All four numbers are positive.
+
+This functional proves that no degree-four certificate formed from these
+generators, their pair products, quadratic squares and the ordinary
+Pl\"ucker ideal can yield a negative normalized constant. More strongly,
+it precludes a nontrivial zero identity of this type whose positive terms
+would be strictly positive on a generic branch-0 point: every such term
+has positive expectation unless it is already a Pl\"ucker-ideal square.
+This is a rigorous limitation of the specified relaxation. No representing
+measure supported on feasible frames is established by this calculation;
+the functional is not a counterexample to GTZ.
+
+There is no normalization loophole in using homogeneous quartics.
+Extend the functional to degree at most four by setting
+$\widehat{\mathcal E}(1)=1$,
+$\widehat{\mathcal E}(f_2)=\mathcal E(Nf_2)$,
+$\widehat{\mathcal E}(f_4)=\mathcal E(f_4)$, and odd moments to zero.
+For a constant $a$, linear form $\ell$ and quadratic form $q$,
+\[
+ \widehat{\mathcal E}((a+\ell+q)^2)
+ =\mathcal E((q+aN)^2)+\mathcal E(N\ell^2)\ge0.
+\]
+The constraints $(N-1)m$ vanish through degree four by construction.
+Thus the same obstruction applies to the usual normalized order-two
+moment formulation.
+
+The same seven orbit numerators also give an exact obstruction for the
+determinant-only degree-four relaxation of $(8,3)$. Its normalization is
+$56(6\cdot56+1)=18872$. The verifier checks 4536 nonzero quartic moments,
+a 1596-dimensional quadratic moment matrix of rank 1176, and a kernel
+equal to the 420-dimensional quadratic Pl\"ucker ideal. The 56 determinant
+localizers are positive definite, with numerators
+$1153,1145,1201,809$ at overlap sizes $0,1,2,3$. Every pair product of
+these determinant generators also has positive expectation; its smallest
+numerator is 197192. This eight-row statement concerns the specified
+determinant generators and their pair products, without claiming to test
+every additional analytic inequality one might derive.
+
+At degrees six and eight, stronger numerical relaxations were also
+investigated. The fully symmetric degree-eight search still has a
+numerically feasible point after all 280 quadratic generators, the
+variance form, the relevant matrix localizers for pairs of generators,
+and scalar generator products through degree eight are imposed. Its
+numerical feasible point and residuals are retained in the research
+checkpoint. These numerical results have not been reconstructed as exact
+rational functionals; they are evidence about the search, not
+impossibility theorems for those degrees. A separate degree-eight model
+fixing a minimum-leverage row was numerically inconclusive; a known exact
+attainment frame verifies that its closed feasible set is nonempty.
+
+\section{Exact sharpness examples}\label{sec:sharp}
+\subsection{A transparent seven-row example}
+Set $a^2=3/14$ and $b^2=5/56$, and take
+\[
+ U=\begin{pmatrix}
+ a&0&0\\a&0&0\\a&0&0\\
+ b&1/\sqrt2&0\\b&-1/\sqrt2&0\\
+ b&0&1/\sqrt2\\b&0&-1/\sqrt2
+ \end{pmatrix}.
+\]
+Since $3a^2+4b^2=1$, this is an isometry. The 35 triples divide as follows:
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Triple type & Count & Spectrum of its Gram\\\midrule
+Three of the final four rows&4&$(1/7,5/8,1)$\\
+One axial row and one from each outer pair&12&$(1/7,1/2,3/4)$\\
+All other triples&19&Singular\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $F_{7,3}(U)=1/7$. The three axial rows form a marked triple at
+the endpoint. Its trace $9/14$ also shows the trace threshold in
+\eqref{eq:trace} cannot be raised for strict-counterexample arguments
+whose closure includes this configuration.
+
+\subsection{A uniform sharpness construction}
+Choose positive integers $m_1,\ldots,m_{k+1}$ with sum $n$, and set
+\[
+ a_i^2=\frac{n-m_i}{nk},\qquad\sum_i a_i^2=1.
+\]
+Choose a $(k+1)\times k$ isometry $V$ whose row Gram is $I-aa^{\mathsf T}$.
+Replace row $i$ by $m_i$ copies of $V_i/\sqrt{m_i}$.
+The resulting $n\times k$ matrix is an isometry. A block with repeated
+directions is singular. For $k$ distinct directions, its shifted row
+Gram at $1/n$ is $D-bb^{\mathsf T}$, where
+\[
+ D_{ii}=\frac1{m_i}-\frac1n>0,
+ \qquad b_i=\frac{a_i}{\sqrt{m_i}},
+ \qquad\frac{b_i^2}{D_{ii}}=\frac1k.
+\]
+The selected sum is one, so $D-bb^{\mathsf T}$ is PSD and singular.
+Every nonsingular selected block therefore has least eigenvalue exactly
+$1/n$. This proves the sharp upper bound for $(7,3)$, $(8,3)$ and
+$(8,4)$. It does not prove the universal lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{Sun} B. Sun, \emph{Selecting $2\times2$ submatrices with optimally
+bounded inverses}, arXiv:2611.34506, 2026, Theorem 1.1.
+\url{https://arxiv.org/abs/2611.34506}.
+\bibitem{Six} Prior work in this project: \emph{An exact proof of real
+GTZ$(6,3)$}, manuscript and independently verified rational positivity
+certificates, November 2026. Used here only where explicitly stated.
+\end{thebibliography}
+\end{document}

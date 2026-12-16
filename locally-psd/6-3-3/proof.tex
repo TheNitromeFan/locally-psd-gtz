@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setcounter{MaxMatrixCols}{20}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\title{The exact endpoint for spectra of\\3-locally positive semidefinite\\\(6\times6\) real symmetric matrices}
+\author{}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that the minimum \(\tau\) for which a real symmetric \(6\times6\)
+matrix can have spectrum \((1,1,1,\tau,\tau,\tau)\) and be positive
+semidefinite on every principal submatrix of order at most three is
+\(4\sqrt5-9\). A conference matrix obtained from the six axes of a regular
+icosahedron gives exact attainment. The lower bound uses an exhaustive,
+finite classification of signs of nonzero Pl\"ucker coordinates, three
+explicit rational transport certificates, and a sharp product inequality
+proved using an entropy Hessian on a Petersen-graph cone. All finite
+coefficient tests are exact in \(\Q(\sqrt5)\). This is a computer-assisted
+proof with explicit finite checks, not an assertion of exactness based on a
+numerical sum-of-squares relaxation.
+\end{abstract}
+
+\section{Statement and exact attainment}
+A real symmetric matrix is \emph{3-locally PSD} if each of its principal
+submatrices of order at most three is positive semidefinite. For a
+\(6\times6\) matrix, it is enough to check all principal submatrices of
+order three: every smaller one is contained in such a submatrix.
+Throughout, set
+\[
+ s=\sqrt5>0,\qquad \phi=\frac{1+s}{2},\qquad
+ \tau_*=4s-9=-(s-2)^2.
+\]
+\begin{theorem}\label{thm:main}
+The minimum real \(\tau\) such that a 3-locally PSD real symmetric
+\(6\times6\) matrix has spectrum \((1,1,1,\tau,\tau,\tau)\) is
+\[\boxed{\tau_*=4\sqrt5-9.}\]
+\end{theorem}
+We first give the attaining matrix, so that the meaning of the
+icosahedral construction is explicit. Let
+\begin{equation}\label{eq:conference}
+ C=\begin{pmatrix}
+ 0&1&1&1&1&-1\\1&0&-1&-1&1&-1\\1&-1&0&1&1&1\\
+ 1&-1&1&0&-1&-1\\1&1&1&-1&0&1\\-1&-1&1&-1&1&0
+ \end{pmatrix},\qquad A_*=(s-2)(2I_6-C).
+\end{equation}
+Direct multiplication gives \(C^2=5I_6\), and \(\tr C=0\). Therefore
+\(C\) has eigenvalues \(s\) and \(-s\), each with multiplicity three.
+Consequently \(A_*\) has eigenvalues
+\[(s-2)(2+s)=1,\qquad (s-2)(2-s)=4s-9,\]
+each with multiplicity three.
+
+For any three-element index set \(K\), the matrix \(C[K]\) has zero
+diagonal and three off-diagonal signs. If \(\delta\in\{1,-1\}\) is the
+product of these three signs, then
+\[\det(\lambda I_3-C[K])=\lambda^3-3\lambda-2\delta.\]
+Its eigenvalues are \((2,-1,-1)\) when \(\delta=1\), and
+\((-2,1,1)\) when \(\delta=-1\). Thus the eigenvalues of \(A_*[K]\)
+are, respectively,
+\[(s-2)(0,3,3)\quad\hbox{or}\quad (s-2)(4,1,1).\]
+Since \(s>2\), both are nonnegative. This proves exact attainment in
+Theorem~\ref{thm:main}.
+
+\subsection{Why this is an icosahedral construction}
+Let \(V\) be the \(3\times6\) matrix with columns
+\begin{equation}\label{eq:ico-columns}
+\begin{gathered}
+v_1=(0,1,\phi)^{\mathsf T},\quad v_2=(0,-1,\phi)^{\mathsf T},\quad v_3=(1,\phi,0)^{\mathsf T},\\
+v_4=(-1,\phi,0)^{\mathsf T},\quad v_5=(\phi,0,1)^{\mathsf T},\quad v_6=(\phi,0,-1)^{\mathsf T}.
+\end{gathered}
+\end{equation}
+Equivalently,
+\[V=\begin{pmatrix}0&0&1&-1&\phi&\phi\\
+1&-1&\phi&\phi&0&0\\\phi&\phi&0&0&1&-1\end{pmatrix}.\]
+These columns together with their negatives are the twelve vertices of a
+regular icosahedron. The six columns choose one representative from each
+antipodal pair, so the underlying geometric objects are the six axes
+through opposite vertices. Every column has squared norm \(1+\phi^2\), and
+\[VV^{\mathsf T}=2(1+\phi^2)I_3=(5+s)I_3.\]
+It follows that
+\begin{equation}\label{eq:ico-projection}
+ P_*:=\frac{V^{\mathsf T}V}{5+s}
+ =\frac12\left(I_6+\frac{C}{s}\right)
+\end{equation}
+is the rank-three orthogonal projection onto the row space of \(V\) in
+\(\R^6\), and \(A_*=I_6-(1-\tau_*)P_*\).
+After normalizing the columns of \(V\) to unit length, the absolute value
+of every pairwise inner product is \(1/s\). Thus the six axes are six
+equiangular lines in \(\R^3\). No approximate coordinates are involved.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.68\linewidth]{icosahedron_six_pairs.pdf}
+\caption{The twelve icosahedron vertices form six antipodal pairs.
+The selected representatives \(v_1,\ldots,v_6\) are the columns of \(V\).
+The projection \(P_*\) acts on \(\R^6\), projecting onto the row space of
+this \(3\times6\) matrix; the geometric axes themselves lie in \(\R^3\).}
+\label{fig:icosahedron}\end{figure}
+
+\section{Projection and Pl\"ucker-coordinate reduction}
+\subsection{Why strict infeasibility at the endpoint is sufficient}
+Suppose \(\tau<\tau_*\) and \(A_\tau\) has the spectrum in the theorem.
+By the spectral theorem, \(A_\tau=I_6-(1-\tau)P\) for a rank-three real
+orthogonal projection \(P\). If \(A_\tau[K]\) is PSD, then every eigenvalue
+\(\lambda\) of \(P[K]\) satisfies \(0\leq\lambda\leq1/(1-\tau)\).
+Therefore
+\begin{equation}\label{eq:strict-interpolation}
+ I_3-(1-\tau_*)P[K]
+ \succeq\frac{\tau_*-\tau}{1-\tau}I_3\succ0.
+\end{equation}
+Hence it suffices to prove that no rank-three orthogonal projection \(P\)
+makes \(I_6-(1-\tau_*)P\) positive definite on every principal triple.
+The attaining matrix is only locally semidefinite; ten of its triple
+blocks are singular.
+
+\subsection{The twenty principal determinants}
+Write \(P=UU^{\mathsf T}\), where \(U\in\R^{6\times3}\) has orthonormal
+columns. At attainment, one may take \(U=V^{\mathsf T}/\sqrt{5+s}\).
+Let
+\[\cE=\binom{\{1,2,3,4,5,6\}}3,\qquad
+p_J=\det U_J,\qquad y_J=p_J^2\quad(J\in\cE).\]
+Cauchy--Binet gives \(\sum_Jy_J=1\). For every \(K\in\cE\), the
+matrix determinant identity and then Cauchy--Binet give
+\begin{align}
+ \det\bigl(I_3-(1-\tau)P[K]\bigr)
+ &=\det\bigl(I_3-(1-\tau)U_K^{\mathsf T}U_K\bigr)\notag\\
+ &=\det\bigl(U_{K^c}^{\mathsf T}U_{K^c}
+                  +\tau U_K^{\mathsf T}U_K\bigr)\notag\\
+ &=\sum_{J\in\cE}\tau^{|K\cap J|}y_J.\label{eq:minor-map}
+\end{align}
+The middle matrix is \(U^{\mathsf T}D_KU\), where \(D_K\) has diagonal
+entry \(\tau\) on \(K\) and entry \(1\) on \(K^c\); this explains the
+weight in the last sum, including its sign when \(\tau<0\).
+
+At \(\tau=\tau_*\), define \(G\in\Q(s)^{20\times20}\) by
+\(G_{KJ}=\tau_*^{|K\cap J|}\). Define \(T\) by
+\begin{equation}\label{eq:T}
+ T_{KJ}=t_{|K\cap J|},\qquad
+ \begin{aligned}
+ t_0&=5816+2601s,& t_1&=436+195s,\\
+ t_2&=96+43s,& t_3&=36+17s.
+ \end{aligned}
+\end{equation}
+Exact multiplication gives
+\begin{equation}\label{eq:inverse}GT=TG=11200I_{20}.\end{equation}
+This identity is one of the finite arithmetic checks in the accompanying
+verification programs. Consequently, if all triple determinants are
+strictly positive, then
+\begin{equation}\label{eq:slacks}
+w:=\frac1{11200}Gy>0,\qquad y=Tw.
+\end{equation}
+Every entry of \(T\) is positive. Thus every \(y_J\), and hence every
+\(p_J\), is nonzero. More generally, \(w\geq0\), \(w\ne0\) already
+implies \(Tw>0\). This removes all zero-coordinate cases without a
+perturbation or genericity assumption.
+
+\section{An exhaustive finite sign classification}
+For an unsorted triple, write \(p(i,j,k)\) for the corresponding Pl\"ucker
+coordinate multiplied by its permutation sign. For every \(i\in[6]\)
+and every \(a<b<c<d\) outside \(i\), the relation
+\begin{equation}\label{eq:plucker}
+p(i,a,b)p(i,c,d)-p(i,a,c)p(i,b,d)+p(i,a,d)p(i,b,c)=0
+\end{equation}
+holds. There are \(6\binom54=30\) such relations. Because all coordinates
+are nonzero, their three terms cannot all have the same sign. Exactly one
+term has the minority sign; its absolute value is the sum of the other
+two. Call its matching the \emph{dominant matching}. A \emph{branch
+signature} records which of the three matchings is dominant in each of
+the thirty relations.
+
+Fix the overall sign by requiring the first coordinate in lexicographic
+order to be positive. The following finite computation is exhaustive:
+\begin{enumerate}
+\item Enumerate the \(2^{19}\) signs of the remaining coordinates.
+\item For each assignment, evaluate the signs of the three terms of all
+thirty relations, including the signs from sorting triples.
+Reject an assignment if any relation has three equal signs.
+\item For each survivor, record the thirty dominant matchings.
+\item Apply all \(6!=720\) permutations of the six labels to these
+signatures and compute their disjoint orbits.
+\end{enumerate}
+The resulting counts are
+\begin{center}\begin{tabular}{@{}crrr@{}}\toprule
+Chamber & Branch signatures & Stabilizer order & Signed assignments\\\midrule
+\(0\)&60&12&1920\\\(1\)&180&4&5760\\\(2\)&120&6&3840\\
+\(3\), icosahedral&12&60&384\\\midrule Total&372&&11904\\\bottomrule
+\end{tabular}\end{center}
+Appendix~\ref{app:signatures} specifies the four representatives, so the
+finite classification and the later certificates have an unambiguous
+common labeling. The program \texttt{verify\_classification.py}
+independently reconstructs the relations, enumerates all \(2^{19}\)
+assignments, checks all permutation actions with their orientation signs,
+and verifies the four disjoint orbits and their coverage.
+
+Each signature is realized by exactly 32 of the sign assignments.
+These are precisely row reorientations: multiplying row \(i\) of \(U\)
+by \(\epsilon_i\in\{1,-1\}\) multiplies \(p_J\) by
+\(\prod_{i\in J}\epsilon_i\) and preserves every dominant matching.
+After normalizing the overall Pl\"ucker sign, the only row flips acting
+trivially on all coordinates are the two choices with all \(\epsilon_i\)
+equal. Indeed, comparing two triples differing in one label forces all
+\(\epsilon_i\) to agree. Hence the row-flip action has \(64/2=32\)
+images; the verified fiber size proves that these exhaust each signature.
+
+\begin{remark}
+Only necessary sign conditions have been imposed. It is unnecessary to
+assume that every retained signature is realizable, or that these thirty
+relations alone define the Grassmannian. Excluding all retained signatures
+covers every actual real three-plane. Coordinate permutations preserve the
+local determinant conditions, so one representative of each orbit suffices.
+\end{remark}
+
+\section{The first three chambers: rational Jensen certificates}
+Let \(d_i\) be the number of times coordinate \(i\) occurs in dominant
+products in the thirty relations of a fixed chamber. Each coordinate
+occurs nine times among all products, and \(\sum_i d_i=60\).
+For a sign-resolved relation,
+\[|p_Ap_B|=|p_Cp_D|+|p_Ep_F|
+ \geq2\sqrt{|p_Cp_Dp_Ep_F|}.\]
+Summing logarithms over all thirty relations gives
+\[\sum_i\left(d_i-\frac{9-d_i}{2}\right)\log|p_i|\geq30\log2.\]
+Since \(y_i=p_i^2\), this becomes
+\begin{equation}\label{eq:AMGM-necessity}
+\sum_i(d_i-3)\log y_i\geq40\log2.
+\end{equation}
+Put \(c_i=d_i-3\). Let \(\mathcal P\) and \(\mathcal N\) be the
+positive and negative index sets of \(c\), with \(a_i=c_i>0\) on
+\(\mathcal P\) and \(b_j=-c_j>0\) on \(\mathcal N\). Thus every point
+in the chamber satisfies
+\begin{equation}\label{eq:AMGM-product}
+\frac{\prod_{i\in\mathcal P}y_i^{a_i}}
+     {\prod_{j\in\mathcal N}y_j^{b_j}}\geq2^{40}.
+\end{equation}
+For chambers \(0\) and \(1\), the positive exponents comprise twelve
+\(1\)'s and two \(3\)'s; the negative exponents are six \(3\)'s.
+Their common total degree is \(D=18\). For chamber \(2\), there are nine
+positive \(1\)'s, four positive \(3\)'s, and seven negative \(3\)'s,
+so \(D=21\).
+
+\begin{lemma}[Transport certificate]\label{lem:transport}
+Suppose \(Q=(Q_{ji})_{j\in\mathcal N,i\in\mathcal P}\) is nonnegative
+and, for some \(C_0>0\), satisfies
+\begin{align}
+\sum_{i\in\mathcal P}Q_{ji}&=1,
+&\sum_{j\in\mathcal N}b_jQ_{ji}&=a_i,\label{eq:transport-balance}\\
+\sum_{i\in\mathcal P}Q_{ji}T_{ik}&\leq C_0T_{jk}
+&&(j\in\mathcal N,\ k\in\cE).\label{eq:transport-domination}
+\end{align}
+Then for every nonzero \(w\geq0\), with \(y=Tw\),
+\begin{equation}\label{eq:transport-product}
+\frac{\prod_{i\in\mathcal P}y_i^{a_i}}
+     {\prod_{j\in\mathcal N}y_j^{b_j}}\leq C_0^D,
+\qquad D=\sum_i a_i=\sum_j b_j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Multiplying \eqref{eq:transport-domination} by \(w_k\) and summing gives
+\(\sum_iQ_{ji}y_i\leq C_0y_j\). All \(y_i\) are positive. Jensen's
+inequality therefore yields
+\[\sum_iQ_{ji}\log y_i
+\leq\log\left(\sum_iQ_{ji}y_i\right)\leq\log C_0+\log y_j.\]
+Multiplying by \(b_j\), summing in \(j\), and using both balance
+identities proves the logarithm of \eqref{eq:transport-product}.
+\end{proof}
+Appendix~\ref{app:transports} gives explicit rational matrices \(Q\)
+for chambers \(0,1,2\), with common denominators \(24,24,60\) and
+constants
+\[C_0=\frac92,\quad\frac92,\quad\frac{18}{5},
+\qquad D=18,\quad18,\quad21,\]
+respectively. Their nonnegativity and balance identities are finite
+rational checks. All 380 instances of \eqref{eq:transport-domination}
+hold strictly in the positive embedding of \(\Q(s)\). The primary and
+independent interval verifiers both check these inequalities exactly.
+Finally,
+\[\left(\frac92\right)^{18}<2^{40},\qquad
+\left(\frac{18}{5}\right)^{21}<2^{40},\]
+by integer arithmetic after clearing denominators. Lemma~\ref{lem:transport}
+contradicts \eqref{eq:AMGM-product} and excludes these three chambers,
+even when \(w\) is merely nonnegative and nonzero.
+
+\section{The icosahedral chamber: the necessary sharp product}
+Use the following order for ten triples:
+\begin{equation}\label{eq:L}
+L=(123,124,136,145,156,235,246,256,345,346).
+\end{equation}
+Let \(H\) be the complementary triples in the matching order:
+\begin{equation}\label{eq:H}
+H=(456,356,245,236,234,146,135,134,126,125).
+\end{equation}
+Here \(123\) abbreviates \(\{1,2,3\}\), and similarly elsewhere.
+For the vertex matrix \(V\), the absolute three-column minors on \(L\)
+are \(2\phi\), and those on \(H\) are \(2\phi^2\). For a general
+point in this chamber, however, \(H,L\) are only labels: no comparison
+of the magnitudes is assumed.
+
+Resolving the signs of the thirty relations in this chamber gives exactly
+one term of each type, with the dominant term of type \(HH\):
+\begin{equation}\label{eq:HHLLLH}
+|p_{H_1}p_{H_2}|=|p_{L_1}p_{L_2}|+|p_{L_3}p_{H_3}|.
+\end{equation}
+Each \(H\) coordinate occurs six times on the left; each \(L\)
+coordinate occurs six times in the \(LL\) terms; and every coordinate
+occurs three times in the \(LH\) terms. These are exact finite incidence
+checks from the specified representative signature.
+
+For positive \(u_r,v_r\), generalized H\"older, equivalently the
+superadditivity of the geometric mean, states
+\[\left(\prod_{r=1}^m(u_r+v_r)\right)^{1/m}
+\geq\left(\prod_{r=1}^m u_r\right)^{1/m}
++\left(\prod_{r=1}^m v_r\right)^{1/m}.\]
+Applying this with \(m=30\) to \eqref{eq:HHLLLH}, and writing
+\[h=\left(\prod_H|p_H|\right)^{1/10},\qquad
+\ell=\left(\prod_L|p_L|\right)^{1/10},\]
+gives \(h^2\geq\ell^2+h\ell\). Since \(h,\ell>0\), one has
+\(h/\ell\geq\phi\). Therefore every point in this chamber satisfies
+\begin{equation}\label{eq:ico-necessary}
+\prod_H y_H\geq\phi^{20}\prod_L y_L.
+\end{equation}
+We next prove the opposite inequality on the full determinant-slack cone,
+with the strictness needed for the endpoint obstruction.
+
+\section{A sharp product inequality on the Petersen cone}
+\subsection{Block form and exact coefficient data}
+Let \(R\) be the adjacency matrix on the ten labels in \eqref{eq:L},
+where distinct triples are adjacent if their intersection has size two.
+It is the Petersen graph: it is 3-regular; adjacent vertices have no common
+neighbor; nonadjacent distinct vertices have one common neighbor. In
+particular, with \(J=\one\one^{\mathsf T}\),
+\begin{equation}\label{eq:petersen}
+R^2=2I-R+J,\qquad RJ=JR=3J,\qquad J^2=10J.
+\end{equation}
+Write \(x=w_L\) and \(z=w_H\) in the orders
+\eqref{eq:L}--\eqref{eq:H}. From the intersection sizes,
+\begin{equation}\label{eq:block}
+y_H=Ax+Dz,\qquad y_L=Dx+Az,
+\end{equation}
+where
+\[A=t_0I+t_1R+t_2(J-I-R),\qquad
+D=t_3I+t_2R+t_1(J-I-R).\]
+Their row sums are
+\[a=t_0+3t_1+6t_2,\qquad d=t_3+3t_2+6t_1,\qquad a/d=\phi^2.\]
+Set
+\begin{equation}\label{eq:normalized-matrices}
+E=A/a,\quad F=D/d,\quad c=d/a=\phi^{-2},\quad
+B=FE^{-1},\quad M=E/c-cBF.
+\end{equation}
+The symmetric matrices \(E,F,B\) have all row and column sums equal to
+one. The inverse exists: besides the constant eigenvalue \(1\), the two
+eigenvalues of \(E\) are
+\[\frac{15+13s}{56}>0,\qquad\frac{3+s}{8}>0.\]
+Each of these matrices has three entry classes: the diagonal, distinct
+Petersen-adjacent positions, and distinct nonadjacent positions. Its entries
+are the respective numerators in the following table divided by the final
+column.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Matrix & Diagonal & Adjacent & Nonadjacent & Denominator\\\midrule
+\(E\)&\(215+93s\)&\(25+3s\)&\(45-17s\)&560\\
+\(F\)&\(215-93s\)&\(25-3s\)&\(45+17s\)&560\\
+\(B\)&\(395-177s\)&\(-695+313s\)&\(385-127s\)&620\\
+\(BF\)&\(3505-1002s\)&\(-6065+3138s\)&\(3895-1402s\)&8680\\
+\(M\)&\(30+253s\)&\(630-267s\)&\(-320+143s\)&310\\\bottomrule
+\end{tabular}\end{center}
+The table and \eqref{eq:normalized-matrices} are verified by the elementary
+algebra \eqref{eq:petersen}. The following deliberately loose bounds hold
+exactly in \(\Q(s)\):
+\begin{align}
+&\frac1{100}<E_{ij}<\frac45,
+&&\frac1{100}<F_{ij}<\frac3{20},
+&&\frac1{100}<(BF)_{ij}<\frac3{20},\label{eq:EF-bounds}\\
+&-\frac1{700}<B_{ii}<0,
+&&\frac7{1000}<B_{ij}<\frac1{100}\ (i\sim j),
+&&\frac4{25}<B_{ij}<\frac16\ (i\not\sim j,\ i\ne j),\label{eq:B-bounds}\\
+&M_{ii}>\frac{19}{10},
+&&M_{ij}>\frac1{10}\ (i\sim j),
+&&-\frac1{1000}<M_{ij}<0\ (i\not\sim j,\ i\ne j).\label{eq:M-bounds}
+\end{align}
+The proof checks signs of field elements exactly; no decimal estimates are
+used in these bounds.
+
+\subsection{Entropy comparison with a small negative diagonal}
+\begin{lemma}\label{lem:entropy}
+For every
+\[p\in\cC:=\{Eu+Fv:u,v\in\R_{\geq0}^{10},\ (u,v)\ne(0,0)\},\]
+one has
+\begin{equation}\label{eq:entropy-product}
+\prod_{i=1}^{10}(Bp)_i\geq\prod_{i=1}^{10}p_i.
+\end{equation}
+Equality holds if and only if \(p\) is a positive constant vector.
+\end{lemma}
+\begin{proof}
+The cone \(\cC\) is convex and contains every positive constant vector.
+For \(p=Eu+Fv\), put \(r=Bp=Fu+BFv\). Both \(p,r\) are strictly
+positive. By \eqref{eq:EF-bounds},
+\begin{equation}\label{eq:r-ratio}
+\frac{\max_i r_i}{\min_i r_i}<15.
+\end{equation}
+Define, wherever \(p>0\) and \(Bp>0\),
+\[\mathcal H(p)=\sum_i p_i\log p_i-\sum_i(Bp)_i\log(Bp)_i.\]
+Its Hessian is
+\begin{equation}\label{eq:Hessian}
+\nabla^2\mathcal H(p)=\diag(1/p)-B^{\mathsf T}\diag(1/r)B.
+\end{equation}
+Because \(B\) has column sums one, the following identity holds for every
+real vector \(v\):
+\begin{equation}\label{eq:signed-variance}
+v^{\mathsf T}\nabla^2\mathcal H(p)v
+=\sum_{j<k}p_jp_k W_{jk}
+\left(\frac{v_j}{p_j}-\frac{v_k}{p_k}\right)^2,
+\qquad W_{jk}=\sum_i\frac{B_{ij}B_{ik}}{r_i}.
+\end{equation}
+For clarity, this is an algebraic signed-weight variance identity: in row
+\(i\), expand
+\[\sum_j B_{ij}\frac{v_j^2}{p_j}
+-\frac{(\sum_jB_{ij}v_j)^2}{\sum_jB_{ij}p_j},\]
+then sum over \(i\). No nonnegativity assumption is made on the diagonal
+entries of \(B\).
+
+For distinct \(j,k\), at least three of the other eight vertices are
+nonadjacent to both. There are four if \(j\sim k\), and three otherwise.
+Their terms in \(W_{jk}\) are positive and have numerator greater than
+\((4/25)^2\). All other terms with \(i\notin\{j,k\}\) are positive.
+Only \(i=j,k\) can contribute negatively. Using
+\eqref{eq:B-bounds}--\eqref{eq:r-ratio} gives
+\begin{align}
+W_{jk}&>\frac{3(4/25)^2-2(1/700)(1/6)\,15}{\max_i r_i}\notag\\
+&=\frac{1219}{17500\max_i r_i}>0.\label{eq:W-positive}
+\end{align}
+Thus the Hessian is PSD on \(\cC\), and its quadratic form vanishes
+only on directions proportional to \(p\). The function \(\mathcal H\)
+is therefore convex along every segment in \(\cC\).
+
+Apply the supporting-hyperplane inequality at \(p\) to \(\one\):
+\[\mathcal H(\one)\geq\mathcal H(p)+\nabla\mathcal H(p)\cdot(\one-p).\]
+Since \(B\one=B^{\mathsf T}\one=\one\), one has
+\[\mathcal H(\one)=0,\qquad
+\nabla\mathcal H(p)=\log p-B^{\mathsf T}\log r.\]
+The function \(\mathcal H\) is homogeneous of degree one, since \(B\)
+preserves total mass; hence
+\(\nabla\mathcal H(p)\cdot p=\mathcal H(p)\). The supporting inequality
+reduces to
+\[0\geq\sum_i\log p_i-\sum_i\log r_i,\]
+which is \eqref{eq:entropy-product}. If \(p\) is not constant, the
+direction from \(p\) to \(\one\) is not proportional to any interior
+point of that segment. The strict pair weights in
+\eqref{eq:signed-variance} make the supporting inequality strict. Positive
+constant vectors give equality directly.
+\end{proof}
+
+\subsection{Extension from the face to the full slack cone}
+\begin{proposition}[Sharp Petersen product inequality]\label{prop:product}
+Let \(w\geq0\), \(w\ne0\), and \(y=Tw\). With the labels
+\eqref{eq:L}--\eqref{eq:H},
+\begin{equation}\label{eq:cone-product}
+\prod_Hy_H\leq\phi^{20}\prod_Ly_L.
+\end{equation}
+The inequality is strict if any component of \(w_H\) is positive.
+Equality holds exactly when \(w_H=0\) and \(w_L\) is a positive
+constant vector.
+\end{proposition}
+\begin{proof}
+Write \(x=w_L\), \(z=w_H\), and use
+\eqref{eq:normalized-matrices}. Define
+\[p=Ex+cFz,\qquad r=Bp=Fx+cBFz,\qquad q=Fx+Ez/c=r+Mz.\]
+Then \(p\in\cC\), so Lemma~\ref{lem:entropy} gives
+\(\prod_i r_i\geq\prod_i p_i\). We show that
+\(\prod_i q_i\geq\prod_i r_i\), strictly if \(z\ne0\).
+For \(0\leq t\leq1\), put
+\[q_t=r+tMz=Fx+(1-t)cBFz+tEz/c.\]
+All these vectors are strictly positive. Each column of \(F\) or \(BF\)
+has largest-to-smallest entry ratio less than 15, and each column of
+\(E\) has ratio less than 80. A nonzero nonnegative combination of
+vectors with ratio less than 80 retains that bound. Hence
+\begin{equation}\label{eq:qt-ratio}
+\max_i(q_t)_i/\min_i(q_t)_i<80.
+\end{equation}
+Every column of \(M\) has one diagonal entry, three adjacent entries,
+and six nonadjacent entries. Therefore
+\eqref{eq:M-bounds}--\eqref{eq:qt-ratio} imply, for every column \(j\),
+\begin{align}
+\sum_i\frac{M_{ij}}{(q_t)_i}
+&>\frac{19/10+3/10-80\cdot6/1000}{\max_i(q_t)_i}\notag\\
+&=\frac{43}{25\max_i(q_t)_i}>0.\label{eq:M-monotone}
+\end{align}
+It follows that
+\[\frac{d}{dt}\sum_i\log(q_t)_i
+=\sum_j z_j\sum_i\frac{M_{ij}}{(q_t)_i}\geq0,\]
+strictly if \(z\ne0\). Integrating proves
+\(\prod q\geq\prod r\geq\prod p\), with the stated strictness.
+Finally, \eqref{eq:block} gives \(y_H=ap\) and \(y_L=dq\), and
+\(a/d=\phi^2\). This proves \eqref{eq:cone-product}.
+
+Equality forces \(z=0\) by \eqref{eq:M-monotone}, and then \(Ex\)
+is constant by Lemma~\ref{lem:entropy}. Since \(E\) is invertible and
+\(E\one=\one\), this is equivalent to \(x\) being a positive constant
+vector. Conversely, these conditions give equality directly.
+\end{proof}
+
+\section{Completion of the lower bound and rigidity}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Suppose \(I_6-(1-\tau_*)P\) were positive definite on every principal
+triple. Equations \eqref{eq:minor-map}--\eqref{eq:slacks} give
+\(w>0\), \(y=Tw\), and nonzero Pl\"ucker coordinates. The finite sign
+classification places them, after a permutation, in one of the four
+representative chambers. The rational transport certificates exclude
+chambers \(0,1,2\). In chamber \(3\),
+\eqref{eq:ico-necessary} and Proposition~\ref{prop:product} contradict
+each other, since \(w_H>0\) makes the latter strict. Thus strict local
+positivity at \(\tau_*\) is impossible. The interpolation
+\eqref{eq:strict-interpolation} excludes every feasible \(\tau<\tau_*\).
+Together with the explicit attainment in \eqref{eq:conference}, this
+proves the theorem.
+\end{proof}
+
+\begin{corollary}[Endpoint rigidity]\label{cor:rigidity}
+Every rank-three projection \(P\) for which
+\(I_6-(1-\tau_*)P\) is 3-locally PSD is a signed-permutation conjugate
+of \(P_*\) in \eqref{eq:ico-projection}. Equivalently, all attaining
+matrices are signed-permutation conjugates of \(A_*\).
+\end{corollary}
+\begin{proof}
+At the endpoint, local semidefiniteness gives \(w\geq0\). Since
+\(\sum_Jy_J=1\) and \(G\) is invertible, \(w\ne0\), and thus
+\(y=Tw>0\). Chambers \(0,1,2\) are still excluded by the strict
+constant comparisons \(C_0^D<2^{40}\). In the icosahedral chamber,
+\eqref{eq:ico-necessary} and \eqref{eq:cone-product} force equality.
+Proposition~\ref{prop:product} gives \(w_H=0\), \(w_L=\alpha\one\)
+with \(\alpha>0\). Hence the ten \(y_L\)'s are equal, the ten
+\(y_H\)'s are equal, and their ratio is \(a/d=\phi^2\). The
+normalization determines them:
+\[y_L=\frac1{10(1+\phi^2)},\qquad
+y_H=\frac{\phi^2}{10(1+\phi^2)}.\]
+These are the normalized squared minors of the icosahedral frame.
+The 32-to-one reorientation argument in the sign classification shows
+that the signs differ from the chosen icosahedral representative only by
+row sign changes and an overall Pl\"ucker sign. After those changes, the
+normalized Pl\"ucker coordinates agree. Pl\"ucker coordinates determine
+the underlying three-plane: in any chart where a fixed three-row minor
+is nonzero, the remaining matrix entries are ratios of these minors.
+The orthogonal projection onto a plane is unique. This proves the claim.
+\end{proof}
+
+\section{What is certified and what is checked computationally}
+The proof uses only the following finite certificates:
+\begin{enumerate}
+\item the exhaustive sign enumeration and its four permutation orbits;
+\item the exact inverse \eqref{eq:inverse}, the Petersen labeling and
+ the thirty \(HH=LL+LH\) relations with their incidence counts;
+\item the three rational transport matrices in
+ Appendix~\ref{app:transports}, including 380 field inequalities;
+\item the explicit coefficient table and rational bounds
+ \eqref{eq:EF-bounds}--\eqref{eq:M-bounds}.
+\end{enumerate}
+The rest is the displayed mathematical argument. A field element is
+represented as \(a+b\sqrt5\) with rational \(a,b\). Its sign can be
+checked without floating point by comparing \(a^2\) and \(5b^2\) when
+\(a,b\) have opposite signs. An independent transport audit instead uses
+rational lower and upper bounds for \(\sqrt5\), whose squares are checked
+to lie below and above 5.
+
+From the case directory, run \texttt{python3 verification/verify\_all.py}
+to perform all checks using the Python standard library. The
+transport matrices were located by linear programming, but no numerical
+optimizer is required to verify them. Likewise, the entropy argument is a
+proof on the entire specified cone; numerical tests of its Hessian or of
+sampled planes are not part of the certificate. The result does not require
+an exactness claim about any finite SOS relaxation.
+
+\appendix
+\section{Sign representatives and indexing}\label{app:signatures}
+The twenty triples are always ordered lexicographically:
+\[\begin{gathered}
+123,124,125,126,134,135,136,145,146,156,\\
+234,235,236,245,246,256,345,346,356,456.
+\end{gathered}\]
+Order the thirty relations first by their common label \(i=1,\ldots,6\),
+then lexicographically by the four-element subset of \([6]\setminus\{i\}\).
+Number their displayed terms in \eqref{eq:plucker} as \(1,2,3\), retaining
+the minus sign on term 2. The following table records the dominant term;
+each five-digit block corresponds to one common label.
+
+\begin{center}\begin{tabular}{@{}crrrrrr@{}}\toprule
+Chamber & $i=1$ & $i=2$ & $i=3$ & $i=4$ & $i=5$ & $i=6$\\\midrule
+0 & 11223 & 11223 & 22222 & 22222 & 32211 & 32211\\
+1 & 11223 & 11223 & 22333 & 22222 & 33233 & 33233\\
+2 & 11223 & 11223 & 22333 & 22333 & 33322 & 33322\\
+3 & 33322 & 33233 & 32211 & 23311 & 21112 & 31121\\
+\bottomrule\end{tabular}\end{center}
+
+This data specifies each representative without a choice of coordinate
+magnitudes. In the accompanying JSON data and Python programs, ambient
+labels and term numbers are zero-based; the displayed mathematics here is
+one-based. The audit checks the conversion and the orientation signs.
+
+\section{Explicit rational transport matrices}\label{app:transports}
+For each chamber below, the listed negative triples index rows and the
+listed positive triples index columns, in precisely the displayed order.
+Every negative exponent is 3. The positive exponent vector is also given.
+The matrix is \(Q=N/q\), where \(N\) is the displayed integer matrix and
+\(q\) its stated denominator. Thus the exact balance identities are
+\[N\one=q\one,\qquad3\one^{\mathsf T}N=q(a_1,\ldots,a_m).\]
+The remaining check is, for every negative row label \(j\) and every
+triple \(k\),
+\begin{equation}\label{eq:appendix-transport-check}
+C_0t_{|j\cap k|}
+-\frac1q\sum_{i\in\mathcal P}N_{ji}t_{|i\cap k|}>0.
+\end{equation}
+There are \(6\cdot20+6\cdot20+7\cdot20=380\) such checks.
+They can be reproduced directly from the matrices and \eqref{eq:T}.
+For example, an entirely rational sign check uses
+\[\frac{2236067977499789}{10^{15}}<\sqrt5
+<\frac{2236067977499790}{10^{15}},\]
+with the two square comparisons verified by integer arithmetic. Applying
+these interval bounds to \eqref{eq:appendix-transport-check} gives lower
+bounds greater than \(60,32,10\) for the minimum gap in chambers
+\(0,1,2\), respectively, in the unscaled convention \eqref{eq:T}.
+
+\subsection{Chamber 0}
+Here \(C_0=\frac{9}{2}\), \(D=18\), and \(q=24\). The row and column orders are
+\[\begin{aligned}\mathcal N_0&=(124,126,156,234,345,356),\\
+\mathcal P_0&=(123,125,134,135,136,145,146,235,236,245,246,256,346,456).\end{aligned}\]
+The positive exponent vector is \(a=(1,1,1,1,1,3,1,1,3,1,1,1,1,1)\), and
+\[\begingroup\setlength{\arraycolsep}{4pt}Q_0=\frac1{24}\begin{pmatrix}
+3 & 0 & 5 & 0 & 0 & 7 & 5 & 0 & 1 & 0 & 3 & 0 & 0 & 0\\
+0 & 3 & 0 & 0 & 0 & 1 & 3 & 0 & 7 & 0 & 5 & 5 & 0 & 0\\
+0 & 5 & 0 & 5 & 3 & 7 & 0 & 0 & 1 & 0 & 0 & 3 & 0 & 0\\
+5 & 0 & 3 & 0 & 0 & 1 & 0 & 5 & 7 & 3 & 0 & 0 & 0 & 0\\
+0 & 0 & 0 & 0 & 0 & 7 & 0 & 3 & 1 & 5 & 0 & 0 & 3 & 5\\
+0 & 0 & 0 & 3 & 5 & 1 & 0 & 0 & 7 & 0 & 0 & 0 & 5 & 3\\
+\end{pmatrix}\endgroup.\]
+
+\subsection{Chamber 1}
+Here \(C_0=\frac{9}{2}\), \(D=18\), and \(q=24\). The row and column orders are
+\[\begin{aligned}\mathcal N_1&=(124,126,135,234,356,456),\\
+\mathcal P_1&=(123,125,134,136,145,146,156,235,236,245,246,256,345,346).\end{aligned}\]
+The positive exponent vector is \(a=(1,1,1,1,3,1,1,1,3,1,1,1,1,1)\), and
+\[\begingroup\setlength{\arraycolsep}{4pt}Q_1=\frac1{24}\begin{pmatrix}
+3 & 0 & 5 & 0 & 7 & 5 & 0 & 0 & 1 & 0 & 3 & 0 & 0 & 0\\
+0 & 4 & 0 & 0 & 1 & 3 & 0 & 0 & 7 & 0 & 5 & 4 & 0 & 0\\
+0 & 4 & 0 & 3 & 7 & 0 & 5 & 4 & 1 & 0 & 0 & 0 & 0 & 0\\
+5 & 0 & 3 & 0 & 1 & 0 & 0 & 4 & 7 & 4 & 0 & 0 & 0 & 0\\
+0 & 0 & 0 & 5 & 1 & 0 & 3 & 0 & 7 & 0 & 0 & 0 & 3 & 5\\
+0 & 0 & 0 & 0 & 7 & 0 & 0 & 0 & 1 & 4 & 0 & 4 & 5 & 3\\
+\end{pmatrix}\endgroup.\]
+
+\subsection{Chamber 2}
+Here \(C_0=\frac{18}{5}\), \(D=21\), and \(q=60\). The row and column orders are
+\[\begin{aligned}\mathcal N_2&=(124,126,135,234,256,346,456),\\
+\mathcal P_2&=(123,125,134,136,145,146,156,235,236,245,246,345,356).\end{aligned}\]
+The positive exponent vector is \(a=(1,1,1,1,1,3,1,1,3,3,3,1,1)\), and
+\[\begingroup\setlength{\arraycolsep}{4pt}Q_2=\frac1{60}\begin{pmatrix}
+0 & 8 & 9 & 0 & 3 & 14 & 0 & 0 & 2 & 14 & 10 & 0 & 0\\
+8 & 0 & 0 & 3 & 0 & 14 & 9 & 0 & 14 & 2 & 10 & 0 & 0\\
+3 & 3 & 3 & 14 & 14 & 0 & 3 & 14 & 0 & 0 & 0 & 3 & 3\\
+9 & 0 & 0 & 0 & 0 & 2 & 0 & 3 & 14 & 14 & 10 & 8 & 0\\
+0 & 9 & 0 & 0 & 0 & 2 & 0 & 3 & 14 & 14 & 10 & 0 & 8\\
+0 & 0 & 8 & 3 & 0 & 14 & 0 & 0 & 14 & 2 & 10 & 0 & 9\\
+0 & 0 & 0 & 0 & 3 & 14 & 8 & 0 & 2 & 14 & 10 & 9 & 0\\
+\end{pmatrix}\endgroup.\]
+
+
+\end{document}

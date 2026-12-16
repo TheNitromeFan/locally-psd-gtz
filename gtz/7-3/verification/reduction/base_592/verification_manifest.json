@@ -1,0 +1,299 @@
+{
+  "status": "PARTIAL: no unrestricted endpoint proof",
+  "target_cases": [
+    [
+      7,
+      3
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ]
+  ],
+  "canonical_classes": 604,
+  "labeled_families": 1278686,
+  "exact_linear_exclusions": 568,
+  "exact_degree4_exclusions": 24,
+  "positive_constant_certificates": 23,
+  "strictness_certificates": 1,
+  "total_exact_exclusions": 592,
+  "remaining_branches": [
+    0,
+    1,
+    3,
+    7,
+    15,
+    35,
+    36,
+    37,
+    39,
+    44,
+    32803,
+    32804
+  ],
+  "remaining_labeled_families": 5461,
+  "degree4_certificates": [
+    {
+      "branch": 45,
+      "file": "exact_degree4_branch_45.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 48,
+      "positive_atoms": 1071,
+      "square_atoms": 0
+    },
+    {
+      "branch": 47,
+      "file": "exact_degree4_branch_47.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 36,
+      "positive_atoms": 749,
+      "square_atoms": 0
+    },
+    {
+      "branch": 102,
+      "file": "exact_degree4_branch_102.json",
+      "degree": 4,
+      "certificate_type": "strictness_minor_square",
+      "gram_blocks": 0,
+      "positive_atoms": 41,
+      "square_atoms": 15
+    },
+    {
+      "branch": 103,
+      "file": "exact_degree4_branch_103.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 27,
+      "positive_atoms": 462,
+      "square_atoms": 0
+    },
+    {
+      "branch": 106,
+      "file": "exact_degree4_branch_106.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 40,
+      "positive_atoms": 1084,
+      "square_atoms": 0
+    },
+    {
+      "branch": 107,
+      "file": "exact_degree4_branch_107.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 40,
+      "positive_atoms": 592,
+      "square_atoms": 0
+    },
+    {
+      "branch": 110,
+      "file": "exact_degree4_branch_110.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 48,
+      "positive_atoms": 159,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32805,
+      "file": "exact_degree4_branch_32805.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 36,
+      "positive_atoms": 2384,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32807,
+      "file": "exact_degree4_branch_32807.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 27,
+      "positive_atoms": 242,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32812,
+      "file": "exact_degree4_branch_32812.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 27,
+      "positive_atoms": 60,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32813,
+      "file": "exact_degree4_branch_32813.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 36,
+      "positive_atoms": 175,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32815,
+      "file": "exact_degree4_branch_32815.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 27,
+      "positive_atoms": 636,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32838,
+      "file": "exact_degree4_branch_32838.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 30,
+      "positive_atoms": 788,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32839,
+      "file": "exact_degree4_branch_32839.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 30,
+      "positive_atoms": 724,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32840,
+      "file": "exact_degree4_branch_32840.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 20,
+      "positive_atoms": 894,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32841,
+      "file": "exact_degree4_branch_32841.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 20,
+      "positive_atoms": 571,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32842,
+      "file": "exact_degree4_branch_32842.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 64,
+      "positive_atoms": 346,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32843,
+      "file": "exact_degree4_branch_32843.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 64,
+      "positive_atoms": 429,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32846,
+      "file": "exact_degree4_branch_32846.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 40,
+      "positive_atoms": 450,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32870,
+      "file": "exact_degree4_branch_32870.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 36,
+      "positive_atoms": 429,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32874,
+      "file": "exact_degree4_branch_32874.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 40,
+      "positive_atoms": 931,
+      "square_atoms": 0
+    },
+    {
+      "branch": 32875,
+      "file": "exact_degree4_branch_32875.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 40,
+      "positive_atoms": 600,
+      "square_atoms": 0
+    },
+    {
+      "branch": 33348,
+      "file": "exact_degree4_branch_33348.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 18,
+      "positive_atoms": 146,
+      "square_atoms": 0
+    },
+    {
+      "branch": 33349,
+      "file": "exact_degree4_branch_33349.json",
+      "degree": 4,
+      "certificate_type": "positive_constant",
+      "gram_blocks": 36,
+      "positive_atoms": 809,
+      "square_atoms": 0
+    }
+  ],
+  "degree4_obstruction": "Exact pseudoexpectation for the all-negative-determinant branch with diagonal, trace and pair bounds",
+  "higher_order_search_status": "Numerical results are separate from exact certificates",
+  "dependencies": [
+    "The previously verified real GTZ(6,3) theorem for the deletion bound",
+    "Weighted rank-two GTZ and weighted complement duality for analytic reductions"
+  ],
+  "sha256": {
+    "audit_degree4_chart.py": "7868052ab220ed0f6aec99b82148e7c6331096496ced4c0dd453f9f42682122d",
+    "canonical_lp.json": "d860ad7d65300c8b18b45d7259e4c10ea1472a331a566902a23071a8b477fc7e",
+    "exact_degree4_branch_102.json": "fca86a405e7682a36a0a63ff5cf46500e5c749c4d618d90ed14c7a67307d82a8",
+    "exact_degree4_branch_103.json": "3755137485cec3e01bb2a79b463fdd8dd8fd5a2b7406d838b05b914b958bbb1c",
+    "exact_degree4_branch_106.json": "e12490c19d44aecefa48ab14c18f494950e8e5d69d82f57fc9f82b438cf53912",
+    "exact_degree4_branch_107.json": "793c12fc2515a9713b0322b07895e71b5e7497febf8da78158f8dd22c919d867",
+    "exact_degree4_branch_110.json": "6b0820df7f7df43e2783026d26a35c2433f160fc166f17d569cc4e94f299a6f1",
+    "exact_degree4_branch_32805.json": "b3cf6e48c19b85726d0dc46d2a54e5792cfc2211b7fc6fff675aa99771e7db44",
+    "exact_degree4_branch_32807.json": "870a94b8aca9c77d1f9353f9134c6f8da9f35414365de96dcf50d8a0ab98a672",
+    "exact_degree4_branch_32812.json": "cdbae73505fd5c5461ef0dbd061cd2f2af0802759de3f23e602134cafc436683",
+    "exact_degree4_branch_32813.json": "90703bf95ff7a9f048e046bedd54f2d7fac04cb2e6c45cc9d122fb2ee9aec1de",
+    "exact_degree4_branch_32815.json": "da47b7b592b1b0479e34d84d1eb357dffa4dd69d2cb2942562ea9e392828538c",
+    "exact_degree4_branch_32838.json": "c871431a53e1766facd2b8b904aa70253d17ace4ccc407f090d148c599787452",
+    "exact_degree4_branch_32839.json": "0e21c016594bbf638a30fa607664054b61e1491f2639448238aeb26ec2c27895",
+    "exact_degree4_branch_32840.json": "5c8436b41669dabbed079c02d0c134b2d7dea13cfd85f6826af1e77d4b9ed31b",
+    "exact_degree4_branch_32841.json": "80d887291391b7c83081b03ae1872bb7a560b2c707dde407effd56abfbbf5be5",
+    "exact_degree4_branch_32842.json": "06a14c8c2d238dba7d7e9ffc1acde4b9330f36a71bf4e0e1aa99ccf395cf1caa",
+    "exact_degree4_branch_32843.json": "7c9e71ee8d4e1df32c1725ea07da9e88685183476c00e0e9e804c2a81a5a09b5",
+    "exact_degree4_branch_32846.json": "648d40044dd7129c0093ce0247ea010ad09e2c37dcc14cc7875d4cc8e28848f9",
+    "exact_degree4_branch_32870.json": "78497fa1bfb56b2d8fb6ad1a785c6d440c8f3e6fd8658290d085a7352030150d",
+    "exact_degree4_branch_32874.json": "b3eb74d78f53e114fa5d68d62feb3031edcd6ba04b1e946bd3edabe7fc5d6899",
+    "exact_degree4_branch_32875.json": "42fca639de8c02fe6c768dfe97b7df1fdcdaf2c34d539aa365abfa65575ac064",
+    "exact_degree4_branch_33348.json": "3fae49147559ec00fe6c1abe9ec103ce28f007d2a6800f5fb355117d63744a48",
+    "exact_degree4_branch_33349.json": "e0dcad89c3f7517704262c65e311b192b2e0c507f259d3eb686d28a49927a6af",
+    "exact_degree4_branch_45.json": "f43afbfd0b9fd5cf463ab4283d763fced8d3b87bea5b85696b9861ad55378194",
+    "exact_degree4_branch_47.json": "9a866aebd867c8cd2a1985ad54b1daadeb3cc137ab0efbba0ed6e03d5743d7a2",
+    "run_all.py": "d3c713a50bf47d0e6dcd3cb61250c05885797d39ccb373eacc405c3f6672b09d",
+    "verify_canonical_7_3.py": "9ff5f178d1223016f431a7eec9ca5d65f2c58a5af702e2013ae2e2e815b9fe76",
+    "verify_degree4_branch.py": "ba257fbc307a34d0feb26cf2718f9ff3df362a1749a3afb1260c46c7d9239e57",
+    "verify_exact_extremizers.py": "43fbfef5a8af337fc6026aabf58db15c23830bfacda57a43b80435c02daffa49",
+    "verify_order2_obstruction_8_3.py": "d41d803bb35a26abd6218ec67f559aa14a6f50eaa838b95e17165cc92adb75cc",
+    "verify_order2_obstruction_s7.py": "da836962bcdae0c4afb1a9ed1a7726d228efba3f875081dad29dfab7fd8d77a4",
+    "verify_radon_counterexample.py": "ce86fcca207b221b897c3fff8baf9ae446bc79d8e1d46f55a84d8478ec8b2ccc",
+    "verify_two_endpoint_obstruction.py": "e78c9c99ac5e078e28018f9c45b960e57eb7f7f8f4b700b5a0fc9e18f4dba9f3"
+  }
+}

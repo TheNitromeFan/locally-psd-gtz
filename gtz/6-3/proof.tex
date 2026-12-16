@@ -1,0 +1,697 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cI}{\mathcal I}
+\title{Exact certificates for the real GTZ problem\\in the case $(n,d,k)=(6,3,3)$}
+\author{}\date{November 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that every real $6\times3$ matrix with orthonormal columns has a
+three-row submatrix whose smallest singular value is at least $1/\sqrt6$,
+and that this constant is sharp. The proof gives an exact Pl\"ucker-coordinate
+analogue of the smallest-eigenvalue selection problem. A canonical sign
+classification has $194$ permutation orbits; $192$ are excluded by rational
+linear identities. The remaining two are excluded by exact degree-six and
+degree-ten polynomial certificates, with independent verification using only
+integer and rational arithmetic. All analytic ingredients, including a
+weighted rank-two selection lemma and the required generic perturbations,
+are proved here. We also explain the geometric meaning of the quartic that
+appears in the degree-ten certificate and the methodology used to find it.
+The accompanying Python scripts check the supplied JSON certificates
+using only the standard library.
+\end{abstract}
+
+\section{Objective and scope}
+For a real $6\times3$ matrix $U$ with $U^{\mathsf T}U=I_3$, put
+\[
+P=UU^{\mathsf T},\qquad B_S=U_S^{\mathsf T}U_S,\qquad
+F(U)=\max_{|S|=3}\lambda_{\min}(B_S).
+\]
+We also write $F(P)=\max_{|S|=3}\lambda_{\min}(P[S])$.
+The Gram matrices $B_S$ and $P[S]=U_SU_S^{\mathsf T}$ have the same
+spectrum. The exact value is
+\[
+\beta_{6,3}:=\min_{U^{\mathsf T}U=I_3} F(U)=\frac16.
+\]
+Equivalently, every such $U$ has a three-row submatrix with
+$\sigma_{\min}(U_S)\ge1/\sqrt6$. Sun~\cite{Sun} describes the real
+range $3\le k\le n-3$ as open. The argument below
+establishes this first interior case by exact computer-assisted certificates.
+
+The earlier locally-PSD objective was
+$\min_P\max_S\lambda_{\max}(P[S])$. Here
+\[
+B_{S^c}=I_3-B_S,
+\qquad
+F(U)=1-\min_{|S|=3}\lambda_{\max}(B_S),
+\]
+and therefore
+\[
+\beta_{6,3}=1-\max_U\min_{|S|=3}\lambda_{\max}(B_S).
+\]
+The order of the two optimizations changes. Previous locally-PSD endpoints
+do not give this bound by direct substitution.
+
+\section{An exact analogue of the Pl\"ucker inequalities}
+Let $U\in\R^{n\times k}$ have orthonormal columns, and set
+$p_I=\det U_I$ for $|I|=k$. Write $N=\sum_Ip_I^2=1$.
+For $S\subseteq[n]$, $|S|=d$, Cauchy--Binet gives
+\begin{align*}
+\det(I_d+zP[S])
+&=\det(I_k+zU_S^{\mathsf T}U_S)\\
+&=\sum_{|I|=k}p_I^2(1+z)^{|I\cap S|}.
+\end{align*}
+It follows that
+\[
+e_j(P[S])=\sum_{|I|=k}\binom{|I\cap S|}{j}p_I^2.
+\]
+Define the quadratic polynomials
+\begin{equation}\label{eq:general}
+G_{S,r}(t)=\sum_{|I|=k}
+\left[\sum_{j=0}^r(-t)^{r-j}
+\binom{d-j}{r-j}\binom{|I\cap S|}{j}\right]p_I^2,
+\qquad 1\le r\le d.
+\end{equation}
+These satisfy $G_{S,r}(t)=e_r(P[S]-tI_d)$.
+
+\begin{proposition}\label{prop:tests}
+For every real orthonormal frame and every $S$,
+\[
+\lambda_{\min}(P[S])\ge t
+\quad\Longleftrightarrow\quad
+G_{S,r}(t)\ge0\quad(1\le r\le d).
+\]
+\end{proposition}
+\begin{proof}
+If the shifted eigenvalues are nonnegative, their elementary symmetric
+polynomials are nonnegative. Conversely, if all these polynomials are
+nonnegative, the polynomial $\prod_i(x+\mu_i)$ has nonnegative coefficients
+and a positive leading coefficient. It is strictly positive for $x>0$.
+A negative real eigenvalue $\mu_i$ would give the positive root $-\mu_i$.
+\end{proof}
+
+Thus the exact optimization reformulation is
+\[
+\min\left\{t:\ \exists\text{ real normalized Pl\"ucker }p,\quad
+\forall |S|=d,\quad \bigvee_{r=1}^d \bigl[G_{S,r}(t)\le0\bigr]\right\}.
+\]
+Here the normalized Pl\"ucker equations impose decomposability and
+$\sum_Ip_I^2=1$. The weak disjunction expresses
+$\lambda_{\min}(P[S])\le t$, because positive definiteness is equivalent
+to strict positivity of all the shifted elementary symmetric polynomials.
+For a strict counterexample to a proposed lower bound, the corresponding
+disjunction uses $G_{S,r}(t)<0$.
+
+GTZ uses $d=k$. When $d>k$, the smallest eigenvalue of $P[S]$ is
+identically zero; thus the choice of Gram-matrix dimension matters in
+general, although not in the present square case.
+
+For $(n,d,k)=(6,3,3)$ put
+\[
+A_r(S)=\sum_{|I\cap S|=r}p_I^2,\quad r=0,1,2,3,
+\qquad t=\frac16.
+\]
+The integer coefficient forms of the three tests are
+\begin{equation}\label{eq:L}
+\begin{aligned}
+L_1(S)&=-A_0+A_1+3A_2+5A_3=2e_1(B_S-tI),\\
+L_2(S)&= A_0-3A_1+5A_2+25A_3=12e_2(B_S-tI),\\
+L_3(S)&=-A_0+5A_1-25A_2+125A_3=216\det(B_S-tI).
+\end{aligned}
+\end{equation}
+The target is that some triple has all three tests nonnegative.
+A strict counterexample requires, for every triple, at least one test to
+be strictly negative. This disjunction is the main logical difference
+from a simultaneous local-PSD feasibility problem.
+
+\section{Sharpness: an explicit attaining projection}
+Let $J$ denote the $3\times3$ all-ones matrix and set
+\begin{equation}\label{eq:sharp}
+P_*=\frac1{18}
+\begin{pmatrix}5J&-\sqrt5 J\\-\sqrt5 J&18I_3-5J\end{pmatrix}.
+\end{equation}
+Direct multiplication gives $P_*^2=P_*$ and $\tr P_*=3$, so it is a
+rank-three orthogonal projection. For a triple $S$, let $r$ be its number
+of indices in $\{1,2,3\}$. The complete list of spectra is
+\begin{center}
+\begin{tabular}{@{}ccl@{}}\toprule
+$r$&Number of triples&Spectrum of $P_*[S]$\\\midrule
+0&1&$1/6,1,1$\\
+1&9&$1/6,5/9,1$\\
+2&9&$0,4/9,5/6$\\
+3&1&$0,0,5/6$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $F(P_*)=1/6$ and $\beta_{6,3}\le1/6$ exactly. Ten triples are
+singular and the other ten have minimum eigenvalue $1/6$.
+This is a four-direction frame, with one direction repeated three times.
+No uniqueness classification is asserted.
+
+\section{Complement symmetry and finite branching}
+Suppose $F(U)<1/6$. Every complementary pair then satisfies
+\[
+\lambda_{\min}(B_S)<1/6,\qquad
+\lambda_{\max}(B_S)>5/6.
+\]
+Consequently
+\begin{equation}\label{eq:trace}
+5/6<\tr B_S<13/6,\qquad L_1(S)>2/3.
+\end{equation}
+Only $L_2$ or $L_3$ can therefore fail. Furthermore,
+\[
+L_2(S)+L_2(S^c)=2N+24(p_S^2+p_{S^c}^2)>0.
+\]
+Both $L_2$ tests cannot be negative. The strict failure conditions are
+therefore covered exactly by three alternatives per complementary pair:
+\begin{equation}\label{eq:branches}
+\begin{array}{c|cc}
+\text{digit}&\text{test on }S&\text{test on }S^c\\\hline
+0&L_3(S)<0&L_3(S^c)<0\\
+1&L_2(S)<0&L_3(S^c)<0\\
+2&L_3(S)<0&L_2(S^c)<0.
+\end{array}
+\end{equation}
+Every listed alternative makes both selected blocks fail the PSD test;
+conversely, every strict GTZ counterexample admits at least one choice for
+each pair. Cases with a shifted eigenvalue equal to zero are included by
+the $L_2$ alternatives where necessary.
+
+For a strict counterexample we may assume that none of the $20$
+shifted determinants vanishes. We will also arrange $D(p)\ne0$, for the
+quartic $D$ defined in \eqref{eq:conic}. Here is an elementary simultaneous
+perturbation argument. For a full-rank raw matrix $X$, set
+$U=X(X^{\mathsf T}X)^{-1/2}$. Then
+\[
+\det(B_S-I_3/6)=
+\frac{\det(X_S^{\mathsf T}X_S-X^{\mathsf T}X/6)}{\det(X^{\mathsf T}X)}.
+\]
+Take the fixed direction $V$ whose rows are
+$e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3$.
+Exactly, $\det(V^{\mathsf T}V)=20$ and $D(V)=1$. The twenty integers
+$\det(6V_S^{\mathsf T}V_S-V^{\mathsf T}V)$ are all nonzero; their distinct
+values are $-176,-116,-80,4,16,304$.
+For any initial isometry $U_0$, put $X(\varepsilon)=U_0+\varepsilon V$.
+Each shifted-determinant numerator is a degree-six polynomial in
+$\varepsilon$ with nonzero leading coefficient, and $D(X(\varepsilon))$
+is a degree-twelve polynomial with leading coefficient one.
+Avoid their finitely many roots and take $\varepsilon$ sufficiently small.
+Column normalization preserves nonvanishing; for $D$ it multiplies the
+value by $\det(X^{\mathsf T}X)^{-2}>0$. The normalized matrix tends to
+$U_0$, so all strict counterexample inequalities are preserved.
+This perturbation concerns only a hypothetical strict counterexample;
+it imposes no nondegeneracy assumption on an attaining frame.
+
+There is then a canonical choice of digit for each complementary pair.
+If the eigenvalues of $B_S$ are $\alpha\le\beta\le\gamma$, we have
+$\alpha<1/6$ and $\gamma>5/6$. Consequently
+\[
+L_3(S)>0\quad\Longleftrightarrow\quad\beta<1/6,
+\qquad
+L_3(S^c)>0\quad\Longleftrightarrow\quad\beta>5/6.
+\]
+These events are disjoint. Use digit $1$ in the first case, digit $2$ in
+the second, and digit $0$ otherwise. A triple using $L_2<0$ will be called
+\emph{marked}. Every marked triple therefore also satisfies $L_3>0$.
+To check $L_2<0$ when $\beta<1/6$, write the shifted eigenvalues as
+$-a,-b,c$, with $0<a,b\le1/6$ and $c>2/3$. Their second elementary
+symmetric polynomial is $ab-c(a+b)<0$.
+
+There are ten unordered complementary pairs, hence $3^{10}=59049$
+canonical digit assignments. Exact enumeration gives $194$ orbits under
+coordinate permutation by $S_6$. The necessary inequalities developed
+next will eliminate $192$ of these orbits using rational linear identities.
+
+\section{Weighted GTZ as an analytic reduction}
+Throughout the rank-one decompositions below, row vectors are regarded as
+column vectors when taking their outer products.
+The following weighted rank-two result is proved by Sun~\cite[Theorem 1.1]{Sun}:
+if $W\in\R^{m\times2}$ satisfies $W^{\mathsf T}W=I_2$, and
+$0<w_i<1$, $\sum_iw_i\le1$, then some two-row square block satisfies
+\begin{equation}\label{eq:weighted2}
+W_TW_T^{\mathsf T}\succeq\diag(w_i:i\in T).
+\end{equation}
+This is equivalent to Sun's stated inverse-norm inequality. We include a
+self-contained proof, using weighted complement duality and elimination
+of dependent rank-one matrices, so that the subsequent reductions do not
+require an external theorem as an unverified input.
+
+\subsection{Weighted complement duality}
+\begin{lemma}\label{lem:weighted-dual}
+The weighted selection statement in rank $r$ for $m$ rows implies the
+same weighted statement in rank $m-r$ for $m$ rows.
+\end{lemma}
+\begin{proof}
+Let $F$ have $k=m-r$ orthonormal columns, and let $V$ be an orthonormal
+complement. Define
+\[
+H=V^{\mathsf T}\diag\left(\frac{w_i}{1-w_i}\right)V,
+\qquad
+W=\diag\sqrt{\frac{w_i}{1-w_i}}\,VH^{-1/2}.
+\]
+Positive weights give $H\succ0$, and $W^{\mathsf T}W=I_r$.
+Weighted selection of an $r$-row block $T$ implies
+\[
+V_T^{\mathsf T}\diag\left(\frac1{1-w_i}\right)V_T\succeq H.
+\]
+The corresponding sum over all rows equals $I_r+H$. For $S=T^c$ it follows
+that $V_S^{\mathsf T}\diag(1/(1-w_i))V_S\preceq I_r$.
+The equivalence between $X^{\mathsf T}X\preceq I$ and $XX^{\mathsf T}\preceq I$
+then gives
+\[
+F_SF_S^{\mathsf T}=I_k-V_SV_S^{\mathsf T}\succeq\diag(w_i:i\in S).
+\]
+\end{proof}
+Rank one is immediate: if the squared entries sum to one and the weights
+sum to at most one, some squared entry is at least its weight.
+
+\begin{lemma}\label{lem:weighted-two}
+The weighted selection statement holds in rank two for every number of rows.
+\end{lemma}
+\begin{proof}
+Write the rows of the given isometry as $u_i$, and put
+$a_i=u_i/\sqrt{w_i}$. Thus
+$I_2=\sum_iw_i a_ia_i^{\mathsf T}$. Delete any zero rows. If more than
+three rows remain, the matrices $a_ia_i^{\mathsf T}$ are linearly dependent
+in the three-dimensional space $\Sym_2$. Choose a nonzero dependence
+$\sum_i\gamma_i a_ia_i^{\mathsf T}=0$ with $\sum_i\gamma_i\le0$.
+Taking traces shows that the dependence has both positive and negative
+coefficients. Increase $\theta$ from zero until the first of the weights
+$w_i+\theta\gamma_i$ vanishes. This preserves the isotropic decomposition,
+nonnegativity of every weight, and the upper bound one on their sum.
+Repeat on the surviving rows. The result is
+\[
+I_2=\sum_{i\in R}\alpha_i a_ia_i^{\mathsf T},\qquad
+|R|\le3,\quad \alpha_i>0,\quad \sum_{i\in R}\alpha_i\le1.
+\]
+At least two rows survive, so every $\alpha_i<1$.
+For two rows weighted selection is immediate from orthogonality; for
+three rows it follows from rank one and Lemma~\ref{lem:weighted-dual}.
+Apply this to the isometry with rows $\sqrt{\alpha_i}a_i$. The selected
+two-row block satisfies $A_TA_T^{\mathsf T}\succeq I_2$ after diagonal
+congruence. A second congruence by the original $\sqrt{w_i}$ gives
+$U_TU_T^{\mathsf T}\succeq\diag(w_i:i\in T)$, as required.
+\end{proof}
+Together with Lemma~\ref{lem:weighted-dual}, this proves weighted
+rank-three GTZ for every row count at most five (row count three is
+immediate, and counts four and five are dual to ranks one and two).
+
+\subsection{An entire quartic hypersurface is settled}
+\begin{theorem}\label{thm:conic}
+GTZ holds for a real $6\times3$ isometry whenever the six row outer products
+$u_iu_i^{\mathsf T}$ are linearly dependent, where $u_i$ denotes the transpose
+of its $i$th row.
+\end{theorem}
+\begin{proof}
+Put $a_i=\sqrt6 u_i$, so $I_3=\sum_i(1/6)a_ia_i^{\mathsf T}$.
+A zero row can immediately be deleted while retaining weights with sum at
+most one. Otherwise choose a nonzero dependence
+$\sum_i\gamma_i a_ia_i^{\mathsf T}=0$ and its sign so that
+$\sum_i\gamma_i\le0$. At least one $\gamma_i$ is negative. Increase
+$\theta$ in the weights $1/6+\theta\gamma_i$ until a first weight is zero.
+The remaining positive weights $\alpha_i$ obey
+\[
+I_3=\sum_{i=1}^m\alpha_i a_ia_i^{\mathsf T},\quad
+m\le5,\quad \sum_i\alpha_i\le1.
+\]
+Apply weighted rank-three selection to the isometry with rows
+$\sqrt{\alpha_i}a_i$. Congruence by the diagonal inverse square roots gives
+$A_SA_S^{\mathsf T}\succeq I_3$ for the unweighted rows $a_i$, hence
+$U_SU_S^{\mathsf T}\succeq I_3/6$.
+\end{proof}
+
+In particular, the theorem covers arbitrary frames with at most five
+projective row directions, including unequal row lengths.
+Its Pl\"ucker form is especially simple. If $u_i=(x_i,y_i,z_i)$, then
+\begin{equation}\label{eq:conic}
+\begin{split}
+\det\bigl[(x_i^2,y_i^2,z_i^2,x_iy_i,x_iz_i,y_iz_i)\bigr]_{i=1}^6
+&=D(p),\\
+D(p)&=p_{124}p_{135}p_{236}p_{456}
+-p_{123}p_{145}p_{246}p_{356}.
+\end{split}
+\end{equation}
+The accompanying verifier expands both sides as polynomials in eighteen
+independent variables; all 720 terms agree exactly. Thus GTZ holds on the
+entire locus $D(p)=0$. When the rows are nonzero, this is the condition that their six
+projective directions lie on a possibly degenerate conic.
+The polynomial changes by the permutation sign under row permutation,
+is unchanged by individual row signs, and satisfies $D(*p)=-D(p)$ under
+Hodge complementation. Any remaining counterexample must have $D(p)\ne0$.
+
+\subsection{Diagonal restrictions}
+\begin{proposition}\label{prop:diagonal}
+If some $P_{ii}\ge13/18$ or $P_{ii}\le5/18$, then GTZ holds.
+\end{proposition}
+\begin{proof}
+For $d=P_{ii}\ge13/18$, choose coordinates with $u_i=(\sqrt d,0,0)$.
+Write the five remaining rows as $(a_j,v_j)$, where $v_j\in\R^2$.
+Then $V^{\mathsf T}V=I_2$ and $\sum_ja_j^2=1-d$.
+For $t=1/6$, put
+\[
+\gamma=\frac{t}{d-t},\qquad w_j=t+2\gamma a_j^2.
+\]
+These are positive and
+\[
+\sum_jw_j=5t+\frac{2t(1-d)}{d-t}\le1
+\quad\Longleftrightarrow\quad d\ge13/18.
+\]
+Weighted rank-two GTZ selects two rows with
+$V_TV_T^{\mathsf T}\succeq tI_2+2\gamma\diag(a_j^2)$.
+The Schur complement of the selected triple's shifted Gram matrix is
+$V_TV_T^{\mathsf T}-tI_2-\gamma aa^{\mathsf T}$, which is PSD because
+\[
+2\diag(a^2,b^2)-(a,b)^{\mathsf T}(a,b)=(a,-b)^{\mathsf T}(a,-b)\succeq0.
+\]
+Finally, $F(I-P)=F(P)$: $(I-P)[S]$ has the same spectrum as $P[S^c]$.
+Apply the upper-diagonal case to the complementary projection.
+\end{proof}
+Consequently every strict counterexample satisfies
+\begin{equation}\label{eq:diag}
+5/18<P_{ii}<13/18\quad\text{for every }i.
+\end{equation}
+The same pivot argument with $d\ge1/2$ gives the unconditional lower bound
+\[
+\beta_{6,3}\ge\frac{9-\sqrt{41}}{20}\approx0.1298437881.
+\]
+Indeed $5t+t/(1/2-t)\le1$ at this value. This weaker bound is not the
+conjectured endpoint.
+
+\subsection{Additional necessary pair inequalities}
+For a pair $i,j$, put $a=P_{ii}+P_{jj}$ and $b=\det P[\{i,j\}]$.
+Every strict counterexample satisfies
+\begin{equation}\label{eq:pair}
+45a-72b>25,\qquad27a-72b>7.
+\end{equation}
+To prove the first, suppose $45a-72b\le25$ and use $a<13/9$ from
+\eqref{eq:diag}. Let $B=u_iu_i^{\mathsf T}+u_ju_j^{\mathsf T}$ and
+$H=(5/6)I_3-B$. The product of its two nontrivial shifted eigenvalues is
+\[
+h=25/36-5a/6+b\ge(25-15a)/72>0.
+\]
+Their sum is $5/3-a>0$, so $H\succ0$. Furthermore,
+\[
+\tr H^{-1}=\frac65+\frac{5/3-a}{h}\le6.
+\]
+The four remaining rows have Gram sum $H+I_3/6$, so the sum of their
+$H^{-1}$ leverage scores is at most four. One row $u$ has
+$u^{\mathsf T}H^{-1}u\le1$, implying $H-uu^{\mathsf T}\succeq0$.
+The other three rows consequently have Gram matrix at least $I_3/6$.
+The second inequality follows by replacing $(a,b)$ with
+$(2-a,1-a+b)$ under projection complementation.
+
+Both inequalities are linear in the squared Pl\"ucker variables: if
+$A_r^{ij}=\sum_{|I\cap\{i,j\}|=r}p_I^2$, their positive forms have
+coefficient vectors $(-25,20,-7)$ and $(-7,20,-25)$, respectively.
+
+\subsection{Canonical interlacing inequalities}
+For a marked triple $S$, its middle eigenvalue is less than $1/6$.
+For every pair $T=\{i,j\}\subset S$, interlacing gives
+$\lambda_{\min}(P[T])<1/6$. On the other hand,
+$\lambda_{\max}(P[T])\ge P_{ii}>5/18>1/6$. Hence
+\[
+\det(P[T]-I_2/6)<0.
+\]
+For a pair $T\subset S^c$, the same argument at $5/6$ gives
+$\lambda_{\max}(P[T])>5/6$ and
+$\lambda_{\min}(P[T])\le P_{ii}<13/18<5/6$. Thus every canonical
+counterexample obeys
+\begin{equation}\label{eq:interlace}
+\begin{aligned}
+B_{ij}:=6(d_i+d_j)-36b_{ij}-N&>0&&\text{if }\{i,j\}\subset S,\\
+C_{ij}:=30(d_i+d_j)-36b_{ij}-25N&>0&&\text{if }\{i,j\}\subset S^c,
+\end{aligned}
+\end{equation}
+where $d_i=\sum_{I\ni i}p_I^2$, $b_{ij}=\sum_{I\supset\{i,j\}}p_I^2$,
+and $N=\sum_Ip_I^2$. These are homogeneous quadratic polynomials. Their
+coefficient vectors, indexed by $|I\cap\{i,j\}|=0,1,2$, are
+$(-1,5,-25)$ and $(-25,5,-1)$, respectively.
+
+\section{A finite exact reduction to the determinant-only case}
+\subsection{192 rational linear certificates}
+Set $q_I=p_I^2$. For each of the $194$ canonical assignments, form the
+strictly negative inequality rows from its selected $L_2$ and $L_3$
+tests; the diagonal, trace, and pair restrictions
+\eqref{eq:diag}, \eqref{eq:trace}, \eqref{eq:pair}; and, for each marked
+triple, $-L_3$ and the negative forms of \eqref{eq:interlace}.
+All of these rows are linear functions of the twenty $q_I$.
+
+For $192$ assignments, the data give nonnegative rational weights
+$a_j$, not all zero, such that
+\begin{equation}\label{eq:linear-cert}
+\sum_j a_j\ell_j(q)=\sum_I c_Iq_I,\qquad c_I\ge0,
+\end{equation}
+where every premise $\ell_j(q)$ is strictly negative. The left side is
+strictly negative while the right side is nonnegative, a contradiction.
+There are $2573$ positive multipliers across the $192$ identities.
+No Pl\"ucker relations are required for these exclusions.
+
+The standalone verifier derives every inequality row from its mathematical
+formula, rather than trusting a supplied coefficient table. It enumerates
+all $720$ permutations, checks the $194$ disjoint orbits cover all $59049$
+assignments, and verifies every rational identity coefficient by coefficient.
+Only the following two orbit representatives survive:
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+Case&Canonical sign conditions\\\midrule
+0&$L_3(S)<0$ for all $20$ triples\\
+1&$L_2(123)<0$, $L_3(123)>0$, and $L_3(S)<0$ for $S\ne123$\\
+\bottomrule\end{tabular}
+\end{center}
+The certificate data also contain exact feasible points in the relaxed
+$q$-systems for these two cases. Neither is realizable as the squared coordinates of a real Pl\"ucker
+vector; they are not GTZ counterexamples.
+
+As a small illustration of the linear certificates, consider the case
+where the marked triples are $123$ and $124$. Put $D_S=L_3(S)$.
+The following identity holds in the $q$ variables:
+\begin{align*}
+0={}&-5(D_{456}+D_{356})
+-4(D_{346}+D_{345}+D_{256}+D_{156})\\
+&+5(D_{123}+D_{124})
++10(C_{45}+C_{46}+B_{14}+B_{24})\\
+&+216(q_{125}+q_{126}+q_{134}+q_{234}).
+\end{align*}
+Every displayed term is nonnegative in that canonical case, and its
+nonzero determinant terms are strictly positive. This proves the exclusion
+directly.
+
+\subsection{A degree-six certificate for case 1}
+Let $G=S_{\{1,2,3\}}\times S_{\{4,5,6\}}$, a group of order $36$,
+and let $\cI$ denote the Pl\"ucker ideal of $\operatorname{Gr}(3,6)$.
+The certificate is the exact identity
+\begin{equation}\label{eq:case1}
+\boxed{\sum_{g\in G}g\cdot
+\left(\sum_{\alpha=1}^{90}c_\alpha
+\Bigl[\prod_{j\in J_\alpha}h_j(p)\Bigr]f_\alpha(p)^2\right)
+\equiv0\pmod{\cI}.}
+\end{equation}
+All $c_\alpha$ are positive rational numbers. Each $h_j$ is a strictly
+positive necessary inequality for this canonical case, including
+$L_3(123)>0$, and each $f_\alpha$ has integer coefficients and degree
+$3-|J_\alpha|$. There are $15$ pure squares, $74$ terms consisting of a
+single generator times a square, and one product of three generators.
+
+The distinguished product has coefficient exactly one:
+\begin{equation}\label{eq:case1-positive}
+\boxed{(18d_1-5N)(13N-18d_2)L_3(123).}
+\end{equation}
+Its three factors are strictly positive in any canonical counterexample
+of case 1. All other terms in \eqref{eq:case1} are nonnegative. Thus the
+identity is impossible on that case.
+
+The oriented group expansion has $5450$ nonzero Pl\"ucker monomials.
+The primary exact checker derives the Pl\"ucker straightening rules and
+reduces the entire polynomial to zero in $4172$ steps. An independent
+checker replaces every $p_I$ by the actual determinant of rows $I$ of
+$[I_3;X]$, where $X$ has nine independent entries, and verifies that every
+resulting coefficient is zero. This second calculation uses no Pl\"ucker
+normal-form routine. All rational signs and generator choices are checked
+as well. The coefficients require at most $189$ decimal digits.
+
+\begin{theorem}\label{thm:remaining}
+If a strict real GTZ counterexample for $(6,3)$ exists, then there is one
+with
+\begin{equation}\label{eq:remaining}
+\boxed{L_3(S)<0\quad\text{for every }|S|=3,\qquad D(p)\ne0.}
+\end{equation}
+It also satisfies the normalized Pl\"ucker equations and all the
+necessary diagonal, trace, and pair inequalities proved above.
+\end{theorem}
+\begin{proof}
+Perturb a strict counterexample to avoid the shifted determinant zero
+sets and assign its canonical digits. The $192$ rational linear
+certificates and the degree-six certificate exclude every assignment
+except case 0. The simultaneous generic perturbation already ensures $D(p)\ne0$.
+\end{proof}
+It remains to exclude this single permutation-invariant system of
+strict quadratic inequalities on the real Grassmannian. No enumeration
+of approximate frames is used in the reduction.
+
+\section{The degree-ten certificate and completion of the proof}
+Let
+\[
+h(p)=-L_3(123)=\sum_{|I|=3}(-5)^{|I\cap\{1,2,3\}|}p_I^2.
+\]
+For a polynomial $F$ define its oriented permutation average and its
+Hodge sum by
+\[
+\mathcal R F=\frac1{720}\sum_{\pi\in S_6}\pi\cdot F,
+\qquad
+\mathcal H F(p)=F(p)+F(*p),
+\qquad
+(*p)_I=\operatorname{sgn}(I,I^c)p_{I^c}.
+\]
+The sign in the permutation action is the sign needed to put the three
+row labels of each minor in increasing order. Hodge star squares to $-I$
+on individual degree-one minors. It anticommutes with odd row permutations,
+and hence commutes with their action on degree-ten polynomials.
+
+The supplied data specify a positive integer $c$, positive integers
+$a_1,\ldots,a_{24}$ and $b_1,\ldots,b_{46}$, integer quintics
+$f_1,\ldots,f_{24}$, and integer quartics $g_1,\ldots,g_{46}$, satisfying
+\begin{equation}\label{eq:degree10}
+\boxed{\mathcal H\mathcal R
+\left(c\,N D(p)^2+\sum_{i=1}^{24}a_i f_i(p)^2
++h(p)\sum_{j=1}^{46}b_j g_j(p)^2\right)
+=\mathcal R\left(\sum_{\nu=1}^{990}z_\nu Q_\nu(p)m_\nu(p)\right).}
+\end{equation}
+Here every $Q_\nu$ is an ordinary quadratic Pl\"ucker relation, every
+$m_\nu$ is a degree-eight monomial, and every $z_\nu$ is rational, with
+no sign restriction. Equation~\eqref{eq:degree10} is an exact polynomial
+identity, not a numerical approximation or merely a moment identity.
+All its terms have degree ten. The $70$ square factors contain $15538$
+nonzero terms in total, with at most $452$ terms in any one factor.
+After clearing denominators, $c$ has $992$ decimal digits; the largest
+positive integer atom weight has $981$ digits. Dividing by $c$ gives
+an equivalent rational certificate with coefficient one on $ND^2$.
+
+\begin{theorem}[Real GTZ for $(6,3)$]\label{thm:main}
+For every real $6\times3$ matrix $U$ satisfying $U^{\mathsf T}U=I_3$,
+there exists a triple $S$ such that
+\[
+U_S^{\mathsf T}U_S\succeq\frac16 I_3.
+\]
+The constant is sharp. In particular,
+\[
+\boxed{\min_{U^{\mathsf T}U=I_3}\max_{|S|=3}
+\lambda_{\min}(U_S^{\mathsf T}U_S)=\frac16.}
+\]
+\end{theorem}
+\begin{proof}
+If a strict counterexample existed, Theorem~\ref{thm:remaining} would
+produce one with all $-L_3(S)>0$ and $D(p)\ne0$. Every term inside the
+left side of \eqref{eq:degree10}, before and after each permutation,
+is nonnegative. Hodge replaces $-L_3(S)$ by $-L_3(S^c)$, which is also
+strictly positive. Thus the Hodge terms are nonnegative as well.
+The identity-permutation term $cND(p)^2/720$ is strictly positive,
+since $N=1$ and $D(p)\ne0$. The entire left side is therefore positive.
+The right side is zero because the coordinates are decomposable and
+every $Q_\nu$ is a Pl\"ucker relation. This is a contradiction.
+The attaining projection \eqref{eq:sharp} proves sharpness.
+\end{proof}
+
+The primary checker regenerates all $720$ oriented permutation actions,
+the ordinary Pl\"ucker quadrics, and every monomial in the $70$ squares.
+It explicitly applies Hodge averaging, then verifies the $1092$ exact
+coefficient equations in the nonzero signed-orbit basis against the
+$990$ stated Pl\"ucker multiples. It reads no numerical model or cached
+quotient map. An independent auditor constructs the signed orbits by
+breadth-first traversal using adjacent transpositions and separately
+checks the same identity. It also checks Hodge equivariance and the
+localizer-complement identity. Both programs use only standard-library
+integer and rational arithmetic and have passed.
+
+The theorem for frames on a conic provides additional geometric information.
+The final proof needs only the explicit generic nonvanishing of $D$. In particular, Hodge complementation is explicitly
+applied as a symmetry operation; it is never treated as an additional
+Pl\"ucker equation.
+
+\section{How the certificates were found}
+The verification package contains a rational degree-four pseudo-moment
+functional for case $0$. It satisfies all relevant degree-four
+Pl\"ucker relations, positive-definiteness of the nonzero pure moment
+blocks, and positivity of all prescribed localizers. It also satisfies
+the degree-four products of the inequality generators.
+
+For example, with $q_I=p_I^2$, its values are
+\[
+\mathcal L(q_I^2)=\frac7{2420},\qquad
+\mathcal L(q_Iq_J)=\frac6{2420}\quad(I\ne J),
+\qquad \mathcal L(N^2)=1.
+\]
+The remaining mixed moment orbits are specified exactly by the checker.
+For $h_S=-L_3(S)$ with coefficients $c_r=(1,-5,25,-125)$,
+\[
+\mathcal L(h_Sp_I^2)=\frac{336+c_{|I\cap S|}}{2420}>0.
+\]
+The diagonal, trace, and pair restrictions also have positive localizer
+values. Thus a degree-four certificate from that quadratic module or
+preordering cannot exclude even the $m=0$ case. This is an exact
+obstruction to that relaxation, not an actual frame and not a
+counterexample to GTZ.
+
+The successful search used higher degree and a distinction between
+numerical discovery and exact proof. For case 1, adding products of
+inequality generators to the degree-six SOS relaxation exposed a zero
+face. Exact rational reconstruction yielded the $90$ positive terms in
+\eqref{eq:case1}.
+
+For case 0, the search used order five (degree ten), together with row-sign,
+$S_6$, and Hodge symmetries. Known exact attaining frames impose vanishing
+conditions on any nonnegative certificate term; these give exact rational
+kernel spaces for the square factors. Solving an SDP within these spaces,
+with the coefficient of $ND^2$ fixed, produced a strictly interior dual
+solution. The numerical factors were projected into exact rational kernel
+bases and rounded to integer polynomials. A positive linear program
+selected $70$ from $1169$ candidate factors. The resulting $70\times70$
+coefficient system was then solved exactly over $\Q$. Finally, Hodge
+averaging was explicitly applied and the entire result was expressed as
+the $990$ ordinary Pl\"ucker multiples in \eqref{eq:degree10}.
+
+The final proof does not depend on the SDP solver's residuals, the numerical
+rank decisions, or the presumed completeness of the observed equality
+families. Those steps proposed polynomials. The exported polynomials,
+their coefficient signs, and their exact identities are checked afresh.
+
+\clearpage
+\section{Reproducibility and scope}
+The \texttt{verification/} directory contains the Python programs and their
+JSON inputs. From the directory containing this paper, run the following
+command with Python 3.9 or later.
+\begin{verbatim}
+python -S verification/verify_all.py
+\end{verbatim}
+The \texttt{-S} option disables site-package loading. No SDP, linear
+programming, symbolic algebra, or numerical linear algebra package is
+needed for verification.
+
+The runner checks the attaining projection and all twenty triple spectra;
+the shifted spectral-test formulas; explicit genericity witnesses; the
+conic identity; the complete canonical branch cover and all $192$ rational
+linear exclusions; both polynomial certificates; and the independent
+polynomial audits. The separate degree-four pseudo-moment checker verifies
+the stated limitation of the smallest relaxation. The mathematical
+arguments connecting these finite identities to GTZ---weighted rank-two
+selection, complement duality, perturbation, interlacing, and Schur
+complements---are proved above.
+
+This establishes the exact real case $(n,d,k)=(6,3,3)$. It does not assert
+a classification of all attaining frames, a complex analogue, or the
+remaining general GTZ conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{Sun} Bonan Sun, \emph{Selecting $2\times2$ submatrices with
+optimally bounded inverses}, arXiv:2611.34506v1 (2026),
+\url{https://arxiv.org/abs/2611.34506}.
+\end{thebibliography}
+\end{document}

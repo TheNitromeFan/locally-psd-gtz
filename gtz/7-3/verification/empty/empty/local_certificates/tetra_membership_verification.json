@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "chart": "Y rows0,1,2,6=X; rows3,4,5=I",
+  "radius": "1/256",
+  "local_radius": "1/54",
+  "inverse_one_norm_bound": "2944/1257",
+  "local_coordinate_lipschitz": "5888/1257",
+  "local_coordinate_bound": "23/1257",
+  "exact_maxminor_counts": {
+    "0": 15,
+    "3/5": 8,
+    "1": 12
+  },
+  "canonical_centers": 20,
+  "certified_test_boxes": 20,
+  "rejected_test_boxes": 20,
+  "scope": "Exact finite algebra and box-predicate checks for the analytic bridge. No exhaustive global coverage."
+}

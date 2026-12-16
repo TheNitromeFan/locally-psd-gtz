@@ -1,0 +1,31 @@
+{
+  "roots": 581283,
+  "nodes": 1545977,
+  "splits": 482347,
+  "retained": 22577,
+  "order": 0,
+  "gram": 5167,
+  "local": 0,
+  "lp": 1031534,
+  "direct": 191,
+  "interval": 4161,
+  "weights": 84059143,
+  "seconds": 359.5461,
+  "from": 0,
+  "to": 581283,
+  "status": "PASS",
+  "version": 2,
+  "branch": 2,
+  "replay": "independent",
+  "mode": "contiguous_shards",
+  "reports": [
+    "first2.0-32768.json",
+    "first2.32768-131072.json",
+    "first2.131072-229376.json",
+    "first2.229376-327680.json",
+    "first2.327680-425984.json",
+    "first2.425984-491520.json",
+    "first2.491520-540672.json",
+    "first2.540672-581283.json"
+  ]
+}

@@ -1,0 +1,1248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathcal I}
+\newcommand{\NewCaseCount}{10}
+\newcommand{\RemainingCaseCount}{2}
+\newcommand{\TotalExcludedCount}{602}
+\newcommand{\RemainingIds}{0,1}
+\title{Exact progress on the remaining GTZ$(7,3)$ cases}
+\author{}
+\date{December 1, 2026}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\maketitle
+\noindent\textbf{Scope of this report.}
+This second reduction brings the number of excluded classes from $592$ to $602$.
+It also establishes the spectral bounds used for the two surviving classes.
+The main proof of GTZ$(7,3)$ completes the argument for the two remaining families.
+Statements about open cases below refer to the date of this report.
+\par\medskip
+\begin{abstract}
+The preceding checkpoint reduced real GTZ$(7,3)$ to twelve canonical
+marked-family branches. This update rigorously excludes \NewCaseCount\ of
+those branches, leaving \RemainingCaseCount. The new exclusions are exact
+polynomial identities, independently verified with rational arithmetic
+and ordinary Pl\"ucker straightening. Separately, a two-endpoint weighted
+selection argument improves the universal proved lower bound to
+$(5-\sqrt{14})/11$ and proves GTZ whenever every row leverage is at least
+$8/21$. New interlacing and weighted-pivot inequalities strengthen the
+remaining searches. The full endpoint $1/7$ is not proved here.
+\end{abstract}
+
+\section{Objective, baseline, and current status}
+Let $U\in\R^{7\times3}$ have orthonormal columns, let $P=UU^{\mathsf T}$,
+and let $B_S=U_S^{\mathsf T}U_S$. Our objective is
+\[
+ \beta_{7,3}=\min_{U^{\mathsf T}U=I_3}
+       \max_{|S|=3}\lambda_{\min}(B_S).
+\]
+The matrices $B_S$ and the principal blocks $P[S]$ have the same spectrum.
+An exact attainment construction in the preceding report gives
+$\beta_{7,3}\le1/7$. The desired lower bound remains $1/7$.
+
+For normalized real Pl\"ucker coordinates $p_I$, put
+\[
+ q_I=p_I^2,\qquad N=\sum_Iq_I=1,\qquad
+ A_r(S)=\sum_{|I\cap S|=r}q_I.
+\]
+The scaled shifted tests at $t=1/7$ are
+\begin{align*}
+ L_1(S)&=-3A_0+4A_1+11A_2+18A_3,\\
+ L_2(S)&=3A_0-11A_1+24A_2+108A_3,\\
+ L_3(S)&=-A_0+6A_1-36A_2+216A_3.
+\end{align*}
+They equal $7e_1$, $49e_2$, and $343e_3$ of $B_S-I/7$.
+The analytic reductions in the preceding report imply that a strict
+counterexample can be perturbed to have no vanishing ordinary or shifted
+triple minors. It has $L_1(S)>0$ for every triple. Mark $S$ if $L_3(S)>0$;
+such a triple has two eigenvalues below $1/7$ and satisfies $L_2(S)<0$.
+An unmarked triple has $L_3(S)<0$. Marked triples form an intersecting
+family.
+
+The earlier exact enumeration contained $604$ permutation classes,
+of which $568$ were excluded linearly and $24$ by degree-four certificates.
+The twelve surviving branch identifiers were
+\[
+ 0,1,3,7,15,35,36,37,39,44,32803,32804.
+\]
+The identifier is the bit mask of its marked triples in lexicographic
+order. The verified new exclusions are listed below.
+\begin{center}
+\begin{tabular}{rllrr}
+\toprule
+Branch & Marked triples & Method & Degree & Orbit size\\
+\midrule
+3 & $123,124$ & Exact SOS identity & 6 & 210\\
+7 & $123,124,125$ & Exact SOS identity & 6 & 210\\
+15 & $123,124,125,126$ & Exact SOS identity & 6 & 105\\
+35 & $123,124,134$ & Exact SOS identity & 6 & 140\\
+36 & $125,134$ & Exact SOS identity & 6 & 315\\
+37 & $123,125,134$ & Exact certificate transfer & 6 & 1260\\
+39 & $123,124,125,134$ & Exact certificate transfer & 6 & 1260\\
+44 & $125,126,134$ & Exact SOS identity & 4 & 1260\\
+32803 & $123,124,134,234$ & Strict-target SOS identity & 6 & 35\\
+32804 & $125,134,234$ & Exact SOS identity & 6 & 630\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are now $\TotalExcludedCount$ exact exclusions among the $604$
+classes. The remaining representatives are
+\[
+ \RemainingIds.
+\]
+No numerical solver status is included in this exclusion count.
+The two remaining representatives are the empty marked family and
+$\{123\}$. They account for $1+35=36$ labeled patterns, not thirty-six
+individual matrices; each pattern still describes a continuous problem.
+
+\section{The new exact polynomial exclusions}
+Let $\I=I(\operatorname{Gr}(3,7))$ be the ordinary quadratic Pl\"ucker
+ideal, and let $G_{\mathcal M}\le S_7$ preserve the marked family.
+The certificates are homogeneous identities of the general form
+\begin{equation}\label{eq:certificate-structure}
+ \sum_{\pi\in G_{\mathcal M}}\pi\cdot
+ \left(T_{\mathcal M}(p)+
+   \sum_\alpha\Bigl(\prod_{j\in J_\alpha}h_j(p)\Bigr)
+                           s_\alpha(p)\right)\in\I,
+ \qquad T_{\mathcal M}(p)>0.
+\end{equation}
+Here $2r$ is the certificate degree; every $h_j$ is a necessary
+nonnegative inequality in the non-strict branch system; and every $s_\alpha$ is a
+sum of squares with positive rational coefficients. Rational positive
+definite Gram matrices specify the sums of squares compactly.
+
+For nine of the new exclusions the target is a positive multiple
+$\gamma N^r$. Branch~32803 instead uses a degree-six target that is
+strictly positive for a counterexample and vanishes at an attaining
+frame; it is explained in Section~\ref{sec:tetra-exclusion}.
+On a normalized Pl\"ucker vector in the branch, the left side of
+\eqref{eq:certificate-structure} is strictly positive because its target
+is positive, whereas membership in $\I$ makes it zero. This excludes
+the branch. No floating-point infeasibility tolerance enters this argument.
+
+\subsection{Branch 3: two triples sharing a pair}
+The marked family is $\{123,124\}$. Its stabilizer has order $24$,
+and its orbit contains $210$ labeled families. The degree-six identity
+has $88$ rational positive definite Gram blocks: $18$ pure blocks and
+$70$ localizers. Its seed constant is
+\[
+ \gamma=\frac{20777337783913}{1000000000000000000}>0.
+\]
+The full oriented stabilizer sum has $54986$ monomials and reduces to
+zero in $49165$ exact straightening steps.
+
+\subsection{Branch 7: three triples sharing a pair}
+The marked family is
+\[
+ \{123,124,125\}.
+\]
+Its stabilizer has order $24$, and its orbit contains $210$ labeled
+families. The degree-six identity has $88$ rational positive definite
+Gram blocks: $18$ pure blocks and $70$ localizers. Its seed constant is
+\[
+ \gamma=\frac{57237779802091}{125000000000000000}>0.
+\]
+The full oriented stabilizer sum has $52421$ nonzero Pl\"ucker monomials
+and reduces to zero in $47339$ exact straightening steps.
+
+\subsection{Branch 15: four triples sharing a pair}
+The marked family is
+\[
+ \{123,124,125,126\}.
+\]
+Its stabilizer has order $48$, and its orbit contains $105$ labeled
+families. The degree-six identity has $1440$ positive definite rational
+Gram blocks: $15$ pure blocks and $1425$ inequality localizers. Its seed
+constant is
+\[
+ \gamma=\frac{99714024229}{500000000000000000}>0.
+\]
+After the oriented stabilizer sum, the polynomial has $56093$ nonzero
+Pl\"ucker monomials. Independently generated ordinary Pl\"ucker rules
+reduce it to zero in $49424$ straightening steps.
+
+\subsection{Branch 35: three faces of a four-element set}
+The marked family is
+\[
+ \{123,124,134\}.
+\]
+Its stabilizer has order $36$, and its orbit contains $140$ labeled
+families. The degree-six identity uses only $79$ rational positive
+definite Gram blocks: $16$ pure blocks and $63$ localizers. Its seed
+constant is
+\[
+ \gamma=\frac{1230790790117400}{12000000000000000000}>0.
+\]
+The oriented sum has $53141$ nonzero monomials and reduces to zero in
+$47308$ exact straightening steps. Only a subset of the available
+localizers was needed; omitting other valid inequalities cannot
+invalidate an infeasibility certificate.
+
+\subsection{Branch 36: two triples meeting in one row}
+The marked family is $\{125,134\}$. Its stabilizer has order $16$,
+and its orbit contains $315$ labeled families. Its degree-six identity
+has $88$ positive definite rational Gram blocks: $18$ pure blocks and
+$70$ localizers. Its seed constant is
+\[
+ \gamma=\frac{194989419122831}{1000000000000000000}>0.
+\]
+The oriented sum contains $52980$ monomials and reduces to zero in
+$48109$ exact straightening steps. This identity uses the baseline
+generators; it does not require the new common-vertex bound proved below.
+
+\subsection{Branch 37: a sharper bound for transferring a certificate}
+The marked family is $\{123,125,134\}$, with $1260$ labeled copies.
+Swap labels $4$ and $5$ to obtain $\{123,124,135\}$, so the
+branch~3 certificate provides a candidate identity. Four transformed
+localizer terms lose their known signs. Their multiplier vectors
+consist of coordinate squares $z=(p_I^2)_{I\in\mathcal A}$.
+
+For such a vector, put $C=\max_i Q_{ii}$. Positive semidefiniteness
+implies $Q_{ij}\le\sqrt{Q_{ii}Q_{jj}}\le C$, and therefore
+\[
+ 0\le z^{\mathsf T}Qz\le C\left(\sum_{I\in\mathcal A}p_I^2\right)^2
+                 \le CN^2.
+\]
+This improves the trace bound explained in the following subsection.
+Indeed, $CN^2-z^{\mathsf T}Qz$ is itself a sum of squared quadratic
+monomials with nonnegative coefficients. With
+$M=\max(0,-\min_I a_I)$ for $h=\sum_Ia_Ip_I^2$, we have
+$hz^{\mathsf T}Qz\ge-MCN^3$.
+
+The full source identity contributes
+\[
+ \Gamma=\frac{62332013351739}{125000000000000000},\qquad
+ L=\frac{108071433040173}{250000000000000000}
+\]
+as its positive constant and total worst possible loss. Their difference
+is
+\[
+ \Gamma-L=\frac{3318518732661}{50000000000000000}>0.
+\]
+All other terms remain nonnegative, so the source zero identity would
+be strictly positive. The exact verifier checks the label permutation,
+every affected basis, the entrywise bound $Q_{ij}\le C$, the four
+losses, and the source polynomial identity.
+
+\subsection{Branch 39: transferring a certificate across a sign change}
+The marked family is $\{123,124,125,134\}$. Its labeled orbit has
+$1260$ elements. The branch~35 identity remains a polynomial identity
+on the entire Grassmannian, even when an additional triple is marked.
+Only eight transformed localizer terms lose their known sign on
+branch~39: four transforms of each of two seed terms.
+
+For a quadratic generator $h=\sum_I a_Ip_I^2$, put
+$M=\max(0,-\min_I a_I)$. Then $h\ge-MN$ everywhere. If $Q\succeq0$
+and $z$ consists of distinct quadratic Pl\"ucker monomials, then
+\[
+ 0\le z^{\mathsf T}Qz\le\operatorname{tr}(Q)\|z\|^2
+          \le\operatorname{tr}(Q)N^2.
+\]
+Thus a term whose sign is no longer controlled still satisfies
+\[
+ h z^{\mathsf T}Qz\ge-M\operatorname{tr}(Q)N^3.
+\]
+The eight loss bounds sum, in the original rational normalization, to
+\[
+ L=\frac{477365399280857}{250000000000000000}.
+\]
+The complete branch~35 group sum contributes the positive constant
+\[
+ \Gamma=36\gamma
+       =\frac{18461861851761}{5000000000000000}.
+\]
+All other terms are nonnegative on branch~39, and
+\[
+ \Gamma-L=\frac{445727693307193}{250000000000000000}>0.
+\]
+Consequently the zero polynomial from the original identity would be
+at least $(\Gamma-L)N^3>0$, a contradiction.
+
+This is an exact certificate, not a numerical stability argument. For
+each affected term, its correction can also be written explicitly as
+\[
+ h z^{\mathsf T}Qz+M\operatorname{tr}(Q)N^3
+ =(h+MN)z^{\mathsf T}Qz
+   +MN\bigl(\operatorname{tr}(Q)N^2-z^{\mathsf T}Qz\bigr)\ge0.
+\]
+Here $h+MN$ is a sum of coordinate squares. The expression in
+parentheses is a sum of squares because
+$\operatorname{tr}(Q)I-Q\succeq0$ and $N^2-\|z\|^2$ is a sum of
+squared quadratic monomials with nonnegative coefficients.
+The transfer verifier rechecks the source identity, every transformed
+generator, all eight losses with their multiplicities, and the final
+strict rational gap.
+
+\subsection{Branch 44: a five-neighbor configuration}
+The marked family is
+\[
+ \{125,126,134\}.
+\]
+Its stabilizer has order $4$, and its orbit contains $1260$ labeled
+families. This degree-four identity uses $36$ rational positive definite
+Gram blocks and $20416$ positive atoms of the forms $h_a p_I^2$ and
+$h_a h_b$. Its seed constant is
+\[
+ \gamma=\frac{5723285359943531}{195312500000000000000000}>0.
+\]
+The oriented sum has $1179$ monomials and reduces to zero in $759$
+exact ordinary Pl\"ucker straightening steps. A second verifier substitutes
+the minors of a symbolic $3\times7$ matrix $[I_3\mid X]$ into the full
+polynomial. Its $16976$ chart contributions also cancel exactly.
+
+This certificate uses the new complementary spectral facets and the
+five-negative-neighbor bound proved below. It does not use the new
+quartic pivot or variance inequalities. All its inequality generators
+are linear in the squared Pl\"ucker coordinates, so their products and
+quadratic localizers stay at degree four in $p$.
+
+\subsection{Branch 32804: three triples without a common row}
+The marked family is $\{125,134,234\}$, with stabilizer order $8$
+and $630$ labeled copies. Its degree-six identity has $143$ positive
+definite rational Gram blocks: $27$ pure blocks and $116$ localizers.
+Its seed constant is
+\[
+ \gamma=\frac{96349476155643}{125000000000000000}>0.
+\]
+The full group sum contains $52409$ monomials and reduces to zero in
+$47303$ exact straightening steps. The certificate uses the baseline
+generators and is verified independently of its numerical discovery
+model. The latter had $1492$ moment variables; numerical symmetry
+compression reduced the PSD constraints to $651$ smaller blocks before
+the exact rational identity was recovered.
+
+\subsection{Branch 32803: a strictly positive nonconstant target}
+\label{sec:tetra-exclusion}
+Put $A=\{1,2,3,4\}$ and $C=\{5,6,7\}$. The marked family is
+$\binom A3$, and its stabilizer is $S_4\times S_3$, of order $144$.
+Its orbit contains $35$ labeled families. The endpoint frame in
+Section~\ref{sec:new-endpoint-obstructions} satisfies the non-strict
+branch conditions, so a positive constant target cannot work with these
+conditions. We use a target whose strict positivity follows from the
+counterexample assumption.
+
+\paragraph{Additional necessary spectral inequalities.}
+Write the eigenvalues of $B_A$ as $x\le y\le z$, and put
+$a=7x$, $b=7y$, $c=7z$, $u=a+b$, and $v=ab$.
+Interlacing with a marked three-row block gives $a<1$; failure of the
+complementary triple $C$ gives $c>6$. Also $c\le7$.
+The sum of the four positive marked determinant tests is
+\begin{equation}\label{eq:tetra-F}
+ F=(c-2)v+(3-2c)u+3c-4>0.
+\end{equation}
+This is the scaled third elementary coefficient of $P[A]-I_4/7$,
+whose eigenvalues are $-1/7,x-1/7,y-1/7,z-1/7$.
+If $b\le1$, then $u<2$. If $b>1$, then $a<1<b$ implies $v<u-1$,
+and \eqref{eq:tetra-F} gives $0<F<(c-1)(2-u)$, again proving $u<2$.
+The coefficient of $a$ in $F$ with $b,c$ fixed is
+$(c-2)b+3-2c<-1$. Since $a\ge0$, positivity of $F$ therefore gives
+\[
+ b<\frac{3c-4}{2c-3}<\frac{14}{9}.
+\]
+Consequently
+\[
+ \operatorname{tr}B_A<\frac97,\qquad
+ \operatorname{tr}B_C>\frac{12}{7},\qquad
+ \lambda_2(B_C)>\frac79.
+\]
+Here $B_C=I-B_A$, with eigenvalues $1-z,1-y,1-x$ in increasing order.
+Every pair $R\subset C$ has largest eigenvalue greater than $7/9$,
+while its smaller eigenvalue is below $5/7$. Hence
+\[
+ 63\operatorname{tr}P[R]-81\det P[R]-49>0.
+\]
+The trace bound and $d_i<5/7$ also give $d_i>2/7$ for $i\in C$
+and $\operatorname{tr}P[R]>1$ for $R\subset C$.
+Using $v\le u^2/4<1$ gives
+\[
+ 49e_2(B_A)=v+cu<15,\qquad
+ 49\det B_A=\frac{cv}{7}<1.
+\]
+Finally,
+\[
+ L_2(C)=108-12c-(12-c)u+v>85-10c\ge15.
+\]
+For the strict inequality substitute
+$v>((2c-3)u-3c+4)/(c-2)$ from \eqref{eq:tetra-F}; the resulting
+coefficient of $u$ is $(c^2-12c+21)/(c-2)<0$, so $u<2$ proves it.
+These inequalities are linear in the squared Pl\"ucker coordinates.
+Additional linear facets follow from the containing eigenvalue box
+$[0,1/7]\times[7/9,1]\times[6/7,1]$ for $B_C$.
+The verifier checks all eight rational corner values of each such facet.
+
+\paragraph{The target polynomial.}
+For this paragraph write
+\[
+ Z_r=\sum_{|I\cap A|=r}p_I^2,\qquad
+ G=12Z_0-2Z_1+235Z_2-1512Z_3.
+\]
+Explicitly,
+\begin{align*}
+ G={}&12p_{567}^2
+ -2\sum_{a\in A,\,c<d\in C}p_{acd}^2
+ +235\sum_{a<b\in A,\,c\in C}p_{abc}^2
+ -1512\sum_{a<b<c\in A}p_{abc}^2.
+\end{align*}
+The certificate data identify $67$ valid quadratic generators $h_j$
+and give the exact coefficient identity
+\begin{equation}\label{eq:tetra-target-decomposition}
+ 3G=\sum_{j\in\mathcal J}h_j.
+\end{equation}
+Every term is nonnegative under the branch assumptions. The sum includes
+the three upper-leverage generators $5N-7D_i$ for $i\in C$.
+In particular $5N-7D_5>0$ in any strict counterexample, so $G>0$.
+Its positivity comes from \eqref{eq:tetra-target-decomposition}, not from
+the signs of its displayed coefficients.
+
+There is also a short explicit positivity decomposition. Define
+\begin{align*}
+ D&=\sum_{i\in C}(5N-7D_i)=-6Z_0+Z_1+8Z_2+15Z_3,\\
+ M&=-\sum_{|S\cap A|=1}L_3(S)
+       =432Z_0-72Z_1+110Z_2-51Z_3,\\
+ \Psi&=2Z_2-19Z_3.
+\end{align*}
+All triples in the sum defining $M$ are unmarked, so $M\ge0$.
+For normalized coordinates, $\Psi$ equals
+$-19+21e_1(B_C)-23e_2(B_C)+25e_3(B_C)$; it is nonnegative
+on the containing eigenvalue box above, as verified at all eight corners.
+Thus $D>0$, $M\ge0$, $\Psi\ge0$, $Z_2\ge0$, and $Z_3\ge0$.
+The exact identity
+\begin{equation}\label{eq:tetra-short-positivity}
+ 9G=54D+M+757\Psi+59Z_2+16Z_3
+\end{equation}
+proves directly that $G\ge6D>0$. The arithmetic verifier checks
+\eqref{eq:tetra-short-positivity} coefficient by coefficient.
+
+\paragraph{The exact identity.}
+After the full oriented stabilizer sum, the certificate is
+\begin{equation}\label{eq:tetra-certificate}
+ \frac1{15348}N^2G+\Sigma(p)\in\I,
+ \qquad \Sigma(p)\ge0
+ \quad\text{under the branch assumptions}.
+\end{equation}
+The seed target is $N^2\sum_{j\in\mathcal J}h_j/6630336$;
+the group factor $144$ and \eqref{eq:tetra-target-decomposition}
+give the displayed coefficient.
+There are $63$ positive definite rational Gram cores: $10$ pure blocks
+and $53$ localizer blocks. Their polynomial vectors are integer linear
+combinations of Pl\"ucker monomials. Their full monomial Grams may be
+singular, allowing every term to vanish at the endpoint frame.
+The expanded identity has $54653$ monomials and reduces to zero in
+$49106$ exact ordinary Pl\"ucker straightening steps.
+The checker validates the target decomposition, its strict
+diagonal-upper witness, every generator, every rational Gram core, and
+the polynomial identity. Since $N>0$ and $G>0$ in a strict counterexample,
+\eqref{eq:tetra-certificate} would be positive and zero simultaneously.
+
+\paragraph{A consequence for the non-strict system.}
+At a real frame satisfying all the non-strict generators, the identity
+forces $G=0$. The sum in \eqref{eq:tetra-target-decomposition} then forces
+$d_5=d_6=d_7=5/7$, hence $\operatorname{tr}B_A=6/7$.
+The nonpositive shifted determinant of $B_C$ gives
+$\lambda_{\min}(B_C)\le1/7$, so $\lambda_{\max}(B_A)\ge6/7$.
+Positive semidefiniteness and the trace force $B_A$ to have rank one.
+The four trace bounds $\operatorname{tr}B_S\ge9/14$ for
+$S\in\binom A3$ sum to equality, so $d_1=d_2=d_3=d_4=3/14$.
+Thus the certificate also forces the parallel four-row structure and
+the leverages of the endpoint example in the non-strict system.
+
+\paragraph{Discovery.}
+A numerical search first found a marked-minor target optimum near zero.
+The exact endpoint frame then identified kernel conditions for every
+Gram polynomial whose generator is positive there. Restricting to those
+exact kernels removes directions that cannot occur in a zero identity.
+A direct dual search for the larger target
+\eqref{eq:tetra-target-decomposition} produced matrices positive definite
+on the restricted spaces. Rational reconstruction and exact linear
+correction produced the certificate. The kernel restriction is used for
+discovery only; the final verifier checks the integer polynomial factors
+and the full identity directly.
+
+\subsection{Discovery and verification are separate}
+The discovery models use signed stabilizers and row-sign symmetry,
+degree-four and degree-six moment relaxations, and numerical semidefinite optimization.
+Adaptive selection of PSD blocks reduces memory use. Numerical dual
+Grams are reconstructed rationally; their stationarity equations are
+then repaired exactly while retaining positive definiteness.
+
+The standalone verifier reads no moment basis or cached quotient map.
+It checks every rational sign and generator, independently enumerates the
+full branch stabilizer, expands its oriented action, regenerates the
+ordinary Pl\"ucker straightening rules, and reduces the resulting
+polynomial exactly to zero. It requires only Python's standard library.
+
+\section{New bounds from the two elimination endpoints}
+\label{sec:two-endpoint-improvements}
+
+The results in this section are exact analytic improvements. They give
+stronger sufficient conditions and necessary polynomial inequalities for
+a strict counterexample. They do not, by themselves, prove the endpoint
+$\beta_{7,3}=1/7$ or eliminate a specified marked-family branch.
+
+Let $U\in\mathbb R^{7\times3}$ satisfy $U^{\mathsf T}U=I_3$.
+Regard its rows $u_i$ as column vectors, and write
+\[
+ d_i=\|u_i\|^2,\qquad
+ F(U)=\max_{|S|=3}\lambda_{\min}
+       \left(\sum_{i\in S}u_iu_i^{\mathsf T}\right),
+ \qquad \sum_{i=1}^7d_i=3.
+\]
+We use the already established weighted rank-two selection theorem:
+if $V^{\mathsf T}V=I_2$ and $w_j>0$ with $\sum_jw_j\le1$, then some
+two-row block satisfies
+$V_TV_T^{\mathsf T}\succeq\operatorname{diag}(w_j:j\in T)$.
+
+\subsection{The weighted pivot and the two endpoint failures}
+
+\begin{lemma}[Weighted rank-three pivot]
+\label{lem:new-weighted-pivot}
+Let $W$ be a real isometry with three columns, let $w_j>0$, and put
+$s_w=\sum_jw_j$. Suppose row $i$ has leverage $D=\|W_i\|^2>w_i$ and
+\begin{equation}\label{eq:new-pivot-budget}
+ s_w-w_i+\frac{2w_i(1-D)}{D-w_i}\le1.
+\end{equation}
+Then some three-row block satisfies
+$W_SW_S^{\mathsf T}\succeq\operatorname{diag}(w_j:j\in S)$.
+No separate assumption $s_w\le1$ is required.
+\end{lemma}
+
+\begin{proof}
+After an orthogonal change of column coordinates, write
+$W_i=(\sqrt D,0,0)$ and $W_j=(b_j,v_j)$ for $j\ne i$.
+The two-dimensional row vectors $v_j$ form an isometry, and
+$\sum_{j\ne i}b_j^2=1-D$. Set $\gamma=w_i/(D-w_i)$ and
+$\widetilde w_j=w_j+2\gamma b_j^2$. Their sum is at most one by
+\eqref{eq:new-pivot-budget}. Weighted rank-two selection gives a pair
+$T$ with
+\[
+ V_TV_T^{\mathsf T}\succeq
+ \operatorname{diag}(w_j+2\gamma b_j^2:j\in T).
+\]
+The Schur complement of the positive pivot $D-w_i$ in the selected
+three-row shifted Gram matrix is therefore bounded below by
+\[
+ \gamma\left(2\operatorname{diag}(b^2,c^2)
+ -(b,c)^{\mathsf T}(b,c)\right)
+ =\gamma(b,-c)^{\mathsf T}(b,-c)\succeq0.
+\]
+This proves the assertion.
+\end{proof}
+
+Choose any nonzero dependence
+\begin{equation}\label{eq:new-outer-dependence}
+ \sum_i c_i u_iu_i^{\mathsf T}=0.
+\end{equation}
+Such a dependence exists because $\dim\operatorname{Sym}_3=6<7$.
+If every $d_i>0$, its coefficients have both signs. Define
+\[
+ P=\max_i c_i>0,\quad M=-\min_i c_i>0,\quad C=\sum_i c_i,
+ \quad x=\frac{P}{P+M},\quad z=\frac{C}{P+M}.
+\]
+Denote rows attaining $P$ and $-M$ by $+$ and $-$, respectively.
+Ties may be resolved arbitrarily. For $a_i=\sqrt7\,u_i$, the two
+endpoint weight systems are
+\begin{equation}\label{eq:new-endpoint-weights}
+ \alpha_i^{(+)}=\frac{P-c_i}{7P},\qquad
+ \alpha_i^{(-)}=\frac{M+c_i}{7M}.
+\end{equation}
+They are nonnegative and satisfy
+$\sum_i\alpha_i^{(\pm)}a_ia_i^{\mathsf T}=I_3$.
+Their total weights are $1-C/(7P)$ and $1+C/(7M)$, respectively.
+Zero-weight rows are omitted. The opposite-extreme row has positive
+weight at each endpoint.
+
+\begin{lemma}[Two endpoint failure inequality]
+\label{lem:new-two-failures}
+Fix $c>0$ and suppose $7d_+>c$, $7d_->c$, and $F(U)<c/7$.
+Set $A_c=7/c-4$. Then
+\begin{equation}\label{eq:new-two-failure-ineq}
+ 7\bigl(\rho_-d_-+\rho_+d_+\bigr)<21-5c,
+\end{equation}
+where
+\[
+ \rho_-=z+3+(A_c-3)x,\qquad
+ \rho_+=-z+A_c-(A_c-3)x,\qquad
+ \rho_-+\rho_+=\frac7c-1.
+\]
+The lemma itself does not assert that the $\rho$'s are positive.
+\end{lemma}
+
+\begin{proof}
+At either endpoint form the isometry
+$W_i=\sqrt{\alpha_i}\,a_i$ and use target weights $w_i=c\alpha_i$.
+If Lemma~\ref{lem:new-weighted-pivot} succeeds, diagonal congruence gives
+$A_SA_S^{\mathsf T}\succeq cI_3$, hence
+$U_SU_S^{\mathsf T}\succeq(c/7)I_3$, contrary to the hypothesis.
+Thus its opposite-extreme pivot must fail at both endpoints.
+
+Write $r_i=7d_i$ and $s=\sum_i\alpha_i$. The pivot leverage is
+$r_i\alpha_i$, so the strict failure of
+\eqref{eq:new-pivot-budget}, after multiplying by $r_i-c>0$, is
+\begin{equation}\label{eq:new-pivot-margin}
+ (r_i-c)(1-cs)+c(3r_i-c)\alpha_i-2c<0.
+\end{equation}
+Put $B_c=21-6c$. Substitution of \eqref{eq:new-endpoint-weights} into
+\eqref{eq:new-pivot-margin} gives, at the two opposite pivots,
+\begin{align*}
+ (7d_--c)z+(7A_cd_--B_c)x+(21d_--c)(1-x)&<0,\\
+ (7d_+-c)z-(7A_cd_+-B_c)(1-x)-(21d_+-c)x&>0.
+\end{align*}
+Subtracting the second left side from the first gives
+\eqref{eq:new-two-failure-ineq}, since $B_c+c=21-5c$.
+\end{proof}
+
+\subsection{A norm-dependent bound and two consequences}
+
+\begin{theorem}\label{thm:new-min-leverage}
+If $m=\min_i d_i$, then
+\begin{equation}\label{eq:new-g-bound}
+ F(U)\ge g(m):=
+ \frac{3+m-\sqrt{m^2-14m+9}}{10}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $m=0$ the claim is immediate. Otherwise $0<m\le3/7$.
+Put $c=7g(m)$. Direct algebra gives
+\begin{equation}\label{eq:new-m-c}
+ m=\frac{c(21-5c)}{7(7-c)},\qquad
+ 0<c<\frac65,\qquad m>\frac c7.
+\end{equation}
+Suppose $F(U)<c/7$ and apply
+Lemma~\ref{lem:new-two-failures} to any nonzero dependence
+\eqref{eq:new-outer-dependence}.
+
+Taking traces in that dependence gives $\sum_i c_id_i=0$, whence
+\[
+ C=-\sum_i c_i\left(\frac{d_i}{m}-1\right).
+\]
+The coefficients in parentheses are nonnegative and sum to
+$T=3/m-7$. Therefore
+\[
+ -xT\le z\le(1-x)T.
+\]
+It follows that
+\[
+ \rho_-\ge3(1-x)+(A_c-T)x,\qquad
+ \rho_+\ge(A_c-T)(1-x)+3x.
+\]
+Both are positive. Indeed, $A_c-T=7/c+3-3/m>0$, because
+\eqref{eq:new-m-c} implies
+\[
+ m-\frac{3c}{7+3c}
+ =\frac{c^2(49-15c)}{7(7-c)(7+3c)}>0.
+\]
+Consequently the left side of \eqref{eq:new-two-failure-ineq} is at least
+\[
+ 7m(\rho_-+\rho_+)=7m\left(\frac7c-1\right)=21-5c,
+\]
+a contradiction. The conclusion is non-strict, so equality cases are
+included.
+\end{proof}
+
+\begin{corollary}\label{cor:new-eight-over-twentyone}
+If $\min_i d_i\ge8/21$, then $F(U)\ge1/7$.
+\end{corollary}
+\begin{proof}
+Set $c=1$ in \eqref{eq:new-m-c}, or use
+$g(8/21)=1/7$ and the fact that $g$ is increasing on $[0,3/7]$.
+\end{proof}
+
+Thus the sufficient minimum-leverage threshold improves from
+$(22+\sqrt{211})/91\approx0.401383$ to
+$8/21\approx0.380952$. Theorem~\ref{thm:new-min-leverage} and this
+corollary use weighted rank-two selection, not the computer-assisted
+ordinary six-row theorem.
+
+\begin{corollary}\label{cor:new-universal-bound}
+Using the previously established real GTZ$(6,3)$ theorem,
+\begin{equation}\label{eq:new-universal-bound}
+ \beta_{7,3}\ge\frac{5-\sqrt{14}}{11}
+ =0.11439478302055078\ldots.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Delete a row of minimum leverage $m$ and whiten the remaining six rows.
+The six-row theorem gives
+\[
+ F(U)\ge\frac{1-m}{6}.
+\]
+Let $b=(5-\sqrt{14})/11$ and $m_*=1-6b$.
+The identity $11b^2-10b+1=0$ gives $g(m_*)=b$.
+If $m\le m_*$, deletion gives $F(U)\ge b$; if $m\ge m_*$,
+Theorem~\ref{thm:new-min-leverage} gives the same conclusion because
+$g$ is increasing.
+\end{proof}
+
+This improves the earlier proved lower bound
+$0.1087679262\ldots$, but remains below the desired endpoint $1/7$.
+
+\subsection{A stronger necessary variance inequality}
+
+\begin{lemma}\label{lem:new-seven-variance}
+Seven real numbers lying in an interval of length one have centered
+sum of squares at most $12/7$.
+\end{lemma}
+\begin{proof}
+Translate the interval to $[0,1]$. The function
+$\sum_i b_i^2-(\sum_i b_i)^2/7$ is convex in each coordinate separately,
+so a maximum occurs at a vertex of the cube. With $r$ ones and $7-r$
+zeros its value is $r(7-r)/7\le12/7$.
+\end{proof}
+
+\begin{theorem}\label{thm:new-counterexample-variance}
+Every strict counterexample $F(U)<1/7$ satisfies
+\begin{equation}\label{eq:new-variance-sharp}
+ 1372V^2+945V-6>0,
+ \qquad V=\sum_i\left(d_i-\frac37\right)^2.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:new-variance-rational}
+ V>\frac1{159}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The six-row deletion theorem implies $d_i>1/7$ for every row of a
+strict counterexample. Thus Lemma~\ref{lem:new-two-failures} applies
+with $c=1$ to any nonzero outer-product dependence. Set
+$v_i=d_i-3/7$ and $b_i=c_i/(P+M)$. Its conclusion is
+\begin{equation}\label{eq:new-variance-failure}
+ 3(v_-+v_+)+z(v_--v_+)<-\frac27.
+\end{equation}
+Since $\sum_i v_i=0$ and $\sum_i b_id_i=0$,
+\[
+ z=-\frac73\sum_i\left(b_i-\frac z7\right)v_i.
+\]
+The numbers $b_i$ lie in $[x-1,x]$. Lemma~\ref{lem:new-seven-variance}
+and Cauchy--Schwarz therefore give
+\begin{equation}\label{eq:new-z-variance}
+ z^2\le\frac{28}{3}V.
+\end{equation}
+
+The coefficient vector on the left of \eqref{eq:new-variance-failure}
+has entries $3+z$ and $3-z$ at the two extreme rows and zero elsewhere.
+Its centered squared norm is $90/7+2z^2$. Another application of
+Cauchy--Schwarz, followed by \eqref{eq:new-z-variance}, gives
+\[
+ \frac4{49}
+ <\left(\frac{90}{7}+2z^2\right)V
+ \le\frac{90}{7}V+\frac{56}{3}V^2.
+\]
+Multiplication by $147/2$ gives \eqref{eq:new-variance-sharp}.
+The rightmost expression is increasing for $V\ge0$, and
+\[
+ \frac4{49}-\frac{90}{7\cdot159}
+              -\frac{56}{3\cdot159^2}
+ =\frac{118}{3716307}>0.
+\]
+This proves \eqref{eq:new-variance-rational}.
+\end{proof}
+
+For homogeneous Pl\"ucker coordinates define
+\[
+ N=\sum_Ip_I^2,\qquad D_i=\sum_{I\ni i}p_I^2,
+ \qquad W=7\sum_iD_i^2-9N^2.
+\]
+On normalized coordinates $N=1$, we have $D_i=d_i$.
+Theorem~\ref{thm:new-counterexample-variance} supplies the new strictly
+positive quartic generator
+\begin{equation}\label{eq:new-variance-quartic}
+ 1113\sum_iD_i^2-1438N^2>0,
+\end{equation}
+and the stronger exact degree-eight generator
+\begin{equation}\label{eq:new-variance-octic}
+ 28W^2+135N^2W-6N^4>0.
+\end{equation}
+These are necessary conditions, rather than infeasibility certificates
+on their own. For example, the earlier exact degree-four pseudoexpectation
+for branch~0 has
+\[
+ \mathbb E\!\left(\sum_iD_i^2\right)=\frac{273}{211},
+ \qquad
+ \mathbb E\!\left(1113\sum_iD_i^2-1438N^2\right)
+ =\frac{431}{211}>0.
+\]
+Thus adding \eqref{eq:new-variance-quartic} merely as a scalar
+degree-four constraint does not invalidate that particular obstruction.
+
+\subsection{Necessary cofactor--leverage conditions}
+
+When the seven row outer products span $\operatorname{Sym}_3$, let $c_i$
+be their signed maximal cofactors. They can be expressed as quartic
+Pl\"ucker polynomials and satisfy \eqref{eq:new-outer-dependence}.
+Put $C=\sum_i c_i$ and define
+\begin{equation}\label{eq:new-Hij}
+ H_{ij}=(7D_i-N)C+(21D_i-15N)c_j-(21D_i-N)c_i.
+\end{equation}
+These polynomials have degree six.
+
+\begin{proposition}\label{prop:new-Hij}
+In a strict counterexample, if $j$ attains the positive maximum of the
+cofactors, then $H_{ij}<0$ for each surviving row at that endpoint.
+If $j$ attains their negative minimum, then $H_{ij}>0$ for each surviving
+row. The endpoint conditions on $j$ are essential.
+\end{proposition}
+\begin{proof}
+At endpoint $j$, use
+$\alpha_i=(c_j-c_i)/(7c_j)$ and $s=1-C/(7c_j)$.
+The strict failure margin in \eqref{eq:new-pivot-margin}, with $c=1$,
+is $H_{ij}/(7c_j)$ after normalizing $N=1$.
+Its sign is negative. The sign of $c_j$ gives the two assertions;
+homogenization gives \eqref{eq:new-Hij}.
+\end{proof}
+
+There is a useful refinement when the generic cofactor dependence has
+three positive and four negative coefficients, oriented in that order.
+The support counts and the leverage lower bound give
+\[
+ 5x-4\le z\le4x-1,
+ \qquad z>-14x,\qquad z<14(1-x).
+\]
+For the last two inequalities use
+$\sum_i(P-c_i)d_i=3P$ and
+$\sum_i(M+c_i)d_i=3M$, together with $d_i>1/7$.
+Combining the bounds gives
+\[
+ -\frac{56}{19}<z<\frac73,
+\]
+so $3+z$ and $3-z$ are positive. The $c=1$ instance of
+\eqref{eq:new-two-failure-ineq} then proves
+\begin{equation}\label{eq:new-extreme-low-row}
+ \min(d_+,d_-)<\frac8{21}.
+\end{equation}
+Thus, in an ordered cofactor chamber, the low-leverage row may be taken
+to be one of the two cofactor extremes. This refinement uses the generic
+sign-support reduction; the norm-dependent and variance theorems above
+do not require that reduction.
+
+All polynomial manipulations and exact scalar comparisons used in this
+section are checked by the accompanying standard-library program
+\texttt{verify\_two\_endpoint\_improvements.py}. The analytic arguments
+remain part of the proof; the program is an arithmetic audit, not a
+formal proof-assistant verification.
+
+\section{New necessary inequalities}
+Throughout this section assume a strict counterexample. The earlier
+analytic reductions give $1/7<d_i<5/7$. As usual, we may use the generic
+perturbation when a strict version of a spectral-box facet is needed.
+
+\subsection{Complementary interlacing}
+\begin{lemma}\label{lem:disjoint-high}
+If $S$ is marked and $T$ is a disjoint triple, then
+$\lambda_{\max}(B_T)>6/7$.
+\end{lemma}
+\begin{proof}
+Let $j$ be the one remaining row. The two-dimensional low-eigenspace of
+$B_S$ intersects $u_j^\perp$ nontrivially. A unit vector $v$ in this
+intersection satisfies
+$v^{\mathsf T}B_Tv=1-v^{\mathsf T}B_Sv>6/7$.
+\end{proof}
+
+\begin{lemma}\label{lem:complement-middle}
+If the four-element complement $A=C^c$ of a triple $C$ contains an
+unmarked triple, then $\lambda_2(B_C)<6/7$, where eigenvalues are ordered
+in increasing order.
+\end{lemma}
+\begin{proof}
+For an unmarked triple $S\subset A$, its middle eigenvalue exceeds
+$1/7$. Interlacing of the three-row Gram $P[S]$ within the four-row Gram
+$P[A]$ gives $\lambda_2(B_A)>1/7$, after discarding the extra zero
+eigenvalue of $P[A]$. Since $B_C=I_3-B_A$, the conclusion follows.
+\end{proof}
+
+The elementary-symmetric image of a containing eigenvalue box supplies
+linear inequalities in the $q_I$. A function affine in $(1,e_1,e_2,e_3)$
+is separately affine in the three eigenvalues, so its values at the eight
+box corners certify nonnegativity throughout the box. For a triple $T$ disjoint from a marked triple this gives
+\[
+ 6A_1(T)-37A_0(T)>0.
+\]
+For an unmarked $C$ satisfying Lemma~\ref{lem:complement-middle}, it gives
+\[
+ -129A_0(C)+144A_1(C)-24A_2(C)+4A_3(C)>0.
+\]
+If both lemmas apply to $C$, the sharper box gives
+\[
+ -216A_0(C)+36A_1(C)-6A_2(C)+A_3(C)
+   =343\det(B_C-6I_3/7)>0.
+\]
+The strict inequalities follow from the generic interior; the weak
+versions suffice for nonnegative factors in a constant-positive
+certificate.
+
+If marked triples $S,T$ meet in one element, their low eigenspaces
+intersect in a line. Subtracting their common row contribution shows
+that the remaining pair $R=[7]\setminus(S\cup T)$ has largest eigenvalue
+above $5/7$. Since its smaller eigenvalue is below $5/7$, this gives
+\[
+ 35\operatorname{tr}P[R]-49\det P[R]-25>0.
+\]
+Its squared-Pl\"ucker coefficient vector, indexed by overlap with $R$,
+is $(-25,10,-4)$.
+
+\subsection{Five forced negative pair tests}
+Call $j$ a negative neighbor of $i$ when
+\[
+ \det(P[\{i,j\}]-I_2/7)<0.
+\]
+Every pair inside a marked triple has this property: the marked
+three-row block has two eigenvalues below $1/7$, so interlacing gives
+a pair eigenvalue below $1/7$, while its two positive shifted diagonal
+entries force the other eigenvalue to lie above $1/7$.
+If row $i$ has at least five negative neighbors, then
+\begin{equation}\label{eq:five-neighbor-bound}
+ d_i<\frac{11}{35}.
+\end{equation}
+Indeed, take five of them and let $h$ be the remaining row. The projection
+identity gives $\sum_{j\ne i}P_{ij}^2=d_i(1-d_i)$, whereas the five
+negative pair tests give
+\[
+ d_i(1-d_i)>
+ (d_i-1/7)\sum_{j\in E}(d_j-1/7)
+ >(d_i-1/7)(11/7-d_i).
+\]
+The last inequality uses $d_h<5/7$ and $\sum_jd_j=3$.
+The difference of the two sides is $(11-35d_i)/49$.
+This proves \eqref{eq:five-neighbor-bound}; six negative neighbors
+similarly give $d_i<5/21$.
+For branch~44, the marked triples $125,126,134$ force five negative
+neighbors of row~1, providing the generator $11N-35D_1>0$ used in its
+exact certificate.
+
+\subsection{A common-vertex bound for two marked triples}
+\begin{proposition}\label{prop:common-vertex-11-35}
+If two marked triples meet in exactly one row $i$, then
+\[
+ d_i<\frac{11}{35}.
+\]
+\end{proposition}
+\begin{proof}
+Write the marked triples as $\{i\}\cup A$ and $\{i\}\cup B$,
+where $A,B$ are disjoint pairs, and let $R$ be the remaining pair.
+Put $t=1/7$, $D=d_i>t$, and $\gamma=t/(D-t)$.
+After an orthogonal change of columns, write
+$u_i=(\sqrt D,0,0)$ and $u_j=(c_j,v_j)$ for $j\ne i$.
+Then $V^{\mathsf T}V=I_2$ and $\sum_{j\ne i}c_j^2=1-D$.
+
+A marked shifted three-row block has one positive and two negative
+eigenvalues. Its pivot $D-t$ is positive, so its two-dimensional
+Schur complement is negative definite. Consequently
+\[
+ V_A V_A^{\mathsf T}\prec tI_2+\gamma c_Ac_A^{\mathsf T},
+ \qquad
+ V_B V_B^{\mathsf T}\prec tI_2+\gamma c_Bc_B^{\mathsf T}.
+\]
+Put $C=\|c_R\|^2$. Using equality of the singular-value squares of each
+square matrix and subadditivity of the largest eigenvalue gives
+\[
+ \lambda_{\max}(V_A^{\mathsf T}V_A+V_B^{\mathsf T}V_B)
+ <2t+\gamma(\|c_A\|^2+\|c_B\|^2)
+ =2t+\gamma(1-D-C).
+\]
+Since $V_R^{\mathsf T}V_R=I_2-V_A^{\mathsf T}V_A-V_B^{\mathsf T}V_B$,
+we have
+\[
+ \lambda_{\min}(V_R V_R^{\mathsf T})
+ >1-2t-\gamma(1-D-C).
+\]
+The Schur complement at row $i$ of the shifted triple indexed by
+$\{i\}\cup R$ is $V_RV_R^{\mathsf T}-tI_2-\gamma c_Rc_R^{\mathsf T}$.
+Its least eigenvalue is strictly greater than
+\[
+ 1-3t-\gamma(1-D)
+ =\frac47-\frac{1-D}{7D-1}
+ =\frac{35D-11}{7(7D-1)}.
+\]
+If $D\ge11/35$, this Schur complement and its pivot $D-t$ are both
+positive definite. Thus the triple $\{i\}\cup R$ has least eigenvalue
+strictly above $1/7$, contradicting the counterexample hypothesis.
+\end{proof}
+The homogeneous quadratic Pl\"ucker generator is $11N-35D_i>0$.
+This valid additional inequality does not, by itself, eliminate a
+remaining branch; the saved degree-four relaxed moment points satisfy
+its tested localizers and products.
+
+\subsection{A sharper largest-eigenvalue bound for a marked triple}
+
+Let $t=1/7$, let $S$ be a marked triple in a generic strict
+counterexample, and write the eigenvalues of its block as
+$0\le\alpha,\beta<t<\gamma\le1$.
+The intersecting-family reduction implies that all four triples in
+$S^c$ are unmarked. Consequently
+\[
+ h_S=-\sum_{\substack{T\subset S^c\\|T|=3}}L_3(T)>0.
+\]
+In terms of $a=\alpha+\beta+\gamma$,
+$b=\alpha\beta+\alpha\gamma+\beta\gamma$, and
+$q=\alpha\beta\gamma$, this polynomial is
+\[
+ h_S=-108+168a-245b+343q.
+\]
+Equivalently its homogeneous overlap coefficients are
+$(-108,60,-17,4)$. This generator itself is redundant: it is the
+displayed sum of existing determinant generators.
+
+Nevertheless it yields the stronger spectral conclusion
+\[
+ \boxed{\gamma>\frac{13}{21}.}
+\]
+Indeed, suppose $0\le\gamma\le13/21$. On
+$0\le\alpha,\beta\le1/7$,
+\[
+ \frac{\partial h_S}{\partial\alpha}
+ =168-245(\beta+\gamma)+343\beta\gamma
+ \ge133-196\gamma\ge\frac{35}{3}>0,
+\]
+and the same holds after interchanging $\alpha,\beta$. Hence
+\[
+ h_S\le h_S(t,t,\gamma)=105\gamma-65\le0,
+\]
+a contradiction.
+
+The elementary-symmetric data of the box
+$[0,1/7]^2\times[13/21,1]$ satisfy two useful sharpened facets:
+\[
+ -2197+3549a-5733b+9261q\ge0,
+ \qquad
+ -13+21a+343b-5831q\ge0.
+\]
+The first is $21^3\det(B_S-(13/21)I)\ge0$.
+For the second, and alternatively for both, the expression is affine
+in each eigenvalue separately and is nonnegative at all eight box
+corners. In homogeneous overlap coordinates these inequalities are
+\[
+ -2197A_0+1352A_1-832A_2+512A_3\ge0,
+\]
+\[
+ -13A_0+8A_1+372A_2-4752A_3\ge0.
+\]
+The first row is already a nonnegative combination of existing rows:
+\[
+ (-2197,1352,-832,512)
+ =7(-1,6,-36,216)+10(-3,11,-24,-108)
+   +20(-108,60,-17,4).
+\]
+Here the first two summands are the marked determinant and negative
+second shifted elementary-symmetric generator. Thus only the second
+facet is a potentially useful new linear generator. No new branch
+exclusion is inferred from its existence alone.
+
+\subsection{Excluding rows from a weighted pivot}
+Fix a pivot $i$ and any set $E\subseteq[7]\setminus\{i\}$.
+Let $m=|E|$, $D=d_i$, $F=\sum_{j\in E}d_j$ and
+$B=\sum_{j\in E}\det P[\{i,j\}]$.
+\begin{proposition}\label{prop:exclusion-pivot}
+Every strict counterexample satisfies
+\begin{equation}\label{eq:all-subset-pivot}
+ (m+15)D-7(m+3)D^2-14DF+7(7D+1)B>0.
+\end{equation}
+No condition on the shifted pair minors is required for $E$.
+\end{proposition}
+\begin{proof}
+Rotate $u_i=(\sqrt D,0,0)$ and write $u_j=(c_j,v_j)$ for $j\ne i$.
+The $v_j$ form a six-row rank-two isometry. Put
+$\gamma=(1/7)/(D-1/7)$. Give row $j$ the rank-two target
+$\|v_j\|^2$ if $j\in E$, and $1/7+2\gamma c_j^2$ otherwise.
+Let $S$ denote their sum. If at most one row lies outside $E$, then
+$S>1$ immediately from $\sum_j\|v_j\|^2=2$ and
+$\|v_j\|^2\le1$.
+
+Otherwise, if $S\le1$, increase each target in $E$ by $\varepsilon$
+and decrease every other target by $m\varepsilon/(6-m)$. For small
+$\varepsilon>0$ all targets are positive and their sum is unchanged.
+Weighted rank-two selection chooses a pair outside $E$, because a
+selected row in $E$ would need a squared norm exceeding its own squared
+norm. Its pivot Schur complement is bounded below by
+$-m\varepsilon I_2/(6-m)$. Pass to a sequence with a fixed selected pair
+and let $\varepsilon\downarrow0$. This gives a good triple, a
+contradiction. Thus $S>1$.
+
+Now $c_j^2=P_{ij}^2/D$ and
+$\sum_{j\in E}P_{ij}^2=DF-B$. Direct substitution yields
+\[
+ 49D(D-1/7)(S-1)
+  =(m+15)D-7(m+3)D^2-14DF+7(7D+1)B,
+\]
+which proves the assertion.
+\end{proof}
+Homogenization replaces the linear terms by multiples of $N$, giving
+$448$ quartic necessary inequalities, one for every $(i,E)$. They can be
+used independently of a marked-family classification. For $E=\varnothing$
+the condition reduces to the already known $d_i<5/7$.
+
+\section{Exact endpoint frames in three non-strict branch relaxations}
+\label{sec:new-endpoint-obstructions}
+
+There is an exact obstruction to seeking a certificate with a strictly
+positive constant target in branches $0$, $1$, and $32803$ using the
+current generators: their non-strict formulations contain attaining
+frames. Here ``non-strict formulation'' means the system obtained by
+replacing each strict inequality by its weak version. It is not an
+assertion about the topological closure of the actual strict feasible
+set, which could be empty.
+
+\subsection{A uniform construction for branches 0 and 32803}
+
+Let positive integers $m_1,m_2,m_3,m_4$ sum to seven. Set
+\[
+ a_i^2=\frac{7-m_i}{21},\qquad \sum_i a_i^2=1,
+\]
+and choose a $4\times3$ isometry $V$ with
+$VV^{\mathsf T}=I_4-aa^{\mathsf T}$.
+Replace row $i$ by $m_i$ copies of $V_i/\sqrt{m_i}$ to obtain a
+$7\times3$ isometry $U$.
+
+Every triple with repeated directions is singular. For a triple using
+three distinct directions, its row Gram minus $I_3/7$ is
+\[
+ D-bb^{\mathsf T},\qquad
+ D_{ii}=\frac1{m_i}-\frac17>0,\qquad
+ b_i=\frac{a_i}{\sqrt{m_i}},\qquad
+ \frac{b_i^2}{D_{ii}}=\frac13.
+\]
+Thus $D-bb^{\mathsf T}$ is PSD and singular, by diagonal congruence to
+$I-ww^{\mathsf T}$ with $\|w\|^2=1$.
+Every nonsingular selected triple has least eigenvalue exactly $1/7$.
+
+\paragraph{Branch $0$: multiplicities $(2,2,2,1)$.}
+For groups $\{1,2\},\{3,4\},\{5,6\},\{7\}$, an exact Gram matrix is
+\[
+ P=\begin{pmatrix}
+ \frac12(I_3\otimes J_2)-\frac5{42}J_6&
+       -\frac{\sqrt{15}}{21}J_{6\times1}\\
+ -\frac{\sqrt{15}}{21}J_{1\times6}&\frac57
+ \end{pmatrix},
+\]
+where $J_{a\times b}$ denotes the all-ones matrix.
+The six doubled-direction rows have leverage $8/21$ and the singleton
+has leverage $5/7$. There are twenty triples using distinct directions;
+each has least eigenvalue $1/7$.
+Eight of them have spectrum $(1/7,1/2,1/2)$ and the other twelve have
+spectrum $(1/7,1/2,5/6)$.
+The other fifteen triples have spectra
+\[
+ \left(0,\frac{24-\sqrt{114}}{42},
+            \frac{24+\sqrt{114}}{42}\right)
+ \quad\text{(twelve triples)},
+ \qquad
+ \left(0,\frac{10}{21},1\right)
+ \quad\text{(three triples)}.
+\]
+Their middle eigenvalues exceed $1/7$.
+Consequently every shifted determinant is nonpositive, and no triple is
+marked. This is an exact point of the non-strict determinant-only branch.
+
+\paragraph{Branch $32803$: multiplicities $(4,1,1,1)$.}
+Label the quadrupled direction by $A=\{1,2,3,4\}$ and the singleton
+directions by $C=\{5,6,7\}$. The projection is explicitly
+\[
+ P=\begin{pmatrix}
+ \frac3{14}J_4&-\frac{\sqrt2}{14}J_{4\times3}\\
+ -\frac{\sqrt2}{14}J_{3\times4}&I_3-\frac27J_3
+ \end{pmatrix}.
+\]
+Its triple spectra are
+\[
+\begin{array}{c|c|c}
+ |S\cap A|&\text{number}&\text{spectrum of }P[S]\\ \hline
+ 3&4&(0,0,9/14)\\
+ 2&18&(0,(4-\sqrt2)/7,(4+\sqrt2)/7)\\
+ 1&12&(1/7,1/2,1)\\
+ 0&1&(1/7,1,1).
+\end{array}
+\]
+Exactly the four triples contained in $A$ are marked. Every corresponding
+ordinary Pl\"ucker coordinate $p_S$ vanishes, since their rows are
+parallel. The remaining shifted determinants are nonpositive.
+
+\subsection{Branch 1: one marked triple}
+
+Put $a=\sqrt{3/14}$ and $b=\sqrt{5/56}$, and use the isometry
+\[
+ U=\begin{pmatrix}
+ a&0&0\\a&0&0\\a&0&0\\
+ b&1/\sqrt2&0\\b&-1/\sqrt2&0\\
+ b&0&1/\sqrt2\\b&0&-1/\sqrt2
+ \end{pmatrix}.
+\]
+Equivalently its exact Gram matrix is
+\[
+ P=\begin{pmatrix}
+ \frac3{14}J_3&\frac{\sqrt{15}}{28}J_{3\times4}\\
+ \frac{\sqrt{15}}{28}J_{4\times3}&
+ \frac12(I_2\otimes K_2)+\frac5{56}J_4
+ \end{pmatrix},\qquad
+ K_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Indeed $3a^2+4b^2=1$, and the other two columns are orthonormal and
+orthogonal to the first. The triple $123$ has spectrum $(0,0,9/14)$,
+so it is marked and $p_{123}=0$. The other triples divide as follows:
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.8cm}rl@{}}
+\toprule
+ Type&Number&Spectrum\\ \midrule
+ Two axial rows and one outer row&12&
+ $(0,(57-\sqrt{561})/112,(57+\sqrt{561})/112)$\\[3pt]
+ One axial row and an opposite outer pair&6&$(0,11/28,1)$\\[3pt]
+ One axial row and one from each outer pair&12&$(1/7,1/2,3/4)$\\[3pt]
+ Three outer rows&4&$(1/7,5/8,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these middle eigenvalues exceed $1/7$. Thus $123$ is the unique
+marked triple, sixteen triples attain least eigenvalue $1/7$, and all
+other shifted determinants are negative.
+
+\subsection{What these examples obstruct}
+
+The standard-library verifier
+\texttt{verify\_endpoint\_obstructions.py} constructs the three
+projections over $\mathbb Q(\sqrt{15})$ or $\mathbb Q(\sqrt2)$ and checks
+$P^2=P$, $\operatorname{tr}P=3$, all thirty-five shifted block tests,
+the baseline scalar branch constraints and
+$\lambda_{\max}(P[S])\ge3/7$ for every triple $S$, all $448$ exclusion-enabled
+pivot quartics, the additional complement spectral facets, and the new
+variance inequalities, with weak signs. All checks pass.
+
+Hence no identity consisting of a positive multiple of $N^r$ plus terms
+nonnegative on one of these non-strict systems can vanish modulo the
+Pl\"ucker ideal: evaluating it at the corresponding frame would give
+a positive value equal to zero.
+
+This does not obstruct a certificate that uses the generic strictness of
+a hypothetical counterexample. For example, the targets
+\[
+ N^{r-1}p_{123}^2
+ \quad\text{in branch }1,\qquad
+ N^{r-1}\sum_{S\in\binom A3}p_S^2
+ \quad\text{in branch }32803
+\]
+vanish at these endpoint frames but are strictly positive after a
+full-spark perturbation of a hypothetical strict counterexample.
+In branch $0$, a fully symmetric average of all ordinary minor squares
+is just a multiple of $N$, so it does not have this vanishing property.
+A target built from the conic cofactors, such as
+$\sum_{i=1}^7 c_i^2$, with the signed outer-product cofactors $c_i$
+defined above, does vanish on the displayed frame: it has only
+four projective row directions. These observations identify permissible
+strictness targets. The certificate in Section~\ref{sec:tetra-exclusion}
+implements this principle for branch~32803, using a sum of necessary
+inequalities that includes the strict upper-leverage bound. Branches
+$0$ and $1$ remain unresolved in this update.
+
+\end{document}

@@ -1,0 +1,979 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{GTZ$(7,3)$: the conic equality locus and exact local exclusions}
+\author{}
+\date{December 1, 2026}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\maketitle
+\noindent\textbf{Scope of this report.}
+This report classifies equality frames on the conic locus.
+The later local certificates use these frames as centers for explicit neighborhoods.
+The main proof of GTZ$(7,3)$ completes the argument for the two remaining families.
+Statements about open cases below refer to the date of this report.
+\par\medskip
+\begin{abstract}
+The two remaining marked-family branches of the real GTZ$(7,3)$ problem
+are still unresolved. This continuation completely classifies equality
+on the locus where the row outer products span at most five dimensions:
+there are eight configurations up to the natural symmetries. Four belong
+to the empty marked family, three to the singleton family, and one to
+the tetrahedral family. Exact active-gradient certificates prove that
+all eight are isolated sharp local minima, with explicit rational chart
+radii and growth constants. Consequently GTZ holds on a neighborhood of
+the entire conic locus, and any hypothetical strict counterexample is
+uniformly separated from that locus.
+\end{abstract}
+
+\section{Problem, previous status, and new assertions}
+Let $U\in\R^{7\times3}$ have orthonormal columns, let $P=UU^{\mathsf T}$,
+and write
+\[
+ F(P)=\max_{S\in\binom{[7]}3}\lambda_{\min}(P[S]),\qquad
+ \beta_{7,3}=\min_{\substack{P^2=P=P^{\mathsf T}\\\tr P=3}}F(P).
+\]
+The desired conclusion is $\beta_{7,3}=1/7$. Exact endpoint frames give
+the upper bound. The preceding continuation proved
+\[
+ \frac{5-\sqrt{14}}{11}\le\beta_{7,3}\le\frac17
+\]
+and excluded 602 of the 604 intersecting marked-family permutation
+classes. The unresolved families are $\varnothing$ and $\{123\}$.
+In the generic strict-counterexample reduction a triple is marked when
+$\det(P[S]-I_3/7)>0$; it then has two eigenvalues below $1/7$.
+An unmarked triple has negative shifted determinant and one eigenvalue
+below $1/7$. This continuation does not change the count 602 out of 604.
+
+Regard each row $u_i$ as a column vector and define the conic locus
+\[
+ \mathcal C=\left\{P:\ \dim\operatorname{span}
+       \{u_i u_i^{\mathsf T}:1\le i\le7\}\le5\right\}.
+\]
+This definition is independent of the choice of orthonormal basis $U$.
+The Gram matrix of these seven outer products is the entrywise square
+$P\circ P$, since
+\[
+ \langle u_i u_i^{\mathsf T},u_j u_j^{\mathsf T}\rangle
+ =(u_i^{\mathsf T}u_j)^2=P_{ij}^2.
+\]
+Thus $\mathcal C$ is compact and is the locus
+$\operatorname{rank}(P\circ P)\le5$. Equivalently, all row directions
+lie on the zero set of a nonzero homogeneous quadratic in three
+variables, possibly a degenerate conic. The seven conic cofactors used
+in the earlier SOS searches vanish simultaneously exactly on
+$\mathcal C$.
+
+The new results are a complete equality classification on $\mathcal C$,
+explicit sharp local exclusions at all its equality points, and a
+neighborhood theorem for the whole of $\mathcal C$. They do not assume
+that every endpoint in the entire Grassmannian belongs to $\mathcal C$.
+
+\section{Weighted selection input}
+For an $m\times k$ isometry $V$ and positive weights $w_i$ of total at
+most one, weighted selection asks for
+$V_SV_S^{\mathsf T}\succeq\diag(w_i:i\in S)$ with $|S|=k$.
+Weighted rank-two selection has an elementary elimination proof; see
+also the constructive treatment in \cite{Sun}. The unweighted rank-two
+equality problem was studied in \cite{Nesterenko}. The equality arguments
+below are given in full for the weighted form needed here.
+
+\begin{lemma}[Weighted complement duality]\label{lem:weighted-duality}
+Weighted selection in rank $r$ for $m$ rows implies weighted selection
+in rank $m-r$ for $m$ rows. The corresponding selected inequalities
+are strictly positive definite simultaneously under the construction.
+\end{lemma}
+\begin{proof}
+Let $V$ be a rank-$m-r$ isometry and $Z$ an orthonormal complement.
+Set
+\[
+ H=Z^{\mathsf T}\diag\left(\frac{w_i}{1-w_i}\right)Z\succ0,
+ \qquad W=\diag\sqrt{\frac{w_i}{1-w_i}}\,ZH^{-1/2}.
+\]
+Then $W^{\mathsf T}W=I_r$. A selected block $T$ for $W$ gives
+$Z_T^{\mathsf T}\diag((1-w_i)^{-1})Z_T\succeq H$.
+The sum over all indices is $I_r+H$. Its complementary sum is therefore
+at most $I_r$, which is equivalent by congruence to
+$V_{T^c}V_{T^c}^{\mathsf T}\succeq\diag(w_i:i\in T^c)$.
+The equivalence $I-X^{\mathsf T}X\succ0$ if and only if
+$I-XX^{\mathsf T}\succ0$ proves the strict assertion as well.
+\end{proof}
+
+\begin{lemma}[Weighted rank two and low outer-product span]
+Weighted rank-two selection holds for every row count. Weighted rank
+three holds whenever the row outer products span at most five dimensions.
+\end{lemma}
+\begin{proof}
+Rank one follows by comparing coordinates with their weights. Rank two
+with three rows follows by Lemma~\ref{lem:weighted-duality}; with two
+rows it is immediate. For the general rank-two case, put
+$a_i=V_i/\sqrt{w_i}$, so $I_2=\sum_iw_i a_i a_i^{\mathsf T}$.
+If more than three positive weights remain, their outer products are
+dependent in $\operatorname{Sym}_2$. Orient a nonzero dependence to have
+nonpositive coefficient sum, and move the weights until a first one
+vanishes. Covariance is preserved and total weight does not increase.
+Repeat and apply the result on at most three rows, then undo the
+diagonal congruence.
+
+For rank three, the same elimination reduces a configuration of
+outer-product span at most five to at most five rows. On that support,
+weighted rank three is dual to rank at most two. This proves the claim.
+If the total weight in a representation $I_k=\sum_iw_i a_i a_i^{\mathsf T}$
+is $s<1$, rescaling the target weights to $w_i/s$ in these proved
+selection statements gives a block with least eigenvalue at least
+$1/s>1$ in the unweighted vectors $a_i$.
+\end{proof}
+
+\section{Equality frames with at most five projective row directions}
+\label{sec:low-direction-equality}
+
+This section classifies equality in a previously established subclass.
+The assertion that GTZ holds when the outer-product span has dimension at
+most five was already proved in the preceding checkpoint.  The new
+assertion here is the complete equality classification when a real
+$7\times3$ frame has at most five projective row directions.
+There are eight such equivalence classes: four have no marked triples,
+three have one marked triple, and one has four marked triples.
+Equivalence permits row permutations, row sign changes, and an orthogonal
+change of column coordinates.
+
+\subsection{A codimension-one equality lemma}
+
+\begin{lemma}\label{lem:codim-one-equality}
+Let $V$ be a real $(k+1)\times k$ isometry, $k\ge2$, and let
+$0<w_i<1$ with $s=\sum_iw_i\le1$.
+Some $k$-row block satisfies
+$V_SV_S^{\mathsf T}\succeq\operatorname{diag}(w_i:i\in S)$.
+There is no block with a positive definite difference if and only if
+$s=1$ and, writing $VV^{\mathsf T}=I-aa^{\mathsf T}$,
+\[
+ a_i^2=\frac{1-w_i}{k}\qquad\text{for every }i.
+\]
+In this equality case every selected difference is positive semidefinite
+of rank $k-1$, and its kernel vector has no zero coordinate.
+\end{lemma}
+\begin{proof}
+Put $r_i=a_i^2/(1-w_i)$ and $R=\sum_i r_i$.
+Since $\sum_i a_i^2=1$, we have
+$R=1+\sum_iw_i r_i$.  Choose $j$ maximizing $r_j$.
+Then $\sum_{i\ne j}r_i\le1$, precisely the rank-one criterion for
+the desired block.  The inequality is strict unless $s=1$ and every
+$r_i$ equals its positive maximum.  In that exceptional case
+$1=\sum_i a_i^2=r\sum_i(1-w_i)=kr$, so $r=1/k$.
+Conversely these identities make every omitted-index test an equality.
+Its null vector has coordinates $a_i/(1-w_i)$, all nonzero.
+\end{proof}
+
+\subsection{Equality in weighted rank two}
+
+\begin{theorem}\label{thm:weighted-two-equality}
+Let $a_i\in\mathbb R^2$ and $w_i>0$ satisfy
+\[
+ \sum_iw_i a_i a_i^{\mathsf T}=I_2,
+ \qquad \sum_iw_i\le1.
+\]
+Then $\max_{i<j}\lambda_{\min}(a_i a_i^{\mathsf T}+a_j a_j^{\mathsf T})\ge1$.
+Equality holds if and only if the following conditions hold:
+\begin{enumerate}
+\item $\sum_iw_i=1$;
+\item the $a_i$ occupy exactly three projective directions, and within
+each direction they are equal up to sign;
+\item if $b_1,b_2,b_3$ are their representatives and
+$\theta_g=\sum_{i:\,a_i=\pm b_g}w_i$, then the $3\times2$ isometry
+with rows $\sqrt{\theta_g}b_g$ has Gram matrix $I-\eta\eta^{\mathsf T}$,
+where $\eta_g^2=(1-\theta_g)/2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The inequality is the established weighted rank-two selection theorem.
+If the total weight is $s<1$, applying that theorem to targets $w_i/s$
+gives a pair with least eigenvalue at least $1/s>1$.  A zero vector can
+be deleted, with the same strict conclusion.  Thus equality requires
+total weight one and all vectors nonzero.
+
+Any outer-product dependence $\sum_i c_i a_i a_i^{\mathsf T}=0$ must
+satisfy $\sum_i c_i=0$.  Otherwise orient its sum negatively and move
+the positive weights a small distance along it.  Covariance remains
+$I_2$ while the total weight becomes less than one, giving a strict
+good pair as above.  The linear-functional criterion therefore gives
+a symmetric matrix $H$ such that
+\[
+ a_i^{\mathsf T}Ha_i=1\quad\text{for all }i,
+ \qquad \operatorname{tr}H=1.
+\]
+Eliminate dependent outer products while preserving covariance and
+total weight until a minimal positive support remains.  It cannot have
+two points: two vectors representing $I_2$ with positive weights summing
+to one are orthogonal with squared norms exceeding one, and form a
+strict good pair.  Thus it has three points $b_1,b_2,b_3$ with independent
+outer products and positive weights $\theta_g$ summing to one.
+Lemma~\ref{lem:codim-one-equality} implies the stated formula for
+$\eta_g$; in particular every pair difference is PSD and singular and
+$\|b_g\|^2=(1+\theta_g)/(2\theta_g)>1$.
+
+It remains to exclude additional directions.  For each $g$ set
+\[
+ K_g=(\|b_g\|^2-1)(I_2-H)-b_gb_g^{\mathsf T}.
+\]
+On the level conic $a^{\mathsf T}Ha=1$ one has
+\[
+ a^{\mathsf T}K_ga
+ =\det\begin{pmatrix}
+ \|b_g\|^2-1&b_g^{\mathsf T}a\\
+ b_g^{\mathsf T}a&\|a\|^2-1
+ \end{pmatrix}.
+\]
+The quadratic form $K_g$ vanishes on the two other selected directions
+and is strictly negative on the direction of $b_g$, since its value
+there is $1-2\|b_g\|^2<0$.  On the projective line its positive set is
+therefore the open arc between those other two directions that does
+not contain $b_g$.  The three positive arcs partition the complement
+of the three selected directions in $\mathbb RP^1$.
+Any additional direction consequently makes one of these determinants
+positive.  Its first diagonal entry is positive, so the corresponding
+pair difference is positive definite, a contradiction.
+Finally, the level equation $a^{\mathsf T}Ha=1$ makes vectors in the
+same direction equal up to sign.  Independence of the three outer
+products identifies their original aggregate weights with $\theta_g$.
+The converse follows from the singular PSD pair tests; a parallel pair
+has least eigenvalue zero.
+\end{proof}
+
+\subsection{Four-direction equality in arbitrary rank}
+
+More generally, let a real $n\times k$ isometry have at most $k+1$
+projective row directions, with $n>k\ge2$.  Its maximum selected least
+eigenvalue is at least $1/n$.  Equality requires exactly $k+1$ directions,
+no zero rows, and equal row lengths within each direction.  If their
+multiplicities are $m_1,\ldots,m_{k+1}$, sum $n$, the frame is obtained
+by repeating row $i$ of a $(k+1)\times k$ isometry $V$ exactly $m_i$
+times, divided by $\sqrt{m_i}$, with
+\[
+ VV^{\mathsf T}=I-aa^{\mathsf T},
+ \qquad a_i^2=\frac{n-m_i}{kn}.
+\]
+
+To prove this, aggregate the squared row lengths in each direction to
+form an isometry $V$, and select a largest row in every selected group.
+Its length is at least the group length divided by $\sqrt{m_i}$.
+Apply Lemma~\ref{lem:codim-one-equality} with $w_i=m_i/n$.
+A nonconstant ratio $a_i^2/(1-w_i)$ gives a strict good block.
+In the equality case every critical block has a kernel with no zero
+coordinate.  If a group has unequal row lengths, choose a critical
+block containing that group and its largest row; the added positive
+diagonal entry is positive on the kernel, making the block strictly
+good.  Fewer than $k+1$ directions reduce to an orthogonal $k$-direction
+frame and give a strict result.  Zero rows reduce the effective row
+count and likewise give a strict result.  Conversely, a block with
+repeated directions is singular, while every block using $k$ distinct
+directions has least eigenvalue exactly $1/n$.
+
+For $(n,k)=(7,3)$ the three multiplicity partitions are
+$(4,1,1,1)$, $(3,2,1,1)$, and $(2,2,2,1)$.
+
+\subsection{Five-direction equality}
+
+Suppose a $7\times3$ endpoint frame has exactly five projective row
+directions, of multiplicities $m_i$, and compress their lengths into
+a $5\times3$ isometry $V$.  Put $w_i=m_i/7$ and choose a $5\times2$
+orthonormal complement $Z$ of $V$.  Weighted complement duality uses
+\[
+ H=Z^{\mathsf T}\operatorname{diag}\!\left(\frac{w_i}{1-w_i}\right)Z,
+ \qquad a_i=H^{-1/2}Z_i^{\mathsf T}/\sqrt{1-w_i}.
+\]
+Then $\sum_iw_i a_i a_i^{\mathsf T}=I_2$.
+A pair with a positive definite difference $\sum_{i\in T}a_ia_i^{\mathsf T}-I_2$
+is equivalent to a strictly good complementary weighted triple of $V$.
+Theorem~\ref{thm:weighted-two-equality} therefore applies.
+
+The complement rows $Z_i$ have exactly three projective directions.
+Their multiplicity partition among the five indices cannot be $(3,1,1)$:
+the two singleton indices would give parallel primal rows, since the
+other three complement rows have rank one.  Conversely, the partition
+$(2,2,1)$ gives five distinct primal directions: deleting any two
+complement rows leaves at least two distinct complement directions.
+Thus the complement partition is necessarily $(2,2,1)$.
+
+Equal lengths within each original primal group are also necessary.
+Indeed, for a critical dual pair from different groups, its null vector
+$v$ has $b_g^{\mathsf T}v\ne0$ for every one of the three representative
+directions.  For the two selected directions, a zero inner product would
+force the other representative to have norm one.  For the third, the
+identities $\sum_g\theta_gb_gb_g^{\mathsf T}=I_2$ and
+$(b_1^{\mathsf T}v)^2+(b_2^{\mathsf T}v)^2=\|v\|^2$ exclude a zero
+inner product because $0<\theta_g<1$.  Hence the corresponding primal
+critical block has a kernel with all coordinates nonzero.  Every primal
+index belongs to such a block.  Increasing a selected row beyond its
+group average therefore makes that block strictly good, as before.
+
+Here is an explicit construction of every five-direction equality
+frame.  Partition $\{1,\ldots,5\}$ into groups
+$G_1,G_2,G_3$ of sizes $(2,2,1)$.  Set
+\[
+ \theta_g=\sum_{i\in G_g}w_i,\qquad
+ t_g=|G_g|-\theta_g,\qquad
+ q_g=\frac{\theta_g(1-\theta_g)}{t_g},\qquad
+ c_g=\sqrt{\frac{q_g}{\sum_hq_h}}.
+\]
+Define the $5\times3$ matrix $E$ by
+\[
+ E_{ig}=\begin{cases}\sqrt{(1-w_i)/t_g},&i\in G_g,\\0,&i\notin G_g.\end{cases}
+\]
+Then
+\[
+ \boxed{P_5=I_5-E(I_3-cc^{\mathsf T})E^{\mathsf T}}
+\]
+is the rank-three projection of the compressed frame.  Replace each
+index $i$ by $m_i$ copies and divide entry $(i,j)$ by $\sqrt{m_im_j}$
+to obtain its $7\times7$ projection.  This formula follows by writing
+the three weighted rank-two representatives as rows, whitening with
+$\sum_g t_gb_gb_g^{\mathsf T}$, and tracking their one-dimensional
+orthogonal complement.  It also directly gives idempotence, since
+$E^{\mathsf T}E=I_3$ and $\|c\|=1$.
+
+There are exactly five assignments up to the permitted equivalences.
+Take $G_1=\{1,2\}$, $G_2=\{3,4\}$, $G_3=\{5\}$:
+\[
+\begin{array}{c|c|c|c}
+ (m_1,\ldots,m_5)&\text{diagonals, with repetitions}&
+ \text{marked triples}&\text{zero shifted determinants}\\\hline
+ (3,1,1,1,1)&(23/91)^3,(58/91)^3,30/91&123&18\\
+ (1,1,1,1,3)&(33/56)^4,(3/14)^3&567&16\\
+ (2,2,1,1,1)&(127/364)^4,(58/91)^2,30/91&\varnothing&20\\
+ (2,1,2,1,1)&(27/77)^4,(247/385)^2,11/35&\varnothing&21\\
+ (2,1,1,1,2)&(87/259)^2,(157/259)^3,(66/259)^2&\varnothing&19
+\end{array}
+\]
+Superscripts in the diagonal column denote multiplicities, not powers.
+All zero shifted determinants in this table are PSD blocks with least
+eigenvalue $1/7$.  Every other unmarked shifted determinant is negative.
+The exact verifier checks projection identities, all principal block
+tests, the projective direction count, and the outer-product span.
+
+In particular, the empty marked family contains three new five-direction
+endpoint configurations.  Their minimum diagonals are respectively
+$30/91$, $11/35$, and $66/259$, all below $8/21$.
+Consequently a proposed argument forcing minimum diagonal at least
+$8/21$ throughout the non-strict empty-marked branch cannot work.
+All these endpoints have outer-product span five, so the cofactor
+targets still vanish there.
+
+\section{Equality on the entire conic locus}
+The preceding section classified equality for at most five distinct row
+directions. The following argument proves that an endpoint in
+outer-product span at most five cannot have additional directions.
+\subsection{Finding a five-point support at an equality configuration}
+\label{sec:support-polytope}
+
+We use the already proved weighted rank-three selection theorem when the
+row outer products span a space of dimension at most five.  The following
+arguments concern equality in that theorem; they do not assume the
+unrestricted weighted six-row conjecture.
+
+\begin{lemma}[Two four-point equality supports cannot share just two directions]
+\label{lem:two-four-supports}
+Let $a,b,c,d,e,f\in\mathbb R^3$ have six distinct projective directions.
+Suppose both $\{a,b,c,d\}$ and $\{a,b,e,f\}$ admit positive weights
+of total one representing $I_3$, and every three-element subset of each
+support has least eigenvalue exactly one.  Then a triple from the union
+has least eigenvalue strictly greater than one.
+\end{lemma}
+\begin{proof}
+The codimension-one equality formula gives, for any of the four-point
+supports, $r_i=\|a_i\|^2>1$ and, after row sign changes,
+\[
+ z_i=\frac{a_i}{\sqrt{r_i-1}},\qquad
+ z_i^{\mathsf T}z_j=-\frac12\quad(i\ne j).
+\]
+The sign changes for the two supports can be chosen consistently on
+their common pair $a,b$.  Write $A=\|z_a\|^2>1$ and
+$B=\|z_b\|^2>1$.  The possible remaining normalized vectors lie on
+the affine line
+\[
+ z(s)=z_0+s n,\qquad z_a^{\mathsf T}z_0=z_b^{\mathsf T}z_0=-\frac12,
+ \qquad n\perp z_a,z_b,\quad \|n\|=1,
+\]
+where $z_0\perp n$.  Its squared norm is
+\[
+ h=\|z_0\|^2=\frac{A+B+1}{4AB-1}<1.
+\]
+The last inequality follows from
+$4AB-A-B-2=(A-1)(4B-1)+3(B-1)>0$.
+
+Each completing pair has parameters of opposite signs with product
+$-(h+1/2)$.  Set $K=h+1/2$.  After interchanging the two supports and
+the two elements of each completing pair, we may write their parameters
+as $(s,-K/s)$ and $(s',-K/s')$ with $0<s<s'$.  Equality of the positive
+parameters would make the supports coincide, contrary to the distinct
+direction assumption.  The cross inner product is
+\[
+ u=z(s)^{\mathsf T}z(-K/s')=h-Ks/s',\qquad -\frac12<u<h<1.
+\]
+The shifted row Gram matrix of the triple formed by $a$ and the two
+original vectors represented by $z(s),z(-K/s')$, after positive diagonal
+congruence using the factors $(r_i-1)^{-1/2}$, is
+\[
+ \begin{pmatrix}1&-1/2&-1/2\\-1/2&1&u\\-1/2&u&1\end{pmatrix}.
+\]
+Its leading principal minors are $1$, $3/4$, and
+$(1-u)(u+1/2)>0$.  It is therefore positive definite.
+\end{proof}
+
+\begin{lemma}[Rank-one matrices in a tetrahedral span]
+\label{lem:tetrahedral-span}
+The linear span of the four outer products of a four-point rank-three
+equality support contains no other projective rank-one directions.
+\end{lemma}
+\begin{proof}
+Every three support vectors are independent.  An invertible change of
+coordinates sends three to the coordinate axes and the fourth to a
+vector $v$ having no zero coordinate.  If
+$xx^{\mathsf T}=\operatorname{diag}(d_1,d_2,d_3)+t vv^{\mathsf T}$,
+then $x_i x_j=t v_i v_j$ for $i\ne j$.  If $t=0$, at most one $x_i$
+is nonzero.  Otherwise all $x_i$ are nonzero and the three ratios
+$x_i/v_i$ are equal.  These are precisely the four original directions.
+\end{proof}
+
+\begin{proposition}[An independent five-point support exists]
+\label{prop:five-support}
+Suppose
+\[
+ I_3=\sum_{i=1}^m w_i a_i a_i^{\mathsf T},\qquad
+ w_i>0,\quad\sum_iw_i=1,
+\]
+the outer-product span has dimension five, the $a_i$ have distinct
+projective directions, and no triple has least eigenvalue greater than
+one.  Then $I_3$ admits such a representation using exactly five of the
+given directions, with positive weights and independent outer products.
+\end{proposition}
+\begin{proof}
+Every dependence $\sum_i c_i a_i a_i^{\mathsf T}=0$ has
+$\sum_i c_i=0$: otherwise a small perturbation of the positive weights
+would preserve covariance while decreasing the total weight.  Weighted
+selection in outer-product dimension at most five, applied after
+normalizing this smaller total, would give a strict good triple.
+Consequently there is a linear functional $H$ on symmetric matrices
+with $a_i^{\mathsf T}Ha_i=1$ for every $i$.  Since
+$\operatorname{tr}H=1$, every nonnegative representation of $I_3$ on
+these vectors has total weight one.
+
+Consider the compact polytope
+\[
+ \mathcal W=\{\alpha\ge0:\ \sum_i\alpha_i a_i a_i^{\mathsf T}=I_3\}.
+\]
+At a vertex the supported outer products are independent, so its
+support has at most five elements.  A support of three elements would
+give a strict good triple: its weighted row matrix is orthogonal and
+all three positive weights are less than one.  Supports smaller than
+three cannot represent $I_3$.  Thus every vertex has support four or
+five.  A five-element support is the desired conclusion.
+
+Suppose all vertices have support four.  The positive original weights
+and rank five imply $m>5$ and $\dim\mathcal W=m-5\ge1$, so
+$\mathcal W$ has an edge.  Let $S$ be the union of the supports of its
+two endpoints.  On the relative interior of this edge all coordinates
+in $S$ are positive; hence
+\[
+ |S|-\dim\operatorname{span}\{a_i a_i^{\mathsf T}:i\in S\}=1,
+ \qquad |S|\le6.
+\]
+If $|S|\le5$, the span has dimension at most four and contains a
+four-point equality support.  Lemma~\ref{lem:tetrahedral-span} forces
+all directions in $S$ to belong to that support, which cannot define
+two distinct vertices.  Therefore $|S|=6$, and the two four-element
+supports share exactly two directions.  Each is a codimension-one
+equality support, because a strictly good triple is excluded by
+hypothesis.  Lemma~\ref{lem:two-four-supports} now gives precisely such
+a strict triple, a contradiction.
+\end{proof}
+
+For outer-product span at most four, the same vertex argument and
+Lemma~\ref{lem:tetrahedral-span} directly force exactly four projective
+directions.  The dimension-five case reduces, by the proposition, to
+the five-point support and the conic exclusion argument below.
+\subsection{Extending a five-point equality support}
+\label{sec:conic-equality-extension}
+
+In this subsection, write the weighted rank-three problem as
+\[
+ I_3=\sum_iw_i a_i a_i^{\mathsf T},\qquad
+ w_i>0,\quad\sum_iw_i=1,
+ \qquad \max_{|S|=3}\lambda_{\min}\sum_{i\in S}a_i a_i^{\mathsf T}=1.
+\]
+Assume the outer products span a space of dimension at most five.
+The already proved weighted selection theorem in this span bound implies
+that reducing the total weight strictly below one would give a strict
+good triple.  Thus zero vectors are absent, parallel vectors have equal
+length, and every outer-product dependence has coefficient sum zero.
+For the parallel-vector assertion, replacing a shorter vector by a
+longer one in the same direction preserves covariance and decreases the
+total weight.  The dependence assertion follows by moving the original
+positive weights slightly along a dependence of negative coefficient sum.
+There is consequently a symmetric matrix $H$ with
+\[
+ a_i^{\mathsf T}Ha_i=1\quad\text{for every }i,
+ \qquad \operatorname{tr}H=1.
+\]
+
+\begin{lemma}[Five-point support rigidity]\label{lem:five-support-rigidity}
+Suppose the covariance has a positive representation on five linearly
+independent outer products.  Then every original vector is parallel to
+one of these five support vectors.
+\end{lemma}
+\begin{proof}
+The positive five-point representation has total weight one, by applying
+$H$.  It is itself an equality configuration.  The preceding weighted
+rank-two equality classification and complement duality apply.
+The complement partition must be $(2,2,1)$: a $(3,1,1)$ partition would
+give parallel primal vectors and dependent outer products.
+
+After an orthogonal change of coordinates, the five vectors lie on two
+planes meeting in one line.  Three directions $a_1,a_2,c$ lie on the
+first plane $L_A$, and three directions $b_1,b_2,c$ on the second plane
+$L_B$.  The first two vectors on each plane are off the common line,
+and $c$ is on that line.  One can see this directly from the explicit
+frame factor
+\[
+ (e_2,0,e_1c_1),\quad(-e_1,0,e_2c_1),\quad
+ (0,f_2,f_1c_2),\quad(0,-f_1,f_2c_2),\quad(0,0,c_3),
+\]
+where $e_1^2+e_2^2=f_1^2+f_2^2=1$ and all $c_i$ are nonzero;
+positive rescaling of individual rows leaves this geometric statement
+unchanged.  Their outer-product span has dimension five.  Its unique
+annihilating homogeneous quadratic is the product of equations for
+$L_A$ and $L_B$.  Every other original vector therefore lies in
+$L_A\cup L_B$.
+
+Fix $b=b_1\notin L_A$.  Each of the three triples obtained by combining
+$b$ with two of $a_1,a_2,c$ has Gram matrix minus $I_3$ positive
+semidefinite of rank two and a kernel with all coordinates nonzero.
+Thus every fixed pair $(b,a)$, $a\in\{a_1,a_2,c\}$, has row Gram
+matrix minus $I_2$ positive definite.
+
+For such a fixed $a$, set $C_a=aa^{\mathsf T}+bb^{\mathsf T}-I_3$.
+The matrix determinant lemma in adjugate form gives, on the level
+$x^{\mathsf T}Hx=1$,
+\[
+ \det(C_a+xx^{\mathsf T})
+ =x^{\mathsf T}\bigl(\operatorname{adj}(C_a)+\det(C_a)H\bigr)x.
+\]
+Restrict this homogeneous quadratic to $L_A$.  It vanishes on the two
+other selected directions in $\{a_1,a_2,c\}$, and is negative on the
+direction $a$.  The negativity follows because the pair $(\sqrt2a,b)$
+still has its two nonzero eigenvalues strictly above one, whereas its
+three-dimensional covariance has one zero eigenvalue.
+The three positive arcs of these quadratics on $\mathbb P(L_A)$ cover
+all directions except $a_1,a_2,c$.  Any additional direction would
+therefore give a positive determinant for one of these triples.  Its
+fixed two-row principal block is already positive definite after the
+shift, so the entire shifted triple is positive definite, a
+contradiction.  The same argument on $L_B$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Complete equality locus in outer-product span at most five]
+\label{thm:conic-endpoint-classification}
+Let $U$ be a real $7\times3$ isometry with
+$\dim\operatorname{span}\{u_i u_i^{\mathsf T}\}\le5$.
+Then $F(UU^{\mathsf T})\ge1/7$, and equality holds exactly at the eight configurations
+listed in Section~\ref{sec:low-direction-equality}, up to row signs,
+row permutations, and an orthogonal change of column coordinates.
+\end{theorem}
+\begin{proof}
+The lower bound was established in the preceding checkpoint.  In the
+equality case set $a_i=\sqrt7\,u_i$ and initial weights $w_i=1/7$.
+The arguments above exclude zero vectors and identify parallel vectors
+up to sign, so combine such rows by adding their weights.
+For outer-product span at most four, the vertex argument and
+Lemma~\ref{lem:tetrahedral-span} force exactly four projective directions.
+For span five, Proposition~\ref{prop:five-support} gives a positive
+independent five-point support.  Lemma~\ref{lem:five-support-rigidity}
+then excludes every additional direction.  The complete four- and
+five-direction classification therefore applies.  The converse is
+verified by the explicit constructions and their principal-block tests.
+\end{proof}
+
+The five-positive-support step uses the weight-polytope edge argument;
+it must not simply be inferred from interiority of the weight polytope.
+
+\section{Sharp local minima at the singleton and tetrahedral endpoints}
+This section gives new local exclusion results. It does not exclude the
+entire singleton marked-family branch. The singleton and tetrahedral endpoints considered below cannot be approached by
+strict counterexamples: an explicit neighborhood of each satisfies a
+strict improvement over $1/7$ away from its center.
+
+\subsection{A quantitative criterion using the active determinant tests}
+Let $Y(x)$ be a $7\times3$ matrix, affine in twelve real chart coordinates
+$x$, with three fixed independent rows. Put
+\[
+ P(x)=Y(x)(Y(x)^{\mathsf T}Y(x))^{-1}Y(x)^{\mathsf T},\quad
+ p_I(x)=\det Y(x)_I,\quad N(x)=\sum_Ip_I(x)^2.
+\]
+For $S\in\binom{[7]}3$ define the polynomial
+\[
+ f_S(x)=\sum_{I\in\binom{[7]}3}c_{|I\cap S|}p_I(x)^2,
+ \qquad(c_0,c_1,c_2,c_3)=(-1,6,-36,216).
+\]
+Cauchy--Binet gives the exact relation
+\[
+ f_S(x)=343N(x)\det(P(x)[S]-I_3/7).
+\]
+Suppose that for a collection $\mathcal A$ of active triples,
+$\lambda_{\min}(P(0)[S])=1/7$ and the other two eigenvalues exceed $1/7$.
+Write $g_S=\nabla f_S(0)$. Assume there are positive weights $w_S$ with
+\[
+ \sum_{S\in\mathcal A}w_Sg_S=0,
+ \qquad\operatorname{span}\{g_S:S\in\mathcal A\}=\mathbb R^{12}.
+\]
+Choose twelve independent gradient rows to form a matrix $B$ and set
+\[
+ C=\|B^{-1}\|_\infty,\quad W=\sum_Sw_S,\quad w_*=\min_Sw_S,
+ \quad \kappa=\frac{w_*}{(W-w_*)C}.
+\]
+If $M=\max_Sg_S\cdot x$, the positive dependence gives
+$|g_S\cdot x|\le (W-w_*)M/w_*$. Applying $B^{-1}$ therefore gives
+\[
+ \max_Sg_S\cdot x\ge\kappa\|x\|_\infty.
+\]
+Let $K$ be the maximum, over the active polynomials, of the sum of the
+absolute values of all their coefficients of degree at least two. For
+$\rho=\|x\|_\infty\le1$,
+\[
+ |f_S(x)-g_S\cdot x|\le K\rho^2.
+\]
+Consequently, if $0<\rho\le\kappa/(2K)$, some active polynomial satisfies
+$f_S(x)\ge\kappa\rho/2>0$.
+
+To conclude positive definiteness, retain the two eigenvalues that were
+strictly above $1/7$ at the endpoint. If they remain above $1/7$ and
+$N(x)\le N_{\max}$, the positive determinant implies all three shifted
+eigenvalues are positive. Since the other two shifted eigenvalues are at
+most one,
+\begin{equation}\label{eq:local-growth-general}
+ F(P(x))\ge\frac17+\frac{\kappa}{686N_{\max}}\rho.
+\end{equation}
+Here $F(P)=\max_{|S|=3}\lambda_{\min}(P[S])$. Thus the positive-gradient
+condition proves a sharp strict local minimum, rather than only a
+second-order stationary-point condition.
+
+\subsection{The canonical singleton endpoint}
+Put $r=\sqrt{5/3}$ and use the chart
+\[
+Y(x)=\begin{pmatrix}
+1&0&0\\
+1+x_0&r x_1&r x_2\\
+1+x_3&r x_4&r x_5\\
+0&1&0\\
+r(1+x_6)&-1+x_7&x_8\\
+0&0&1\\
+r(1+x_9)&x_{10}&-1+x_{11}
+\end{pmatrix}.
+\]
+The pivot rows are $146$. At $x=0$ this is the projection of the isometry
+with three equal axial rows $(\sqrt{3/14},0,0)$ and the four rows
+$(\sqrt{5/56},\pm1/\sqrt2,0)$ and
+$(\sqrt{5/56},0,\pm1/\sqrt2)$.
+
+The active triples are
+\[
+ \mathcal A_m=\{ijk:i\in\{1,2,3\},\ j\in\{4,5\},\ k\in\{6,7\}\},
+ \qquad \mathcal A_c=\binom{\{4,5,6,7\}}3.
+\]
+Their spectra are $(1/7,1/2,3/4)$ and $(1/7,5/8,1)$, respectively.
+Every other triple is singular. The positive gradient dependence has
+weights three on $\mathcal A_m$ and five on $\mathcal A_c$. One can see
+this directly from the coefficient identity
+\begin{align*}
+3\sum_{S\in\mathcal A_m}f_S+5\sum_{S\in\mathcal A_c}f_S
+={}&196p_{123}^2
+ -245\sum_{|I\cap\{1,2,3\}|=2}p_I^2\\
+ &-588\sum_{i=1}^3(p_{i45}^2+p_{i67}^2).
+\end{align*}
+Every minor on the right vanishes at the endpoint, so its first
+variation is zero.
+
+The gradient matrix is $(2/3)A$ for an integer matrix $A$. Ordering the
+mixed triples by $i$, then $j$, then $k$, followed by the four complement
+triples in lexicographic order, rows
+\[
+1,2,3,5,6,7,9,10,11,13,14,15
+\]
+of $A$ have determinant $2^8 3^{11}5^{17}7^{17}$. The infinity norm of
+the inverse of this integer submatrix is $4/441$.
+The rank can also be read from row differences: writing a vector in the
+kernel as $(a,b,c,d,e,f,g,h,i,j,k,l)$, differences of mixed rows give
+$a=b=c=d=e=f=0$, then $j=-g$, $k=-h$, $l=-i$. Three complement rows give
+$10g+5h-2i=10g+5h+12i=-10g+2h-5i=0$, hence all remaining entries vanish.
+
+Exact coefficient summation yields
+\[
+ \kappa=\frac{441}{106},\qquad K=\frac{781795}{3},\qquad
+ \frac{\kappa}{2K}=\frac{27}{3382460}.
+\]
+The eigenvalues of $Y(0)^{\mathsf T}Y(0)$ are $7,2,4/3$, and
+$\|Y(x)-Y(0)\|_F\le4\rho$. For $\rho\le1/100$, the usual projection
+comparison gives $\|P(x)-P(0)\|_2\le8\rho$, and $N(x)<729$.
+The two positive shifted eigenvalues of every active block therefore
+remain positive on the stated smaller ball. Applying
+\eqref{eq:local-growth-general} proves
+\[
+ \boxed{\rho\le\frac{27}{3382460}
+ \quad\Longrightarrow\quad
+ F(P(x))\ge\frac17+\frac{\rho}{120204}.}
+\]
+All arithmetic is independently rebuilt by
+\texttt{verify\_local\_endpoint.py}, using only the Python standard
+library and the supplied integer gradient data.
+
+There is also a coordinate-free version. Let $P_0=P(0)$ and
+$\varepsilon=\|P-P_0\|_2$. For $\varepsilon\le1/14$, the chart
+$Y=P[:,146]P[146]^{-1}$ satisfies
+\[
+ \|Y-Y(0)\|_2\le14(1+\sqrt7)\varepsilon<56\varepsilon.
+\]
+All coordinate scales in the displayed chart are at least one, so
+$\rho\le56\varepsilon$. Conversely $\varepsilon\le8\rho$ on the
+local chart ball. Since $1/200000<27/3382460$, it follows that
+\[
+ \boxed{\|P-P_0\|_2\le\frac1{11200000}
+ \quad\Longrightarrow\quad
+ F(P)\ge\frac17+\frac{\|P-P_0\|_2}{961632}.}
+\]
+These conservative constants are intended to make the neighborhood
+explicit, not to optimize its size.
+
+\subsection{The second singleton endpoint}
+A second exact endpoint has diagonal
+\[
+ (23/91,23/91,23/91,58/91,58/91,58/91,30/91).
+\]
+It has the rational chart representation $Y(x)=D(R_0+X)$, where
+\[
+ D^2=\operatorname{diag}(1,1,1,2,15,15,1),\qquad
+R_0=\begin{pmatrix}
+1&0&0\\1&0&0\\1&0&0\\0&1&0\\0&0&1\\
+1/3&1/3&-1\\1&1&0
+\end{pmatrix},
+\]
+and $X$ has twelve free entries in rows $2,3,6,7$, with rows $1,4,5$
+fixed at zero. Let $\rho$ be the maximum absolute value of those entries.
+For each $i\in\{1,2,3\}$, the active triples
+\[
+ i45,\ i46,\ i56,\ i57,\ i67
+\]
+have positive gradient weights $6,6,5,3,3$, respectively. The other
+active triples are $456,457,467$, with weights $10,6,6$.
+These eighteen gradients have rank twelve and their stated positive
+weighted sum vanishes. A verified twelve-row gradient minor has
+determinant $2^{38}3^{20}5^{16}7^{17}$, and its inverse has infinity
+norm $9/3920$.
+
+The exact constants are
+\[
+ N(0)=455,\quad \kappa=\frac{490}{33},\quad K=1952903,
+ \quad \frac{\kappa}{2K}=\frac{245}{64445799}.
+\]
+The baseline Gram matrix is
+\[
+ Y(0)^{\mathsf T}Y(0)=
+ \begin{pmatrix}17/3&8/3&-5\\8/3&14/3&-5\\-5&-5&30\end{pmatrix}\succ I_3.
+\]
+Here $\|\Delta Y\|_F\le8\rho$, and for $\rho\le1/16$ one obtains
+$\|P(x)-P(0)\|_2\le24\rho$. The second shifted eigenvalue of every
+active block at the endpoint is at least $31/273$.
+The sum of the absolute values of all nonconstant coefficients of
+$N(x)$ is $105355/3$, so $N(x)\le910$ throughout the asserted ball.
+These bounds verify the eigenvalue and normalization conditions in the
+local criterion, giving
+\[
+ \boxed{\rho\le\frac{245}{64445799}
+ \quad\Longrightarrow\quad
+ F(P(x))\ge\frac17+\frac{\rho}{42042}.}
+\]
+The independent checker \texttt{verify\_rational\_local.py} reconstructs
+the chart and all active polynomials using \texttt{rational\_chart.py};
+its input is \texttt{new\_endpoint\_local\_certificate.json}.
+
+For a coordinate-free version, the pivot block $145$ again has minimum
+eigenvalue $1/7$. Its ordinary identity-row chart changes by at most
+$56\varepsilon$ when the projection changes by $\varepsilon\le1/14$.
+Converting that chart to $R$ multiplies individual coordinate bounds
+by at most $\sqrt{15}<4$, so $\rho\le224\varepsilon$. Conversely,
+$\varepsilon\le24\rho$ on the local ball. Using the smaller chart
+radius $1/300000$ gives
+\[
+ \boxed{\|P-P_0\|_2\le\frac1{67200000}
+ \quad\Longrightarrow\quad
+ F(P)\ge\frac17+\frac{\|P-P_0\|_2}{1009008}.}
+\]
+All statements remain valid after simultaneous row permutations and
+row sign changes. The arguments are local; they do not establish that
+these are the only endpoints outside the conic locus or that all other projections in the
+singleton branch are impossible.
+
+\subsection{The remaining four-direction endpoints}
+The same exact criterion applies to the remaining singleton endpoint and
+to the already excluded tetrahedral branch's endpoint. In both cases use
+$Y=D(R_0+X)$, with the twelve entries outside the pivot rows as coordinates.
+For multiplicities $(3,2,1,1)$, take
+\[
+ D^2=\operatorname{diag}(64/63,64/63,64/63,40/21,40/21,32/7,32/7),
+ \quad
+ R_0=\begin{pmatrix}
+ 1&0&0\\1&0&0\\1&0&0\\0&1&0\\0&1&0\\0&0&1\\
+ -2/3&-5/6&-1
+ \end{pmatrix}.
+\]
+The pivot rows are $146$. For each $i\in\{1,2,3\}$ the five active triples
+$i46,i47,i56,i57,i67$ have positive gradient weights $3,3,3,3,5$,
+and the active triples $467,567$ have weights $6,6$.
+The seventeen gradient rows have rank twelve.
+
+For multiplicities $(4,1,1,1)$, take
+\[
+ D^2=\operatorname{diag}(4/7,4/7,4/7,4/7,32/7,32/7,32/7),
+ \quad
+ R_0=\begin{pmatrix}
+ 1&0&0\\1&0&0\\1&0&0\\1&0&0\\0&1&0\\0&0&1\\
+ -1/2&-1&-1
+ \end{pmatrix}.
+\]
+The pivot rows are $156$. The twelve active triples $ijk$ with
+$i\in\{1,2,3,4\}$ and $\{j,k\}\subseteq\{5,6,7\}$ have gradient
+weight one; triple $567$ has weight two. These thirteen gradients have
+rank twelve.
+
+The rational certificates give the following constants. Here $K$ is the
+coefficient remainder bound and $L$ satisfies
+$\|P(x)-P(0)\|_2\le L\rho$ on the asserted ball.
+\[
+\begin{array}{c|cc}
+ & (3,2,1,1)&(4,1,1,1)\\\hline
+ N(0)&81920/441&8192/49\\
+ \kappa&65536/2079&6144/91\\
+ K&83382956032/83349&47853312/343\\
+ L&18&15\\
+ \delta&3528/223928837&196/810017\\
+ c&1/8085&3/10192
+\end{array}
+\]
+For both columns, the exact conclusion is
+\[
+ \boxed{\rho\le\delta\quad\Longrightarrow\quad
+ F(P(x))\ge1/7+c\rho.}
+\]
+Both JSON input certificates are checked by the same standard-library
+verifier used for the preceding endpoint.
+
+For either chart, converting the identity-row chart to $R$ multiplies
+coordinate bounds by less than three, so $\rho\le168\varepsilon$ for
+$\varepsilon=\|P-P_0\|_2\le1/14$. Consequently the coordinate-free
+conclusions are
+\[
+\begin{array}{c|c|c}
+\text{multiplicities}&\text{projection radius}&\text{growth conclusion}\\\hline
+(3,2,1,1)&\varepsilon\le21/223928837&F(P)\ge1/7+\varepsilon/145530\\
+(4,1,1,1)&\varepsilon\le7/4860102&F(P)\ge1/7+\varepsilon/50960.
+\end{array}
+\]
+
+\section{Exact local certificates at the four empty-family endpoints}
+The same twelve-coordinate gradient criterion applies to the four
+empty-family configurations. Their chart matrices are specified exactly
+by rational matrices $M$, positive rational diagonal squares $D^2$, and
+three pivot indices in the JSON certificates. The endpoint projection
+is $P_0=DMD$, and its chart is
+\[
+ R_0=M[:,B]M[B]^{-1},\qquad Y(x)=D(R_0+X(x)),
+\]
+with the twelve nonpivot entries of $X$ as coordinates (the certificate
+also records any coordinate scales). The programs reconstruct every
+minor and active polynomial from this data. All four positive gradient
+dependencies are exact, and every gradient matrix has rank twelve.
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Endpoint & Active tests & Chart radius $r$ & Growth $c$\\\midrule
+Four directions $(2,2,2,1)$&20&$1225/982058337$&$25/412776$\\
+Five directions $(2,2,1,1,1)$&20&$330750/542295063101$&$10125/107599492$\\
+Five directions $(2,1,2,1,1)$&21&$350/1781038003$&$6/248479$\\
+Five directions $(2,1,1,1,2)$&19&$7938/17665194275$&$1944/36939875$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row of this table, the proved conclusion is
+\[
+ \boxed{\|x\|_\infty\le r\quad\Longrightarrow\quad
+ F(P(x))\ge\frac17+c\|x\|_\infty.}
+\]
+These are neighborhoods in the full Grassmannian, not just within the
+conic locus or within the empty-family branch. They exclude strict
+counterexamples approaching any of these four endpoint configurations.
+The constants are conservative coefficient bounds, not optimized radii.
+
+\section{A neighborhood of the whole conic locus}
+\begin{theorem}\label{thm:conic-neighborhood}
+There is an open neighborhood $\mathcal O$ of $\mathcal C$ in the real
+Grassmannian on which $F(P)\ge1/7$.
+\end{theorem}
+\begin{proof}
+The weighted selection theorem proves $F\ge1/7$ on $\mathcal C$.
+At a point with $F>1/7$, continuity supplies an open neighborhood where
+the same strict inequality holds. At a point with $F=1/7$,
+Theorem~\ref{thm:conic-endpoint-classification} identifies one of the eight
+endpoint configurations, and its exact sharp local certificate supplies
+an open neighborhood where $F\ge1/7$. Take the union of these
+neighborhoods, including all row-sign and permutation images.
+\end{proof}
+
+For a coordinate-free polynomial statement, define
+\[
+ \Delta(P)=e_6(P\circ P)
+ =\sum_{T\in\binom{[7]}6}\det\bigl((P\circ P)[T]\bigr).
+\]
+Since $P\circ P$ is the Gram matrix of the seven row outer products,
+all summands are nonnegative and $\Delta(P)=0$ exactly on $\mathcal C$.
+
+\begin{corollary}\label{cor:uniform-cofactor-gap}
+There exists $\eta>0$ such that
+\[
+ \boxed{\Delta(P)<\eta\quad\Longrightarrow\quad F(P)\ge1/7.}
+\]
+In particular every hypothetical strict counterexample satisfies
+$\Delta(P)\ge\eta$.
+\end{corollary}
+\begin{proof}
+The complement of $\mathcal O$ is compact and disjoint from
+$\mathcal C$. If it is nonempty, $\Delta$ has a strictly positive minimum
+there, which can be used as $\eta$. If it is empty, choose any positive
+$\eta$.
+\end{proof}
+No explicit global value of $\eta$ is claimed. The individual endpoint
+neighborhoods are quantitative; the passage from them and strict
+positivity on the rest of $\mathcal C$ to a single $\eta$ uses compactness.
+This conclusion is stronger than merely perturbing a counterexample
+to make its cofactors nonzero. It still leaves projections separated
+from the conic locus unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{Sun} B. Sun, \emph{Selecting $2\times2$ submatrices with optimally
+bounded inverses}, arXiv:2611.34506v1, November 25, 2026.
+\url{https://arxiv.org/abs/2611.34506}.
+\bibitem{Nesterenko} Y. Nesterenko, \emph{Submatrices with the best-bounded
+inverses: the equality criteria for $\mathbb R^{n\times2}$},
+arXiv:2604.14050v1, April 15, 2026.
+\url{https://arxiv.org/abs/2604.14050}.
+\end{thebibliography}
+\end{document}

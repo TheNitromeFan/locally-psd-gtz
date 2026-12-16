@@ -1,0 +1,1 @@
+{"status":"CLOSED_INPUT_RANGE_OR_RETAINED","replay":"independent","mode":"online","version":2,"branch":0,"start":0,"goal_end":238,"from":0,"to":238,"roots":238,"nodes":43964,"retained":0,"splits":21863,"gram":0,"local":1,"order":0,"interval":0,"empty":0,"direct":0,"lp":22100,"extra_depth":36,"max_cost":3765,"weights":1885325,"seconds":50.4766}

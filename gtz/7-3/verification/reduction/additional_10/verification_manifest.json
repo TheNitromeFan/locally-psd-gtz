@@ -1,0 +1,127 @@
+{
+  "format": "gtz7_followup_verification_v1",
+  "previous_verified_exclusions": 592,
+  "previous_verification_archive": "gtz_extensions_verification.zip",
+  "total_permutation_classes": 604,
+  "original_twelve": [
+    0,
+    1,
+    3,
+    7,
+    15,
+    35,
+    36,
+    37,
+    39,
+    44,
+    32803,
+    32804
+  ],
+  "new_exclusions": [
+    3,
+    7,
+    15,
+    35,
+    36,
+    37,
+    39,
+    44,
+    32803,
+    32804
+  ],
+  "remaining": [
+    0,
+    1
+  ],
+  "certificates": [
+    {
+      "case": 3,
+      "verifier": "verify_degree6_branch",
+      "labeled_orbit_size": 210,
+      "file": "exact_degree6_branch_3.json"
+    },
+    {
+      "case": 7,
+      "verifier": "verify_degree6_branch",
+      "labeled_orbit_size": 210,
+      "file": "exact_degree6_branch_7.json"
+    },
+    {
+      "case": 15,
+      "verifier": "verify_degree6_branch",
+      "labeled_orbit_size": 105,
+      "file": "exact_degree6_branch_15.json"
+    },
+    {
+      "case": 35,
+      "verifier": "verify_degree6_branch",
+      "labeled_orbit_size": 140,
+      "file": "exact_degree6_branch_35.json"
+    },
+    {
+      "case": 36,
+      "verifier": "verify_degree6_branch",
+      "labeled_orbit_size": 315,
+      "file": "exact_degree6_branch_36.json"
+    },
+    {
+      "case": 37,
+      "verifier": "verify_degree6_transfer",
+      "labeled_orbit_size": 1260,
+      "file": "exact_degree6_transfer_37.json"
+    },
+    {
+      "case": 39,
+      "verifier": "verify_degree6_transfer",
+      "labeled_orbit_size": 1260,
+      "file": "exact_degree6_transfer_39.json"
+    },
+    {
+      "case": 44,
+      "verifier": "verify_degree4_branch",
+      "independent_chart_audit": "audit_degree4_chart",
+      "labeled_orbit_size": 1260,
+      "file": "exact_degree4_branch_44.json"
+    },
+    {
+      "case": 32803,
+      "verifier": "verify_degree6_strict_branch",
+      "labeled_orbit_size": 35,
+      "file": "exact_degree6_strict_branch_32803.json"
+    },
+    {
+      "case": 32804,
+      "verifier": "verify_degree6_branch",
+      "labeled_orbit_size": 630,
+      "file": "exact_degree6_branch_32804.json"
+    }
+  ],
+  "arithmetic_checks": [
+    "verify_new_inequality_identities.py",
+    "verify_two_endpoint_improvements.py",
+    "verify_endpoint_obstructions.py",
+    "verify_marked_top_bound.py"
+  ],
+  "sha256": {
+    "audit_degree4_chart.py": "7868052ab220ed0f6aec99b82148e7c6331096496ced4c0dd453f9f42682122d",
+    "exact_degree4_branch_44.json": "447b92c5ee0767cdef28b5410a746bd4e6a8f652ea2dc367b256e3b312ccbd41",
+    "exact_degree6_branch_15.json": "7b9c6a5c05c4f89422ab8baa7b3d5921cd558d8ad381fb5890254da1f253856b",
+    "exact_degree6_branch_3.json": "a9af19169fe64b2e2fdc64d1982e3ae592f5939ecee83b70547ed3e30a72008d",
+    "exact_degree6_branch_32804.json": "9b2fc1fd6824a42e87944c2a81e24a82e58e57b9169955439397f616b1094d32",
+    "exact_degree6_branch_35.json": "caeaea8a7fa6fad01257f08026ff2a8f9b115eb170b47e8694d7b3bbaa46d830",
+    "exact_degree6_branch_36.json": "b31c1f4a61856828a3843e8bfa90634775098ab971ad5b47d7639af242704529",
+    "exact_degree6_branch_7.json": "f1eb020994325ff1c2a69ab267db25fb430df8baabf79918883caed6c69717b0",
+    "exact_degree6_strict_branch_32803.json": "2e73c284bc099d7e0a8bca2dfc08df451da5d961bb1e0409c91d80a81a402cc4",
+    "exact_degree6_transfer_37.json": "19bbba4c0301d175d542863d684dbe8d1b2d3788ec682d4df3df8102651f456a",
+    "exact_degree6_transfer_39.json": "f7ba8b8ea51daedd65e84d3e6f0edd561d25893c8fe50e067888e7709174b577",
+    "run_all.py": "8d11c46c9e9213b74d4c10ad99359f25a44aaa0cf50bf332c8d1bb771852524c",
+    "verify_degree4_branch.py": "47a3dd0434c30a9ba1a1c50a5dec3dd64d348f0450bacf63f7af7cbb02008d1c",
+    "verify_degree6_branch.py": "cd39b439706b79018fd3bf6a5e8dcb1c99cc88dff1b54e4ab7d267c28b293b06",
+    "verify_degree6_strict_branch.py": "8e5f7cfd835c4b03cd09d1f2d8e7fedad2c0a7f4ca2b0be1d71ebca7dbcbdcd3",
+    "verify_degree6_transfer.py": "68dca22e2e1b12ac8387dec3e3f3dabdf4fc33aa6f6679a95801bf66f971445e",
+    "verify_endpoint_obstructions.py": "54f7ab60e15699eababa1a555e98690964b2fc7c52765cf811a210c1e2c7d4c9",
+    "verify_marked_top_bound.py": "0b3288490f60e8d10fabad54ce73d3b3f33db9fbd5810ae39241bfc3d29011a2",
+    "verify_new_inequality_identities.py": "afac5b1225b73bfeb423d43bca3b73cf02bbed21f05fd68b9f4cbbd10f7b7748",
+    "verify_two_endpoint_improvements.py": "08537256c804c6f573e59b571398cd737fd67d95ecf6be155282cce4dc2e3b5f"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "prefix": "pilot_gram_1m",
+  "domain": "full canonical max-volume chamber",
+  "visited": 1000000,
+  "every_node_operation_replayed": true,
+  "exact_rejections": 187483,
+  "local_neighborhood_rejections": 0,
+  "gram_rejections": [
+    45789,
+    103656,
+    24640
+  ],
+  "symmetry_rejections": 0,
+  "initial_custom_boxes_already_local": 0,
+  "unresolved_boxes": 625035,
+  "generator_sha256": "84331b5609e34c0df67e5072e1912483e8fb23dc6c790bbfdf3f6a863b7be325",
+  "ledger_sha256": "d78ae5c5fbf1e29a789e43662ca5cbd0ca5ab07d976c777a8d0bff43862562fd",
+  "seconds": 107.73578834533691,
+  "scope": "Independent exact replay and whole-box local membership audit. A nonempty frontier remains unresolved; custom-domain closure is not a global GTZ proof.",
+  "unresolved_box_volume": "421050887/268435456",
+  "initial_box_volume": "64",
+  "unresolved_to_initial_volume_ratio": "421050887/17179869184",
+  "frontier_sha256": "13de320d21003097d762e02d52a63aa6aa837347f4b85709cb9071560104715d",
+  "volume_scope": "Sum of box volumes bounds unresolved Euclidean volume, relative to the initial enclosing box, not the canonical chamber volume. Zero-volume unresolved sets still require proof."
+}

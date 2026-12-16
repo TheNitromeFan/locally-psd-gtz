@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "grid_denominator": 65536,
+  "local_centers": 45,
+  "smallest_radius": "1/256",
+  "pivot_trace_row_added": true,
+  "generator_rows": 281,
+  "generator_max_l1": 3400,
+  "determinant_integer_bound": 1688849860263936,
+  "squared_minor_raw_bound": 2852213850513516153367582212096,
+  "linear_constraint_bound": 269375752548498747818049431142400,
+  "sources": {
+    "tetra_local_verification.json": "d2793d4049fc26f74419f48180cf3e77da78f50e5f8c60ad8061904513485233",
+    "tetra_membership_verification.json": "812f551dad6d37b23ead0dfe646b90799a5d8f759cad2ab4f5f18d941f6b1206",
+    "empty_five_22111_same_pair_balanced_verification.json": "e695494737f86a3777f98c3d860e9e18f58e650b7e62970d30ebd727d995e154",
+    "empty_five_21211_separate_pairs_balanced_verification.json": "ab7237dd9edb75abb8519aa48f030214353791cda5055a3a50e01ee0720901e7",
+    "empty_five_21112_pair_singleton_balanced_verification.json": "a9e41570f5eb970d4ef05f885919374c3902e792b20e5d9bff970249465637ad",
+    "empty_five_22111_same_pair_radius_verification.json": "3100852af042e296959f7ad50ebf4ffbdcf9399ae2b51119c52e6f22d83fa175",
+    "empty_five_21211_separate_pairs_radius_verification.json": "87b214f5fc52323fdf581236c66b3a6952d81932b696af756cadb53faafb804a",
+    "empty_five_21112_pair_singleton_radius_verification.json": "fe2697fafec8d0c624d0df0fc7871be04f4df45ca4677b1070ced8800c769b04"
+  },
+  "scope": "Exact input and overflow checks, not exhaustive domain coverage."
+}

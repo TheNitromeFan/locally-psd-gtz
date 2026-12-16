@@ -1,0 +1,6 @@
+# The verifiers compare original file bytes using SHA-256.
+* -text
+*.pdf binary
+*.tsv -diff
+*.tree -diff
+*.retained -diff

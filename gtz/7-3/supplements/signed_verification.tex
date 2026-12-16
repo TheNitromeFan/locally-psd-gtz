@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\title{Signed Pl\"ucker verification for real GTZ$(7,3)$}
+\author{}
+\date{12 December 2026}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\maketitle
+The main proof and the initial cover calculation reduce the problem to three
+lists of boxes. This supplement gives the necessary inequalities, the arithmetic
+used at each node, and the conditions for a valid local rejection.
+The coverage argument in the main proof links the nodes across all passes.
+
+\section{Necessary signed-Pl\"ucker outer inequalities}
+Let $U\in\mathbb R^{7\times3}$ satisfy $U^{\mathsf T}U=I$ and suppose every
+three-row selection has smallest squared singular value strictly below $1/7$.
+Write the three eigenvalues of $B_S=U_S^{\mathsf T}U_S$ as
+$0\le\alpha_S\le\beta_S\le\gamma_S\le1$.  The residual empty branch has
+no marked triple, and the singleton branch has precisely the marked triple
+$012$, where ``marked'' means $\beta_S\le1/7$.
+Statements below use non-strict inequalities and hence remain valid on the
+closure of these residual domains. They are not assertions about arbitrary
+Grassmannian points outside these counterexample domains.
+
+\paragraph{The necessary largest-eigenvalue bound.}
+For every triple $S$, one has $\gamma_S>3/7$ in a strict counterexample.
+Indeed, otherwise the four complementary rows $V$ have
+$G=V^{\mathsf T}V\succeq(4/7)I$.  Whiten them to
+$W=VG^{-1/2}$, so $W^{\mathsf T}W=I$ and
+$WW^{\mathsf T}=I-zz^{\mathsf T}$ for a unit vector $z\in\mathbb R^4$.
+Choose an index $i$ with $z_i^2\ge1/4$. Deleting that row gives
+$W_{-i}^{\mathsf T}W_{-i}\succeq z_i^2I\succeq I/4$, hence
+$V_{-i}^{\mathsf T}V_{-i}\succeq G/4\succeq I/7$, a contradiction.
+The closed necessary bound is $\gamma_S\ge3/7$.
+
+\paragraph{The linear squared-minor rows.}
+Choose a nonzero maximum-volume pivot $J$ and write $Y_J=I$ by right basis
+change. Let $p_I=\det Y_I$, $q_I=p_I^2$, and
+$N=\det(Y^{\mathsf T}Y)=\sum_Iq_I>0$. Cauchy--Binet gives
+\[
+ \det(Y^{\mathsf T}Y+tY_S^{\mathsf T}Y_S)
+ =\sum_I(1+t)^{|I\cap S|}q_I
+ =N\det(I+tB_S).
+\]
+Consequently
+$h_S=\sum_I(-6)^{|I\cap S|}q_I=N\det(I-7B_S)$.
+Thus $h_S\ge0$ for unmarked triples ($\beta_S\ge1/7$), while
+$-h_S\ge0$ for the marked triple ($\beta_S\le1/7$).
+For a marked triple, the extra row with overlap coefficients
+$[-3,11,-24,-108]$ is
+\[
+ N\bigl(-3+14e_1(B_S)-49e_2(B_S)\bigr)
+ =-N e_2(7B_S-I)\ge0.
+\]
+To see the sign, set $x=1-7\alpha_S$, $y=1-7\beta_S$ and
+$z=7\gamma_S-1$. Then $0\le x,y\le1$, $z\ge2$, and
+$e_2(7B_S-I)=xy-z(x+y)\le0$.
+
+\paragraph{Linear outer planes.}
+In the following plane inequalities, let $P$ denote a scaled signed minor
+and $Q$ its square.
+On $P\in[l,h]$, the square equality $Q=P^2$ implies
+\[
+ -lh+(l+h)P-Q\ge0,\qquad t^2-2tP+Q\ge0
+ \quad(t\in\mathbb R).
+\]
+For two bounded variables, the two upper planes for $xy$ and the negatives
+of its two lower planes bound $+xy$ and $-xy$ from above. Their differences
+from the signed product are respectively
+$(x-l_x)(h_y-y)$, $(h_x-x)(y-l_y)$,
+$(x-l_x)(y-l_y)$, and $(h_x-x)(h_y-y)$, all nonnegative.
+Substituting any such upper plane into each term of a signed Laplace or
+short Grassmann--Pl\"ucker identity yields a necessary affine inequality.
+The code also verifies every plane at all four rectangle corners, using
+the fact that a bilinear function attains its rectangle extrema at corners.
+Chamber-order rows are used only on the corresponding previously certified
+canonical-chamber intersection of a box.
+
+\paragraph{Exact exclusion.}
+All rows are expressed as $c+a\cdot(P,Q)\ge0$ with integer coefficients.
+For nonnegative integer multipliers $n_r$, their sum has exact upper support
+\[
+ C+\sum_{A_i\ge0}A_iU_i+\sum_{A_i<0}A_iL_i
+\]
+on the current enclosing rectangle. A strictly negative value contradicts
+all the necessary rows. Numerical LP status and numerical objective values
+are not used as proof.
+
+\section{Exact verification at a node}
+The checker verifies a necessary closed domain for a strict GTZ$(7,3)$
+counterexample. It does not claim that the inequalities below hold at every
+Grassmannian point, nor that a collection of node certificates covers the
+initial domain. The separate ledger verifier must prove that coverage.
+
+\paragraph{Chart and domain.}
+For branch $0,1,2$, the maximum-volume pivot is respectively $012,234,345$.
+The seven-by-three chart has identity pivot rows and twelve free entries
+$X_{rc}$ in ascending free-row order. Branch zero is the permutation of the
+original empty-family chart with pivot $345$ to pivot $012$; the order of its
+twelve free entries is unchanged. Put $p_I=\det Y[I,:]$, $q_I=p_I^2$.
+The pivot equals one and $|p_I|\le1$ by maximum volume. The checker expands all
+35 determinants over the integer polynomial ring in the twelve free entries.
+It identifies the twelve coordinate brackets by their resulting polynomials,
+and verifies every one of the 30 ordered two/three-term expansion identities
+by exact polynomial multiplication and comparison. Exponent packing has
+four bits per variable; the largest multiplication degree is six, so no
+packed exponent carries can occur.
+
+\paragraph{Rational interval enclosure and valid affine rows.}
+Box coordinates have denominator $S=2^{16}$. Signed minors and their squares
+are enclosed with denominator $T=2^{24}$. Each product interval is computed
+from all four endpoint products with signed 128-bit integers. Every division
+rounds the lower endpoint down and the upper endpoint up. Intersecting an
+existing enclosure with an expansion-identity enclosure is valid. Empty
+intersection proves exclusion. Squared intervals use zero as lower endpoint
+when the signed interval contains zero.
+
+The row system consists of the $h$ rows above, canonical chamber inequalities,
+the secant and three tangent inequalities for $q=p^2$, and McCormick upper
+planes for each oriented determinant identity. All these are necessary
+inequalities on the same signed minor and squared-minor variables. In scaled
+minor coordinates $x=Tp$, for $x\in[a,b]$ the square rows are
+\[
+ (a+b)x-ab-T^2q\ge0,\qquad T^2q-2tx+t^2\ge0
+ \quad(t=a,\operatorname{trunc}((a+b)/2),b).
+\]
+For a positive product coefficient the two opposite-corner planes are upper
+bounds; for a negative coefficient the negatives of the same-corner lower
+planes are upper bounds. Summing such upper planes and subtracting the
+exact oriented determinant identity therefore yields valid inequalities.
+
+Each enclosed variable is substituted as
+$(l+h+(h-l)u)/(2T)$, $|u|\le1$. A row is represented by its integer
+constant $c$ and a sparse list of integer coefficients. Repeated variables
+are intentionally retained when reproducing the proposal's row filter:
+$c\ge\sum|a_i|$ is sufficient to discard a tautological row. All other rows
+retain their exact ordered filtered indices. The first row with
+$c+\sum|a_i|<0$ stops row production, matching the proposal's certificate
+index convention. This early stop is itself a valid exclusion.
+
+The supplied witness has at most 640 positive integer weights, each at most
+$2^{40}$. The checker regenerates the rows and forms
+\[
+ C=\sum_t w_tc_t,\quad A_j=\sum_t w_t a_{tj}.
+\]
+It accepts an LP exclusion only if $C+\sum_j|A_j|<0$. This is an upper bound
+on a positive combination of necessary nonnegative inequalities, hence a
+contradiction. No floating-point operation or optimizer status is used.
+Every source row constant, coefficient, partial constant, and filter norm is
+checked to fit signed 64-bit arithmetic. There are at most 35 coefficient
+terms per row. The absolute accumulation bound is strictly less than
+$640\cdot36\cdot2^{63}\cdot2^{40}<2^{118}<2^{127}$, including arbitrary
+duplicate witness indices. Thus the subsequent signed 128-bit calculation
+cannot overflow. All indices, box bounds, weight bounds, and row counts are
+checked before use.
+
+\paragraph{Other node actions and contraction.}
+Chamber contraction is checked by independently propagating all chamber
+linear inequalities to a fixed point. Its safe enclosure must be contained
+in the proposed contracted box, and the latter must be contained in the
+original box. An impossible independent enclosure validates an order
+exclusion. Gram exclusions use an outward interval bound for the infinity
+norm of either $X^TX$ or $XX^T$; a bound at most six implies
+$\sigma_{\min}^2((I+X^TX)^{-1/2})\ge1/7$ for the unmarked pivot.
+
+Local exclusions use the independently certified empty and singleton chart
+neighborhoods. Their 49 exact radical centers and radii are regenerated from
+seven hash-pinned theorem reports, not the proposal's center tables. For
+positive center $\sqrt{n/d}$ and radius $\varepsilon$, the whole interval
+$[l,h]$ is contained in its neighborhood precisely when
+$l+\varepsilon\ge0$, $(l+\varepsilon)^2\ge n/d$, and either
+$h-\varepsilon\le0$ or $(h-\varepsilon)^2\le n/d$. These tests are cleared of
+denominators and performed with integers; a negative center reverses signs.
+The supplement on local certificates gives the neighborhood proofs.
+
+Split actions check the recorded coordinate is the first widest coordinate
+with width greater than one. Retained leaves assert no exclusion; they check
+only safe contraction. Ledger/root consistency, child coverage, complete
+traversal, and absence of retained leaves belong to the independent replay
+driver. Only verification of all roots establishes coverage.
+
+\end{document}

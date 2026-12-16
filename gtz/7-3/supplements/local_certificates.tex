@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\title{Explicit local certificates for real GTZ$(7,3)$}
+\author{}
+\date{4 December 2026}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\maketitle
+The interval argument uses $45$ centers in the empty chart and four in the
+disjoint singleton chart. Sections 1 and 2 give the local estimates.
+Section 3 enlarges the radii at the five-direction endpoints,
+and Section 4 treats the singleton chart.
+The main proof combines these local exclusions with the interval and signed
+Pl\"ucker certificates to cover the full domain.
+
+\section{An explicit tetrahedral neighborhood usable in the maximum-volume chart}
+All statements concern real rank-three orthogonal projections on
+$\mathbb R^7$. They provide a local exclusion, not a global verification
+of GTZ$(7,3)$. Write
+$F(P)=\max_{|S|=3}\lambda_{\min}(P[S])$.
+
+\paragraph{The rational local chart.}
+Let
+\[
+D^2=\operatorname{diag}(4,4,4,4,4,4,60),\qquad
+R_0=\begin{pmatrix}
+1&0&0\\1&0&0\\0&1&0\\0&1&0\\0&0&1\\0&0&1\\
+-1/3&-1/3&-1/3
+\end{pmatrix}.
+\]
+Take $Y(x)=D(R_0+E(x))$, where the entries of $E$ in rows
+$1,3,5,6$ (zero-based indexing) are the twelve coordinates $x$ and
+rows $0,2,4$ are zero. Put
+$P(x)=Y(x)(Y(x)^TY(x))^{-1}Y(x)^T$ and $\rho=\|x\|_\infty$.
+The fixed pivot rows are independent for every $x$, so the denominator
+in this definition is nonzero without an additional smallness assumption.
+Let $p_I=\det Y_I$, $N=\sum_Ip_I^2$, and
+\[
+ f_S=\sum_I(-1,6,-36,216)_{|I\cap S|}p_I^2
+     =343N\det(P[S]-I_3/7).
+\]
+At the center, twenty triples are active; their spectra are eight copies
+of $(1/7,1/2,1/2)$ and twelve copies of $(1/7,1/2,5/6)$.
+
+\paragraph{Positive polynomial combinations.}
+For each coordinate $j$ and sign $\eta\in\{-1,1\}$, the accompanying
+certificate gives nonnegative rational weights $w_{j\eta,S}$ on active
+triples satisfying
+\[
+ \sum_Sw_{j\eta,S}\nabla f_S(0)=\eta e_j.
+\]
+Define $W_{j\eta}=\sum_Sw_{j\eta,S}>0$ and
+$H_{j\eta}=\sum_Sw_{j\eta,S}f_S$.
+Then $H_{j\eta}(x)=\eta x_j+$ terms of degrees two through six.
+Let $K_{j\eta,d}$ be the sum of absolute values of the degree-$d$
+coefficients of this \emph{combined polynomial}, after exact cancellation.
+The independent checker reconstructs all twenty-four combinations and
+their coefficients over $\mathbb Q$. It verifies
+\[
+ \min_{j,\eta}
+ \frac{1-\sum_{d=2}^6K_{j\eta,d}(1/54)^{d-1}}{W_{j\eta}}
+ =\frac{40808950}{1594323}>25.
+\]
+Choose $j,\eta$ with $\eta x_j=\rho$. For $0<\rho\le1/54$,
+$H_{j\eta}(x)\ge25W_{j\eta}\rho$. Since its weights are
+nonnegative, some active triple has $f_S(x)\ge25\rho>0$.
+This uses cancellation before applying absolute coefficient bounds;
+bounding each $f_S$ separately gives a much smaller neighborhood.
+
+\paragraph{Eigenvalue and normalization bounds.}
+At the center,
+\[
+ Y(0)^TY(0)=8I_3+(20/3){\bf1}{\bf1}^T,\quad N(0)=1792,
+ \quad\|Y(x)-Y(0)\|_2\le\sqrt{216}\rho\le15\rho.
+\]
+The smallest singular value at the center exceeds $14/5$.
+For $\rho\le1/54<1/50$, the smallest singular value of $Y(x)$
+exceeds $5/2$. The two one-sided projection-gap estimates give
+\[
+ \|P(x)-P(0)\|_2
+ \le15\rho\left(\frac25+\frac5{14}\right)<12\rho.
+\]
+For completeness, $(I-P(0))P(x)=(I-P(0))(Y(x)-Y(0))Y(x)^+$
+and the analogous reverse formula bound the two gaps; their sum bounds
+$P(x)-P(0)$. Every active block's second and third shifted eigenvalues
+therefore remain positive, since
+$5/14-12/54>1/8$.
+The absolute degree bounds for $N-N(0)$ are
+\[
+ (14336,58880,144384,225792,211968,105984).
+\]
+Their value at $\rho=1/54$ is at most $1792$, hence $N(x)\le3584$.
+The positive determinant for the selected active block now implies
+positive definiteness of $P(x)[S]-I_3/7$. Its two larger shifted
+eigenvalues are at most one, so
+\[
+ \boxed{\rho\le1/54\quad\Longrightarrow\quad
+ F(P(x))\ge\frac17+\frac{25}{1229312}\rho.}
+\]
+At $\rho=0$ the conclusion follows from the exact center spectra.
+
+\paragraph{Bridge from a maximum-volume chart.}
+Use the chart with actual frame rows $0,1,2,6$ equal to the four rows
+of $X$, and rows $3,4,5$ equal to $I_3$. Put $s=\sqrt{3/5}$ and
+\[
+ C=\begin{pmatrix}1&1&s\\1&1&s\\1&0&0\\0&1&0\end{pmatrix}.
+\]
+All squared minors of the center frame are $0$, $3/5$, or $1$,
+with multiplicities $15,8,12$ respectively, so the displayed pivot
+is maximum-volume. Suppose $\|X-C\|_{\max}\le\varepsilon=1/256$.
+Sign and reorder the actual frame rows as
+\[
+ U=(-Y_0,-Y_1,Y_2,Y_3,Y_4,Y_6,Y_5)^T,
+ \qquad A=\begin{pmatrix}-X_0\\X_2\\e_2^T\end{pmatrix}.
+\]
+Here $X_0,X_2$ are rows, and $e_2^T=(0,1,0)$.
+At the center
+\[
+ A_0=\begin{pmatrix}-1&-1&-s\\1&0&0\\0&1&0\end{pmatrix},
+ \qquad A_0^{-1}=
+ \begin{pmatrix}0&1&0\\0&0&1\\-1/s&-1/s&-1/s\end{pmatrix}.
+\]
+Only two rows of $A-A_0$ vary, so $\|A-A_0\|_1\le2\varepsilon$.
+Since $\|A_0^{-1}\|_1=1+\sqrt{5/3}<23/10$, Neumann's inequality
+proves both invertibility and
+\[
+ \|A^{-1}\|_1\le\frac{23/10}{1-2(23/10)\varepsilon}
+ \le\frac{2944}{1257}.
+\]
+Set $R=(D^{-1}U)(D^{-1}U)_{\{0,2,4\}}^{-1}$.
+Its pivot rows are the identity. For the other paired rows, the residuals
+before multiplication by $A^{-1}$ are respectively
+$\Delta X_0-\Delta X_1$, $-\Delta X_2$, and $\Delta X_3$.
+The singleton row has residual $(-\Delta X_0+\Delta X_2)/3$;
+the identity $1/\sqrt{15}=s/3$ fixes its center at
+$(-1/3,-1/3,-1/3)$. Every residual has maximum entry at most
+$2\varepsilon$. Consequently
+\[
+ \|R-R_0\|_{\max}\le
+ 2\varepsilon\frac{2944}{1257}
+ =\frac{23}{1257}<\frac1{54}.
+\]
+The local theorem therefore excludes every strict counterexample in the
+closed box $\|X-C\|_{\max}\le1/256$, including its center.
+No assumption of approximate orthogonality is used; chart normalization
+constructs the projection exactly.
+
+\paragraph{Symmetry and the twenty canonical boxes.}
+The same statement holds under the chart's row permutations, column
+permutations and sign changes. At this endpoint, every maximum-volume
+triple consists of the singleton direction and one row from each of two
+paired directions. Thus every endpoint image in a maximum-volume chart
+belongs to the orbit of $C$ under these chart symmetries.
+The canonical chamber has nonnegative first row and first column,
+$X_{00}$ maximum in absolute value, $X_{01}\ge X_{02}$, and
+$X_{10}\ge X_{20}\ge X_{30}$.
+Exactly twenty distinct centers in the orbit satisfy these closed
+conditions; the verifier enumerates them. The possible center entries
+are $0,\pm1,\pm s$. Every nonzero sign/order violation is separated
+by at least $1-s>1/5$, whereas $2\varepsilon=1/128<1/5$.
+Hence an endpoint center within this box radius of a canonical point
+must itself satisfy the canonical conditions; ties and zeros cause no
+missing chambers. The twenty boxes therefore include the corresponding
+neighborhoods of every canonical tetrahedral endpoint image.
+
+\paragraph{Rational pruning conditions.}
+For an interval $[l,u]$ and rational center $c\in\{-1,0,1\}$, test
+$l\ge c-\varepsilon$ and $u\le c+\varepsilon$.
+For $c=s$, the exact conditions are
+\[
+ l+\varepsilon\ge0,\quad5(l+\varepsilon)^2\ge3,\qquad
+ \bigl(u-\varepsilon\le0\ \text{or}\ 5(u-\varepsilon)^2\le3\bigr).
+\]
+For $c=-s$ apply the same conditions to $[-u,-l]$.
+These rational polynomial tests include the necessary signs before
+squaring. Applying them to all twelve intervals certifies that an entire
+box lies in one local neighborhood. A failed containment test gives no conclusion.
+
+\section{Explicit neighborhoods for the three five-direction empty endpoints}
+This extends the tetrahedral positive-polynomial-combination argument to
+the three other supplied empty-family endpoints. It is local; it neither
+classifies unknown equality points nor excludes the full empty branch.
+Indices below are zero-based.
+
+\paragraph{Local data and conclusion.}
+For each name in the table, take the exact rational matrix $M$, positive
+diagonal squares $D^2$, and pivot $L$ from its accompanying
+\texttt{\_local.json} certificate. These are copied unchanged from the
+supplied endpoint data. The independent checker verifies
+$MD^2M=M$, symmetry, and $\operatorname{tr}(D^2M)=3$.
+The center projection is $P_0=DMD$.
+Define
+\[
+ R_0=M[:,L]M[L]^{-1},\qquad
+ Y(x)=D(R_0+E(x)),\qquad \rho=\|x\|_\infty,
+\]
+where $E$ has its twelve unrestricted entries outside the three pivot
+rows and is zero on $L$. All coordinate scales in these three charts
+are one. The fixed pivot gives full column rank for every $x$.
+The notation $p_I,N,f_S,P(x),F(P)$ is the same as in
+Section~1.
+
+\[
+\begin{array}{c|c|c|c|c}
+\text{endpoint suffix}&|\mathcal A|&\delta&
+ \text{maximum-volume box radius }\varepsilon&\text{canonical centers}\\\hline
+22111\_same\_pair&20&1/512&1/4096&12\\
+21211\_separate\_pairs&21&1/1024&1/16384&12\\
+21112\_pair\_singleton&19&1/1024&1/16384&1
+\end{array}
+\]
+The exact determinant slopes $m$ at these local radii are respectively
+\[
+ \frac{794029394456459}{549755813888},\qquad
+ \frac{10087295782645626335}{1405175860297728},\qquad
+ \frac{392008945063869455}{40681930227712}.
+\]
+Writing $N_0=N(0)$, the conclusion in each local chart is
+\[
+ \boxed{\rho\le\delta\quad\Longrightarrow\quad
+ F(P(x))\ge\frac17+\frac{m}{686N_0}\rho.}
+\]
+All these constants are rational and are recomputed from the input data.
+
+\paragraph{Local proof and independently checked conditions.}
+For each coordinate and each sign the certificate gives nonnegative
+rational weights on active polynomials. Their weighted gradient is the
+signed coordinate functional. Let $W_a$ be the weight sum and let
+$K_{a,d}$ be the absolute degree-$d$ coefficient sum after forming the
+weighted polynomial and cancelling coefficients exactly. The checker
+verifies all 288 gradient equations at each endpoint, and
+\[
+ m=\min_a\frac{1-\sum_{d=2}^6K_{a,d}\delta^{d-1}}{W_a}>0.
+\]
+For $\rho>0$, select a signed coordinate of absolute value $\rho$.
+Its weighted polynomial is at least $mW_a\rho$, so one active
+$f_S$ is at least $m\rho$.
+
+The endpoint active conditions $L_3=0,L_1>0,L_2>0$ imply shifted
+eigenvalues $0,x,y$ with $x,y>0$. Here
+$x+y=L_1/7$ and $xy=L_2/49$.
+The checker constructs a rational lower bound $g$ for every smaller
+positive shifted eigenvalue: on $[0,(x+y)/2]$, the function
+$t\mapsto t(x+y-t)$ is increasing, so the exact inequalities
+$t\le(x+y)/2$ and $t(x+y-t)\le xy$ certify $t\le\min(x,y)$.
+Their common certified lower bounds are, in table order,
+$3407/16384$, $8511/65536$, and $13001/65536$.
+
+The checker also proves $Y(0)^TY(0)\succ\sigma^2I$ by rational
+Schur complements, for $\sigma=181/64,195/64,103/32$, respectively.
+An integer $D_*$ satisfies $\|\Delta Y\|_2\le D_*\rho$ by its
+exact Frobenius norm bound. The two one-sided projection estimates give
+\[
+ \|P(x)-P_0\|_2
+ \le D_*\rho\left(\frac1{\sigma-D_*\rho}+\frac1\sigma\right).
+\]
+At the stated radii this is smaller than $g$; the exact upper bounds
+are $60375/2066296$, $259/16770$, and $11487/673208$.
+Thus the other two shifted eigenvalues of every active block stay
+positive. Degree-resolved exact coefficient bounds give $N(x)\le2N_0$.
+The positive active determinant and $f_S=343N\det(P[S]-I/7)$ prove
+the displayed growth estimate, as the two larger shifted eigenvalues
+are at most one. The case $\rho=0$ follows from the endpoint spectra.
+
+\paragraph{General rational bridge to a maximum-volume chart.}
+Fix one of the exact maximum-volume triples $J$ at the endpoint.
+The independent checker enumerates all such triples by comparing the
+35 rational squared minors. Normalize the center frame to identity
+rows on $J$:
+\[
+ Z_0=DR_0(D_JR_0[J])^{-1}.
+\]
+Its nonpivot entries have the form
+\[
+ (Z_0)_{ij}=a_{ij}\sqrt{d_i^2/d_j^2},\qquad
+ A=R_0R_0[J]^{-1},\quad a_{ij}\in\mathbb Q.
+\]
+They are recorded as a sign and a rational square, without rounding.
+Their absolute values do not exceed one by the maximum-volume property.
+
+Let $Z$ have the same identity pivot and let every other entry differ
+from $Z_0$ by at most $\varepsilon$. Set
+\[
+ B=(D^{-1}Z)[L],\quad B_0=(D^{-1}Z_0)[L],\quad
+ R=D^{-1}ZB^{-1}.
+\]
+Since $R_0[L]=I$, one has the exact identity
+$B_0^{-1}=D_JR_0[J]$.
+For every positive $d_i$, choose verified rational upper bounds
+$u_i\ge d_i$ and $v_i\ge1/d_i$. Define
+\begin{align*}
+ \gamma&=\max_k\sum_{j\in J}u_j|R_{0,jk}|,\\
+ \beta&=\sum_{\ell\in L\setminus J}v_\ell,\\
+ \alpha&=\max_{i\notin L}\left(
+       v_i\mathbf1_{i\notin J}
+       +\sum_{\ell\in L\setminus J}|R_{0,i,\operatorname{pos}_L(\ell)}|
+          v_\ell\right).
+\end{align*}
+These numbers are all rational and are computed separately for each
+maximum-volume pivot. They satisfy
+\[
+ \|B_0^{-1}\|_1\le\gamma,\quad
+ \|B-B_0\|_1\le\beta\varepsilon.
+\]
+If $\beta\gamma\varepsilon<1$, Neumann's inequality proves
+invertibility of $B$ and
+$\|B^{-1}\|_1\le\gamma/(1-\beta\gamma\varepsilon)$.
+The exact residual identity
+\[
+ R-R_0=\bigl(D^{-1}(Z-Z_0)-R_0(B-B_0)\bigr)B^{-1}
+\]
+has zero pivot rows and maximum entry at most
+\[
+ \boxed{\rho\le
+ \frac{\alpha\gamma\varepsilon}{1-\beta\gamma\varepsilon}.}
+\]
+The checked box radii in the table make this bound at most the
+corresponding local radius $\delta$ for every maximum-volume pivot.
+Thus every entire box around one of these centers is excluded from
+strict counterexamples. No inversion of a numerically estimated matrix
+is part of this assertion.
+
+\paragraph{Complete center construction and rational membership.}
+For each maximum-volume pivot, generate the chart's four-row and
+three-column permutations and its 64 distinct row-sign actions.
+Keep the centers satisfying the root chart's closed canonical
+conditions: nonnegative first row/column, maximum absolute entry in
+position $(0,0)$, and the two specified row/column orderings.
+The checker exhausts these finite actions and obtains the counts in
+the table. Every physical maximum-volume pivot is included before
+symmetry reduction. Hence every canonical endpoint image is present.
+The rational lower bounds for nonzero sign/order gaps are
+$3/50,1/20,3/50$, respectively, and exceed $2\varepsilon$.
+These follow from $|\sqrt a-\sqrt b|\ge|a-b|/2$ for
+$a,b\in[0,1]$, with zero and opposite signs handled directly.
+Therefore no additional excluded chamber can enter these small boxes.
+
+For an entry encoded as $+\sqrt q$, the closed rational interval
+$[l,u]$ lies within radius $\varepsilon$ exactly when
+\[
+ l+\varepsilon\ge0,\quad(l+\varepsilon)^2\ge q,\qquad
+ u-\varepsilon\le0\ \text{or}\ (u-\varepsilon)^2\le q.
+\]
+Negative entries use $[-u,-l]$; zero entries use
+$[l,u]\subseteq[-\varepsilon,\varepsilon]$.
+The checker applies
+these tests to all twelve entries and all 45 canonical centers of
+the four known empty endpoints (including the twenty tetrahedral
+centers). Only containment of an entire subdivision box permits pruning.
+Failure of this test gives no conclusion.
+
+\section{Rationally balanced maximum-volume endpoint charts}
+The preceding certificates remain unchanged. This section improves the
+three five-direction neighborhoods by changing coordinates at the same
+physical projections. It does not give global coverage of the empty branch.
+
+\paragraph{Exact diagonal balancing.}
+Starting from $P_0=DMD$, choose positive rational numbers
+$r_i=k_i/1024$, where $k_i$ is the smallest integer satisfying
+$d_i^2(k_i/1024)^2\ge1$. Put
+\[
+ \widetilde d_i=d_ir_i,\qquad
+ \widetilde M_{ij}=M_{ij}/(r_ir_j).
+\]
+Then $\widetilde D\widetilde M\widetilde D=P_0$ exactly.
+All squared diagonal entries of $\widetilde D$ are rational and near one.
+The checker verifies the defining integer inequalities, each matrix-entry
+rescaling identity, and the projector equations over $\mathbb Q$.
+No approximate square root is substituted into the projection.
+
+Choose an actual maximum-volume endpoint pivot $J$ and set
+\[
+ \widetilde R_0=\widetilde M[:,J]\widetilde M[J]^{-1},\qquad
+ Y(x)=\widetilde D(\widetilde R_0+E(x)),
+\]
+where $E[J]=0$ and its other twelve entries are $x$.
+The pivot rows of $\widetilde R_0$ are the identity. Maximum volume
+is checked by exact comparison of all 35 squared minors.
+
+\paragraph{Local polynomial proof.}
+For this new chart, the numerical discovery routine supplies twenty-four
+nonnegative rational combinations of the active $f_S$ whose gradients
+are the signed coordinate functionals. The independent standard-library
+checker recomputes all determinant polynomials and verifies every
+coefficient identity exactly, including nonnegativity of the weights.
+For their weight sums $W_a$ and the degree-$d$ absolute coefficient sums
+$K_{a,d}$ after cancellation, define
+\[
+ m(\rho)=\min_a\frac{1-\sum_{d=2}^6K_{a,d}\rho^{d-1}}{W_a}.
+\]
+Whenever $m(\rho_*)>0$, every nonzero point with
+$\|x\|_\infty\le\rho_*$ has an active polynomial at least
+$m(\rho_*)\|x\|_\infty$. As in the preceding proof, exact rational
+lower bounds on the two positive center eigenvalue gaps, rational Schur
+complement bounds on $Y(0)^TY(0)$, and degree-resolved bounds on $N$
+verify that these gaps remain positive and $N\le2N_0$ on the asserted
+ball. Consequently
+\[
+ F(P(x))\ge\frac17+
+ \frac{m(\rho_*)}{686N_0}\|x\|_\infty.
+\]
+All actual values of $m$, the spectral bounds and normalization constants
+are preserved as exact rationals in the corresponding verification JSON.
+The checker does not infer a bound from the numerical LP objective.
+
+\paragraph{Direct maximum-volume coordinate conversion.}
+Normalize the physical frame to identity rows on the same pivot $J$:
+\[
+ Z_0=\widetilde D\widetilde R_0\widetilde D_J^{-1}.
+\]
+Let $Z$ retain these identity rows and vary only the other rows, with
+$\|Z-Z_0\|_{\max}\le\varepsilon$. There is an exact, denominator-free
+conversion back to the balanced local chart:
+\[
+ R=\widetilde D^{-1}Z\widetilde D_J,\qquad
+ (R-\widetilde R_0)_{ij}
+   =\frac{\widetilde d_j}{\widetilde d_i}(Z-Z_0)_{ij}.
+\]
+Thus, for any verified rational upper bound
+\[
+ \gamma\ge\max_{j\in J,\ i\notin J}
+ \sqrt{\widetilde d_j^2/\widetilde d_i^2},
+ \qquad\|R-\widetilde R_0\|_{\max}\le\gamma\varepsilon.
+\]
+The selected maximum-volume box radii and their exact converted local
+radii are
+\[
+\begin{array}{c|c|c|c|c}
+\text{endpoint suffix}&J&\gamma&\varepsilon&\rho_*\\\hline
+22111\_same\_pair&(0,4,5)&4107/4096&1/128&4107/524288\\
+21211\_separate\_pairs&(0,2,5)&4121/4096&1/64&4121/262144\\
+21112\_pair\_singleton&(2,3,4)&4121/4096&1/64&4121/262144
+\end{array}
+\]
+The checker verifies the local polynomial, spectral and normalization
+conditions at exactly $\rho_*=\gamma\varepsilon$, not merely at a
+smaller nearby dyadic radius. The resulting box improvements over the
+previous certificates are factors $32,256,256$ respectively.
+
+\paragraph{Coverage of the endpoint images.}
+For each endpoint the verifier independently enumerates every
+maximum-volume triple, constructs its exact identity-row chart, and
+exhausts the chart permutations and row signs. It confirms that the
+canonical orbit from the single chosen pivot already equals the entire
+canonical center set. Their counts remain $12,12,1$.
+The new radii also satisfy $2\varepsilon$ less than the verified
+nonzero sign/order chamber gaps, so no omitted chamber is needed.
+The physical center coordinates are unchanged by the diagonal gauge.
+
+Therefore the existing whole-box rational radical tests apply with
+these larger radii. An entry represented by a sign and a rational square
+is still treated exactly. Only containment of every point of a box in
+a neighborhood permits pruning; midpoint membership is insufficient.
+
+\section{Explicit neighborhoods of the known singleton endpoints}
+Let $F(P)=\max_{|S|=3}\lambda_{\min}(P[S])$ for a rank-three
+orthogonal projection on $\mathbb R^7$. This section excludes strict
+counterexamples in explicit neighborhoods of the three known singleton
+equality orbits. It does not classify all equality points, cover the
+singleton branch, or exclude the maximum-volume overlap-one branch.
+
+\paragraph{Chart and symmetry convention.}
+The marked triple is $A=\{0,1,2\}$. In the overlap-zero chart, rows
+$3,4,5$ of $Y$ form $I_3$, and the four rows of $X$ are actual rows
+$0,1,2,6$, in that order. The allowed chart symmetries permute the first
+three rows of $X$, permute its three columns, and change row and column
+signs. The fourth row of $X$ remains unmarked.
+
+For a reduced chamber require $X_{00}$ to have maximum absolute value
+among the nine marked entries, the first row and column to be nonnegative,
+$X_{01}\ge X_{02}$, and $X_{10}\ge X_{20}$. These conditions can always
+be attained using the stated symmetries. They impose no ordering between
+the fourth row and the marked rows. In this chamber the four known
+centers are, with $s=\sqrt{3/5}$, $t=\sqrt{1/2}$ and $u=\sqrt{5/6}$,
+\[
+ C_\pm=\begin{pmatrix}s&s&0\\s&s&0\\s&s&0\\1&1&\pm1\end{pmatrix},\quad
+ C_2=\begin{pmatrix}s&s&t\\s&s&t\\s&s&t\\s&s&0\end{pmatrix},\quad
+ C_3=\begin{pmatrix}u&t&t\\u&t&t\\u&t&t\\1&0&0\end{pmatrix}.
+\]
+The theorem is valid on the closed entrywise boxes
+$\|X-C\|_{\max}\le1/64$ about all these centers and all their legal
+signed chart images. No canonical-chamber condition is needed for the
+local positivity conclusion inside any one such box.
+
+\paragraph{Exact local proof.}
+For each endpoint write $P_0=DMD$ with rational $M$ and $D^2$.
+The canonical endpoint is independently reconstructed from
+\[
+ R=\begin{pmatrix}1&0&0\\1&0&0\\1&0&0\\0&1&0\\1&-1&0\\0&0&1\\1&0&-1\end{pmatrix},
+ \quad D^2=(1,1,1,5/3,5/3,5/3,5/3),
+\]
+using $M=R(R^TD^2R)^{-1}R^T$. The other two rational projector inputs
+are exact copies of the original second and four-direction $(3,2,1,1)$
+local certificates. The four-direction $(4,1,1,1)$ endpoint has a
+different marked family and is not included.
+
+Choose the smallest integer $k_i$ with $d_i^2(k_i/1024)^2\ge1$,
+set $r_i=k_i/1024$, and put
+$\widetilde D=D\operatorname{diag}(r_i)$,
+$\widetilde M_{ij}=M_{ij}/(r_ir_j)$.
+The exact physical projector is unchanged. Choose a maximum-volume
+pivot $J$ and define
+$R_0=\widetilde M[:,J]\widetilde M[J]^{-1}$ and
+$Y(x)=\widetilde D(R_0+E(x))$, where $E[J]=0$.
+All twelve other entries of $E$ are independent coordinates.
+
+For each active triple $S$, the checker constructs exactly
+\[
+ f_S(x)=\sum_{|I|=3}(-1,6,-36,216)_{|I\cap S|}\det(Y_I(x))^2
+       =343N(x)\det(P(x)[S]-I_3/7),\qquad N=\det(Y^TY).
+\]
+It verifies twenty-four nonnegative rational combinations
+$H_a=\sum_S w_{a,S}f_S$ whose linear terms are all the signed coordinate
+functionals. Put $W_a=\sum_Sw_{a,S}$ and let $K_{a,d}$ be the sum of
+absolute degree-$d$ coefficients of $H_a$ after exact cancellation.
+For $\rho=\|x\|_\infty\le\rho_*$, selecting a coordinate attaining
+$\rho$ shows that some active determinant polynomial is at least
+\[
+ m\rho,\qquad
+ m=\min_a\frac{1-\sum_{d=2}^6K_{a,d}\rho_*^{d-1}}{W_a}>0.
+\]
+The checker also verifies the projector identities, rank three,
+the marked family exactly $\{A\}$, and $F(P_0)=1/7$.
+For each active triple its two other shifted eigenvalues are positive.
+Their smaller value has a rational lower bound $g$ obtained from
+their rational sum and product. A rational lower singular-value bound
+$\sigma$ for $Y(0)$ follows from exact positive Schur complements.
+If $\|Y(x)-Y(0)\|_2\le D_*\rho_*$, the bound
+\[
+ \|P(x)-P_0\|_2\le
+ D_*\rho_*\left((\sigma-D_*\rho_*)^{-1}+\sigma^{-1}\right)<g
+\]
+keeps the other two shifted eigenvalues positive. Exact coefficient
+bounds also give $N(x)\le2N(0)$.
+Since every shifted eigenvalue of a projection compression is at most
+$6/7$, the positive determinant lower bound implies
+\[
+ F(P(x))\ge\frac17+\frac{m}{686N(0)}\|x\|_\infty.
+\]
+This proves strict improvement away from the center and equality at
+the center. All constants and coefficient sums are saved as rational
+numbers in the verification reports.
+
+\paragraph{Conversion and the radius $1/64$.}
+Normalize the physical frame to identity on the same pivot:
+$Z_0=\widetilde D R_0\widetilde D_J^{-1}$.
+For any nearby identity-row frame $Z$, the exact relation
+$R=\widetilde D^{-1}Z\widetilde D_J$ gives
+\[
+ \|R-R_0\|_{\max}\le\gamma\|Z-Z_0\|_{\max},\qquad
+ \gamma\ge\max_{i\notin J,j\in J}\sqrt{\widetilde d_j^2/\widetilde d_i^2}.
+\]
+There is no variable denominator in this conversion. The balanced
+pivot, rational upper bound $\gamma$, and checked local radius are
+\[
+\begin{array}{c|c|c|c}
+\text{endpoint}&J&\gamma&\rho_* = \gamma/64\\\hline
+\text{canonical}&(3,4,5)&4101/4096&4101/262144\\
+\text{second}&(3,4,5)&2053/2048&2053/131072\\
+\text{four-direction }(3,2,1,1)&(3,5,6)&4097/4096&4097/262144
+\end{array}
+\]
+The checker evaluates all local inequalities at these exact radii.
+It separately enumerates all maximum-volume pivots and verifies that
+each is disjoint from $A$. The maximal overlap-one squared-minor ratios
+are $3/5,3/5,5/6$ respectively, so these known centers do not belong to
+an overlap-one maximum-volume chart. Each chosen pivot generates the
+same complete legal signed orbit as all maximum-volume pivots together:
+192 centers per endpoint. The reduced chamber contains $2,1,1$ centers.
+The least nonzero chamber gaps are bounded below by $1/5,1/20,1/12$;
+all exceed $2/64$, which justifies using the reduced center list near
+the reduced chamber, including its ties and zero entries.
+
+\paragraph{Exact whole-box membership.}
+Every center entry is represented as $\eta\sqrt q$, where
+$\eta\in\{-1,0,1\}$ and $q\ge0$ is rational. For $\eta=1$,
+a rational interval $[l,h]$ lies within radius $\varepsilon$ precisely
+when
+\[
+ l+\varepsilon\ge0,\quad(l+\varepsilon)^2\ge q,\quad
+ h-\varepsilon\le0\ \text{or}\ (h-\varepsilon)^2\le q.
+\]
+For negative sign reflect the interval; for zero use direct containment
+in $[-\varepsilon,\varepsilon]$. Apply these tests to all twelve entries.
+Only whole-box containment in a single certified neighborhood allows a local exclusion.
+One can check all 576 signed centers or restrict the test to the four canonical centers displayed above.
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "pilot_gram_1m_frontier.tsv": {
+    "bytes": 92463515,
+    "sha256": "13de320d21003097d762e02d52a63aa6aa837347f4b85709cb9071560104715d",
+    "original": "interval_dec4\\all_empty_balanced\\pilot_gram_1m_frontier.tsv",
+    "optional": "Can be regenerated exactly by bundled C++ source; not shipped."
+  },
+  "pilot_gram_1m_ledger.tsv": {
+    "bytes": 156685497,
+    "sha256": "d78ae5c5fbf1e29a789e43662ca5cbd0ca5ab07d976c777a8d0bff43862562fd",
+    "original": "interval_dec4\\all_empty_balanced\\pilot_gram_1m_ledger.tsv",
+    "optional": "Can be regenerated exactly by bundled C++ source; not shipped."
+  }
+}

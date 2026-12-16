@@ -1,0 +1,27 @@
+{
+  "roots": 5818,
+  "nodes": 456452,
+  "splits": 225317,
+  "retained": 8,
+  "order": 0,
+  "gram": 2,
+  "local": 3,
+  "lp": 231122,
+  "direct": 0,
+  "interval": 0,
+  "weights": 17783763,
+  "seconds": 93.6844,
+  "from": 0,
+  "to": 5818,
+  "status": "PASS",
+  "version": 2,
+  "branch": 2,
+  "replay": "independent",
+  "mode": "contiguous_shards",
+  "reports": [
+    "saved2.0-1500.json",
+    "saved2.1500-3000.json",
+    "saved2.3000-4500.json",
+    "saved2.4500-5818.json"
+  ]
+}

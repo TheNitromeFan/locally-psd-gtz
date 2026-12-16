@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The exact optimum for the\texorpdfstring{\\}{ }\((5,2,2)\) locally PSD spectral problem}
+\author{A computer-assisted proof with an exact integer certificate}
+\date{November 18, 2026\\\small Revised after an independent exact audit}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum \(\tau\) for which \((1,1,1,\tau,\tau)\) is
+the spectrum of a real symmetric \(5\times5\) matrix with all
+\(2\times2\) principal submatrices positive semidefinite. The answer is
+\(\tau=-2/5\). An explicit attaining matrix has seven vanishing
+principal minors of order two. The global lower bound follows from a
+degree-eight polynomial certificate with exact integer coefficients,
+together with a strict-interpolation argument. The accompanying checker
+verifies all 24,310 coefficients using Python's standard library. We also
+give a direct argument excluding \(\tau=-1/2\).
+\end{abstract}
+
+\section{Statement and an exact attaining matrix}
+Write \(S^{5,2}\) for the real symmetric \(5\times5\) matrices whose
+principal submatrices of order at most two are positive semidefinite.
+\begin{theorem}\label{thm:main}
+There exists \(A\in S^{5,2}\) with spectrum \((1,1,1,\tau,\tau)\) if
+and only if
+\[
+\boxed{\tau\ge-\frac25.}
+\]
+In particular, the minimum in Problem 5.6 for \((n,d,k)=(5,2,2)\) is
+\(-2/5\).
+\end{theorem}
+
+The lower-bound proof is computer assisted. Its complete finite
+certificate is \texttt{certificate.json} in the \texttt{verification/}
+directory. The file is part of the proof. The script \texttt{verify\_certificate.py}
+reconstructs and checks the polynomial identity using exact integers.
+The attaining construction has the following short direct verification.
+
+Set
+\begin{equation}\label{eq:V}
+V=\begin{pmatrix}
+\sqrt{30}&0\\
+\sqrt8&\sqrt8\\
+\sqrt5&\sqrt{20}\\
+\sqrt5&-\sqrt{20}\\
+\sqrt8&-\sqrt8
+\end{pmatrix},\qquad A_0=I_5-\frac1{40}VV^\top.
+\end{equation}
+Since \(V^\top V=56I_2\), the eigenvalues of \(VV^\top\) are
+\(56,56,0,0,0\). Hence
+\[
+\spec(A_0)=(1,1,1,-2/5,-2/5).
+\]
+Explicitly,
+\begin{equation}\label{eq:matrix}
+A_0=\begin{pmatrix}
+\frac14&-\frac{\sqrt{15}}{10}&-\frac{\sqrt6}{8}&-\frac{\sqrt6}{8}&-\frac{\sqrt{15}}{10}\\
+-\frac{\sqrt{15}}{10}&\frac35&-\frac{3\sqrt{10}}{20}&\frac{\sqrt{10}}{20}&0\\
+-\frac{\sqrt6}{8}&-\frac{3\sqrt{10}}{20}&\frac38&\frac38&\frac{\sqrt{10}}{20}\\
+-\frac{\sqrt6}{8}&\frac{\sqrt{10}}{20}&\frac38&\frac38&-\frac{3\sqrt{10}}{20}\\
+-\frac{\sqrt{15}}{10}&0&\frac{\sqrt{10}}{20}&-\frac{3\sqrt{10}}{20}&\frac35
+\end{pmatrix}.
+\end{equation}
+All five diagonal entries are positive. Its principal minors of order
+two are
+\[
+\begin{array}{c|cccccccccc}
+ij&12&13&14&15&23&24&25&34&35&45\\\hline
+\det A_0[ij]&0&0&0&0&0&1/5&9/25&0&1/5&0
+\end{array}
+\]
+Thus \(A_0\in S^{5,2}\).
+
+For \(-2/5\le\tau\le1\), the matrix
+\[
+A_\tau=cA_0+(1-c)I_5,\qquad c=\frac{5(1-\tau)}7\in[0,1],
+\]
+is locally PSD and has spectrum \((1,1,1,\tau,\tau)\). For
+\(\tau\ge1\), the diagonal matrix with that spectrum is PSD. This
+establishes the sufficient direction of Theorem~\ref{thm:main}.
+
+\subsection*{Coordinates for Problem 5.6}
+Put \(U=V/\sqrt{56}\), so \(U^\top U=I_2\), and define
+\(x_{ij}=\det U[\{i,j\},:]\). In lexicographic edge order
+\begin{equation}\label{eq:edgeorder}
+\E=(12,13,14,15,23,24,25,34,35,45),
+\end{equation}
+the coordinates are
+\[
+\left(\frac{\sqrt{15}}{14},\frac{5\sqrt6}{28},-\frac{5\sqrt6}{28},
+-\frac{\sqrt{15}}{14},\frac{\sqrt{10}}{28},-\frac{3\sqrt{10}}{28},
+-\frac27,-\frac5{14},-\frac{3\sqrt{10}}{28},\frac{\sqrt{10}}{28}\right).
+\]
+Their squares are
+\begin{equation}\label{eq:ysquares}
+(y_e)_{e\in\E}=\frac1{392}(30,75,75,30,5,45,32,50,45,5).
+\end{equation}
+The squares sum to one, and the signed coordinates satisfy the Pl\"ucker
+relations because they are the minors of a matrix with two orthonormal
+columns. The order-one expressions in Problem 5.6 are
+\((1/4,3/5,3/8,3/8,3/5)\), and the order-two expressions are the ten
+principal determinants displayed above.
+
+\subsection*{Exact connection with the constraints of Problem 5.6}
+Throughout, extend \(x_{ij}\) by \(x_{ji}=-x_{ij}\), \(x_{ii}=0\),
+and set \(y_{ji}=y_{ij}=x_{ij}^2\). The converse to the minor
+construction also holds over the reals. Indeed, suppose real Pl\"ucker
+coordinates satisfy the relations and \(\sum_{i<j}x_{ij}^2=1\).
+Choose \(x_{pq}\ne0\), and form a real matrix \(C\) whose \(i\)-th row is
+\[
+c_i^\top=\left(x_{pi},\frac{x_{qi}}{x_{pq}}\right).
+\]
+The Pl\"ucker relation gives
+\[
+\det C[\{i,j\},:]
+=\frac{x_{pi}x_{qj}-x_{pj}x_{qi}}{x_{pq}}=x_{ij}\quad(i<j).
+\]
+The matrix \(C\) has rank two, and Cauchy--Binet yields
+\(\det(C^\top C)=\sum_{i<j}x_{ij}^2=1\). Thus
+\(U=C(C^\top C)^{-1/2}\) has two orthonormal columns and exactly the
+same oriented minors: the right-hand factor has determinant one.
+
+Let \(u_i\in\R^2\) denote the transpose of row \(i\) of \(U\),
+\(P=UU^\top\), and \(A=I_5-(1-\tau)P\). Writing
+\(r_i=\|u_i\|^2=\sum_{j\ne i}y_{ij}\), the expressions in the
+original problem are exactly
+\begin{align*}
+\sum_e y_e\tau^{|e\cap\{i\}|}
+ &=1-(1-\tau)r_i=A_{ii},\\
+\sum_e y_e\tau^{|e\cap\{i,j\}|}
+ &=1-(1-\tau)(r_i+r_j)+(1-\tau)^2y_{ij}
+ =\det A[\{i,j\}].
+\end{align*}
+Here the norm identity is justified in Section 3. A real symmetric
+two-by-two matrix is positive semidefinite exactly when its two diagonal
+entries and its determinant are nonnegative. These formulas prove both
+directions of the equivalence with Problem 5.6, including its \(p=1\)
+constraints, with no additional realizability assumption.
+Conversely, for a real symmetric matrix with the stated spectrum and
+\(\tau\ne1\), choose an orthonormal basis of its two-dimensional
+\(\tau\)-eigenspace to form \(U\). When \(\tau=1\), the matrix is
+\(I_5\) and any two orthonormal columns may be chosen. In either case
+its minors give the normalized real Pl\"ucker coordinates just described.
+
+\section{Why strict feasibility at the endpoint is enough}
+Every real symmetric matrix with spectrum \((1,1,1,\tau,\tau)\), where \(\tau<1\),
+has the form
+\[
+A=I_5-(1-\tau)P,\qquad P=P^\top=P^2,\quad \tr P=2.
+\]
+Suppose \(A\) is locally PSD and \(\tau<-2/5\). Set
+\[
+c=\frac{7}{5(1-\tau)}\in(0,1),\qquad
+B=cA+(1-c)I_5=I_5-\frac75P.
+\]
+For every pair \(e\),
+\[
+B[e]=cA[e]+(1-c)I_2\succ0.
+\]
+Thus every smaller feasible value of \(\tau\) would give a rank-two
+projection \(P\) for which all ten \(2\times2\) principal blocks of
+\(I_5-\frac75P\) are positive definite.
+
+It is therefore sufficient to prove the following endpoint obstruction.
+\begin{proposition}\label{prop:strict}
+For every rank-two orthogonal projection \(P\) on \(\R^5\), at least
+one \(2\times2\) principal submatrix of \(I_5-\frac75P\) fails to be
+positive definite.
+\end{proposition}
+The distinction between positive definiteness and semidefiniteness is
+essential here: the attaining matrix \(A_0\) is allowed, because seven
+of its order-two principal minors vanish.
+
+\section{Positive coordinates for the endpoint constraints}
+Write \(P=UU^\top\), \(U^\top U=I_2\), and let \(u_i\in\R^2\)
+be column vectors, so row \(i\) of \(U\) is \(u_i^\top\). Set
+\[
+x_{ij}=\det(u_i,u_j),\qquad y_{ij}=x_{ij}^2.
+\]
+Cauchy--Binet gives \(\sum_{i<j}y_{ij}=1\). Also
+\[
+\sum_{j\ne i}y_{ij}=\|u_i\|^2.
+\]
+For completeness, the latter follows by writing
+\(\det(u_i,u_j)=u_i^\top Ju_j\), with
+\(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\),
+and using \(\sum_j u_ju_j^\top=I_2\).
+
+For \(a>0\), the principal determinant of \(I_5-(1+a)P\) at
+\(e=\{i,j\}\) is
+\begin{align*}
+\ell_e(a)
+&=1-(1+a)(\|u_i\|^2+\|u_j\|^2)+(1+a)^2y_{ij}\\
+&=a^2y_e-a\sum_{|e\cap f|=1}y_f+
+                    \sum_{e\cap f=\varnothing}y_f.
+\end{align*}
+At \(a=2/5\), define the ten-by-ten matrices
+\begin{equation}\label{eq:NT}
+N_{ef}=\begin{cases}
+4,&e=f,\\-10,&|e\cap f|=1,\\25,&e\cap f=\varnothing,
+\end{cases}
+\qquad
+T_{ef}=\begin{cases}
+62,&e=f,\\5,&|e\cap f|=1,\\100,&e\cap f=\varnothing.
+\end{cases}
+\end{equation}
+Then \(Ny=25(\ell_e(2/5))_e\). Direct multiplication gives
+\begin{equation}\label{eq:inverse}
+NT=TN=7448I_{10}.
+\end{equation}
+An independent short verification uses the disjoint-edge adjacency
+matrix \(D\) and the all-ones matrix \(J_{10}\). Counting common
+disjoint edges gives \(D^2=2I-D+J_{10}\), while
+\(DJ_{10}=J_{10}D=3J_{10}\) and \(J_{10}^2=10J_{10}\).
+Substitution of
+\[
+N=14I+35D-10J_{10},\qquad T=57I+95D+5J_{10}
+\]
+into their product proves \eqref{eq:inverse}.
+Consequently, under the contradictory hypothesis in
+Proposition~\ref{prop:strict},
+\begin{equation}\label{eq:positivew}
+w:=\frac{Ny}{7448}>0,\qquad y=Tw.
+\end{equation}
+Because every entry of \(T\) is positive, every \(y_e\) is positive as
+well. Hence all Pl\"ucker coordinates are nonzero.
+The normalization also gives \(\sum_e w_e=1/392\), since every row
+and column of \(T\) sums to 392. The homogeneous certificate below
+holds for every strictly positive \(w\), so it need not impose that
+additional equation. Only the necessary implication from positive
+definiteness to positive determinant has been used here.
+
+We may now change the sign of each row \(u_i\) so that its direction
+lies in a half-open interval of length \(\pi\), and permute the rows by
+increasing angle. No two directions coincide because no minor is zero.
+After this signed permutation,
+\[
+x_{ij}>0\quad(i<j).
+\]
+Row sign changes preserve \(y\); index permutations preserve the
+intersection-defined matrices \(N,T\), so \eqref{eq:positivew} remains
+valid. These signed permutations preserve local positive definiteness
+by orthogonal congruence on the principal blocks. The angle argument
+uses real rank two: distinct directions in a half-open interval of
+length \(\pi\) have ordered differences strictly between zero and
+\(\pi\). It imposes no symmetry assumption on the unknown projection.
+
+For each \(Q=(i,j,k,l)\), \(i<j<k<l\), positive Pl\"ucker coordinates
+satisfy
+\[
+x_{ik}x_{jl}=x_{ij}x_{kl}+x_{il}x_{jk}.
+\]
+Define
+\begin{align}
+H_Q(y)&=y_{ik}y_{jl}-y_{ij}y_{kl}-y_{il}y_{jk},\label{eq:H}\\
+F_Q(y)&=H_Q(y)^2-4y_{ij}y_{kl}y_{il}y_{jk}.\label{eq:F}
+\end{align}
+Then
+\begin{equation}\label{eq:HFsign}
+H_Q(y)=2x_{ij}x_{kl}x_{il}x_{jk}>0,\qquad F_Q(y)=0.
+\end{equation}
+Only these necessary consequences of the Pl\"ucker relations are used;
+no converse to the squared equations is needed.
+
+\section{The exact polynomial certificate}\label{sec:certificate}
+Let
+\[
+\Q=(1234,1235,1245,1345,2345).
+\]
+The supplied certificate consists of five homogeneous degree-six
+polynomials \(\Lambda_Q(w)\), with nonnegative integer coefficients,
+and five homogeneous degree-four polynomials \(R_Q(w)\), with signed
+integer coefficients. Define
+\begin{equation}\label{eq:polycert}
+\Phi(w)=\sum_{Q\in\Q}\Lambda_Q(w)H_Q(Tw)
+       +\sum_{Q\in\Q}R_Q(w)F_Q(Tw).
+\end{equation}
+The complete coefficient list is in \texttt{certificate.json}. Its exact
+properties, checked by the accompanying verifier, are:
+\begin{enumerate}
+\item The five \(\Lambda_Q\) contain 160 nonzero monomial terms in total;
+every coefficient is a positive integer.
+\item The five \(R_Q\) contain 2270 nonzero monomial terms in total.
+Their coefficients are arbitrary signed integers.
+\item The homogeneous degree-eight polynomial \(\Phi\) has 24,310
+possible monomials in ten variables. Exactly 21,910 coefficients are
+negative and 2400 are zero. None is positive.
+\end{enumerate}
+Thus \(\Phi(w)<0\) whenever every coordinate of \(w\) is positive.
+On the other hand, \eqref{eq:HFsign} and \(y=Tw\) give
+\[
+\Phi(w)=\sum_Q\Lambda_Q(w)H_Q(y)\ge0.
+\]
+This contradiction proves Proposition~\ref{prop:strict}. The strict
+interpolation in Section 2 proves \(\tau\ge-2/5\) for every feasible
+matrix, completing the proof of Theorem~\ref{thm:main}.
+
+\subsection*{Verification and reproducibility}
+The data file uses the edge order \eqref{eq:edgeorder} and the quadruple
+order displayed above. Each term records a zero-based quadruple index,
+a monomial as a sorted list of zero-based edge-variable indices, and a
+decimal integer coefficient stored as a string. The matrix normalization
+is exactly the integer matrix \(T\) in \eqref{eq:NT}; there is no hidden
+factor of \(125\).
+
+The portable checker \texttt{verify\_certificate.py} performs the following
+operations using integers throughout:
+\begin{enumerate}
+\item Reconstruct \(N,T\) and verify \(NT=7448I\).
+\item Build the five polynomials \(H_Q(Tw)\) and \(F_Q(Tw)\) directly
+from \eqref{eq:H}--\eqref{eq:F}.
+\item Check nonnegativity of every inequality-multiplier coefficient and
+expand \eqref{eq:polycert} by ordinary polynomial multiplication.
+\item Check each of the \(\binom{17}{8}=24310\) monomials, including
+absent monomials as zero, and require nonpositivity of all coefficients
+and strict negativity of at least one.
+\end{enumerate}
+From the \texttt{verification/} directory, run
+\begin{verbatim}
+python verify_certificate.py
+python verify_certificate_independent.py
+\end{verbatim}
+No solver, network connection, or third-party Python package is needed.
+The second checker was written independently for the audit. It uses
+packed exponent vectors instead of the first checker's sorted lists of
+variable indices, strictly validates the certificate schema, and
+independently reconstructs the full polynomial. Both produce exactly
+the coefficient counts above. All 2400 zero coefficients arise from
+exact cancellation; every possible degree-eight monomial is touched
+during expansion. Both checkers accept \texttt{--report} followed by a
+file name to save their results.
+The script \texttt{verify\_attainment.py} uses SymPy to check the
+attaining matrix. With SymPy installed, \texttt{python verify\_all.py}
+runs all three checks.
+
+The certificate was discovered by linear programming after reduction by
+the dihedral symmetry of the cyclic five labels. The integer multipliers
+were reconstructed exactly. The final proof relies on the integer
+identity and sign checks, not on solver tolerances or numerical output.
+The expanded certificate has also been checked independently using
+polynomial rings with exponent-vector monomials. The multipliers form
+19 inequality-multiplier orbits and 232 identity-multiplier orbits.
+The portable checker works directly with the expanded certificate.
+
+\subsection*{Consistency at the attaining point}
+For \(A_0\) in \eqref{eq:matrix},
+\[
+Ny=5e_{24}+9e_{25}+5e_{35},\qquad
+w=\frac{5e_{24}+9e_{25}+5e_{35}}{7448}.
+\]
+Direct multiplication gives
+\[
+T(5e_{24}+9e_{25}+5e_{35})
+=19(30,75,75,30,5,45,32,50,45,5),
+\]
+which agrees with \eqref{eq:ysquares}, since \(7448=19\cdot392\).
+All five \(\Lambda_Q\) vanish at this support. Thus the certificate is
+compatible with equality: it rules out the strictly positive \(w\)
+arising from a hypothetical smaller \(\tau\), while allowing the
+boundary point that attains the optimum.
+If the rows of this witness are put in increasing angular order
+\((4,5,1,2,3)\), its positive-minor representation has support
+\(\{14,24,25\}\) instead; all five multipliers vanish there as well.
+
+\section{The corresponding sharp five-vector inequality}
+The result also gives the sharp inequality
+\begin{equation}\label{eq:complex}
+\max_{i<j}\bigl(|z_i|+|z_j|+|z_i+z_j|\bigr)
+\ge\frac57\sum_{i=1}^5|z_i|,
+\qquad \sum_{i=1}^5z_i=0,\quad z_i\in\C.
+\end{equation}
+To see this, suppose \(S=\sum|z_i|>0\) and choose complex square roots
+\(v_i^2=z_i\). Form a real matrix with rows
+\(u_i^\top=\sqrt{2/S}(\Re v_i,\Im v_i)\). The zero-sum condition implies
+\(U^\top U=I_2\). For \(P=UU^\top\), direct calculation gives
+\[
+\lambda_{\max}(P[\{i,j\}])
+=\frac{|z_i|+|z_j|+|z_i+z_j|}{S}.
+\]
+Proposition~\ref{prop:strict} says that some block
+\(I_2-\tfrac75P[\{i,j\}]\) fails to be positive definite. Equivalently,
+the maximum of these pairwise eigenvalues is at least \(5/7\), which
+gives \eqref{eq:complex}. If \(S=0\), the inequality is immediate.
+
+Equality is attained by the five house edge vectors
+\[
+(30,0),\ (0,16),\ (-15,20),\ (-15,-20),\ (0,-16),
+\]
+viewed as complex numbers. Their norms sum to 112 and the largest
+two-vector triangle perimeter is 80, giving \(80/112=5/7\).
+This is the house optimum formulated as Conjecture 5.3 in
+version 3 of Acevedo--Blekherman--Debus--Lee--Riener~\cite{ABDLR}.
+The present argument establishes the optimal value and supplies an
+attaining configuration; it does not require a classification of all
+equality cases.
+
+\appendix
+\section{A direct exclusion at \(\tau=-1/2\)}
+One must take care when enumerating vertices. After rescaling to \(y_e\ge1\),
+\(y_{12}=1\), the all-ones vector is a feasible vertex of the linear
+polytope. Each order-two inequality has left side \(1/4\) there.
+
+The needed inequalities can be proved by direct inversion. Set
+\[
+L_e=4\sum_{e\cap f=\varnothing}y_f
+      -2\sum_{|e\cap f|=1}y_f+y_e\ge0.
+\]
+Then
+\begin{equation}\label{eq:half}
+27y_e=3L_e+2\sum_{|e\cap f|=1}L_f+
+             4\sum_{e\cap f=\varnothing}L_f.
+\end{equation}
+Every coefficient is positive. Therefore a nonzero feasible vector has
+no zero coordinate, and comparison of coefficient rows gives
+\[
+y_e\le2y_f\quad\hbox{for every pair of edges},
+\qquad y_{13}+y_{24}\le\frac72y_{12}.
+\]
+The second inequality has the explicit certificate
+\begin{align*}
+\tfrac72y_{12}-y_{13}-y_{24}
+={}&\tfrac{13}{54}L_{12}+\tfrac19L_{14}+\tfrac1{27}L_{15}
+ +\tfrac19L_{23}+\tfrac1{27}L_{25}\\
+&+\tfrac{10}{27}L_{34}+\tfrac8{27}L_{35}+\tfrac8{27}L_{45}.
+\end{align*}
+Relabel and scale so that the minimum coordinate is \(y_{12}=1\).
+This rescaling is legitimate because the linear inequalities in \(y\)
+and the Pl\"ucker relations in \(x\) are homogeneous; the original
+normalization is used here only to ensure a nonzero vector. Then
+\(1\le y_e\le2\). AM--GM and the same inequality with \(3,4\)
+interchanged give
+\[
+1\le\sqrt{y_{13}y_{24}}\le\frac74,
+\qquad 1\le\sqrt{y_{14}y_{23}}\le\frac74.
+\]
+The Pl\"ucker relation implies
+\[
+y_{34}=\left(\pm\sqrt{y_{13}y_{24}}
+                 \pm\sqrt{y_{14}y_{23}}\right)^2.
+\]
+Equal signs give \(y_{34}\ge4>2\). Opposite signs give
+\(y_{34}\le(7/4-1)^2=9/16<1\). Both contradict \(1\le y_{34}\le2\).
+This gives a proof without vertex enumeration and covers the
+zero-coordinate case through positivity in \eqref{eq:half}.
+
+\begin{thebibliography}{1}
+\bibitem{ABDLR}
+J.~Acevedo, G.~Blekherman, S.~Debus, S.~Lee, and C.~Riener,
+\emph{Eigenvalues of locally positive semidefinite matrices:
+Non-convexity and Geometry}, arXiv:2608.15444, version 3 (2026),
+Conjecture 5.3. \url{https://arxiv.org/abs/2608.15444}.
+\end{thebibliography}
+\end{document}

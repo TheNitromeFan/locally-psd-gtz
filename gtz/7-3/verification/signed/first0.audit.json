@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "replay": "independent",
+  "branch": 0,
+  "version": 2,
+  "from": 0,
+  "to": 625035,
+  "roots": 625035,
+  "nodes": 1411725,
+  "splits": 393345,
+  "retained": 23236,
+  "order": 0,
+  "gram": 101045,
+  "local": 0,
+  "lp": 887956,
+  "direct": 1494,
+  "interval": 4649,
+  "weights": 66569600,
+  "seconds": 602.884
+}

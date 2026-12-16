@@ -1,0 +1,19 @@
+{
+  "purpose": "Exact GTZ(7,3) conic endpoint inventory and eight sharp local certificates",
+  "global_status": "602/604 marked-family classes excluded; empty and singleton remain unresolved",
+  "sha256": {
+    "empty_five_21112_pair_singleton_local.json": "a52601372dcbac020e897b82e29764d53f8bbb1ae93c42763c4f0045f2235fbc",
+    "empty_five_21211_separate_pairs_local.json": "73753405db636f8b1e59f16226e6f664d3f3c2becfa526c6f22d50eaf35cb6c7",
+    "empty_five_22111_same_pair_local.json": "74bdeffe6934515d3e130ce1d02392cd2ca726ff0e1c98a553b263b223bf561d",
+    "empty_four_2221_local.json": "a4a5e4072ab3e78fbb311875e4658a4ed87e9fa5fca8651f134a2bd9d3f720f7",
+    "fourdir3211_local_certificate.json": "667a161f2935319c6640ad9dc10660d8e91d05517ec1b59c3f95ba1a57a37732",
+    "fourdir4111_local_certificate.json": "7b844bcdb3529613156d1df6011f7f269dbd33a47c28803e03c3470b0d9b0b7d",
+    "local_endpoint_integer.json": "00e7d18ed2cf77df7682083e63b99d3048f2e57232303100f1aa9551393f54cc",
+    "new_endpoint_local_certificate.json": "0df82da973182853f3383bf3e236d043ac6f85205299c63d83866d891214a88d",
+    "rational_chart.py": "45cb1d3272841de5ecd0fbb9e5bb5f3ec8e4bf5ca159d343a1f16b5943b504b9",
+    "run_all.py": "05f81fd99137a58b1e726381a5289bc6b4386fd09ade88ad202eb921aae851cf",
+    "verify_local_endpoint.py": "c9d915481b30c8ba460cd72c3f75638f75e4f149f260c97edf3a153863661d8e",
+    "verify_low_direction_endpoints.py": "6e528c58dbd490658c38be6b8e8f9b23cfcf14b071045e7251b633917bd56cf3",
+    "verify_rational_local.py": "30dcf26f75ef16f4367c01107b2d0d46e555dec1f23bef22ff190c25c4f1bfd1"
+  }
+}

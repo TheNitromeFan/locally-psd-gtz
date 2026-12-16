@@ -1,0 +1,339 @@
+{
+  "compiler": "g++",
+  "jobs": 6,
+  "manifest_sha256": "2d4fd78e8cc4e6bc226eb3037e9ba3b2fe8fbf3e9b98c47a3e6423e062d6e2d5",
+  "python": "3.13.7",
+  "scope": "full",
+  "seconds": 2399.734,
+  "stages": {
+    "input0": {
+      "result": {
+        "chamber": 0,
+        "nodes": 1000000,
+        "roots": 625035,
+        "sha256": "13de320d21003097d762e02d52a63aa6aa837347f4b85709cb9071560104715d"
+      },
+      "seconds": 392.212
+    },
+    "input1": {
+      "result": {
+        "chamber": 1,
+        "nodes": 1122673,
+        "roots": 299364,
+        "sha256": "0a18b95500b9d6b4ecb2a53243d7620a139060adf6155747dbeb471f270346a6"
+      },
+      "seconds": 2384.852
+    },
+    "input2": {
+      "result": {
+        "chamber": 2,
+        "nodes": 1000000,
+        "roots": 581283,
+        "sha256": "0c46947038724a06b6ab6ade77440bc8f789850a9111ba34aa8bd585ce0c2231"
+      },
+      "seconds": 286.393
+    },
+    "local": {
+      "result": {
+        "centers": [
+          45,
+          0,
+          4
+        ],
+        "checks": 8,
+        "header_sha256": "bfe4f3c78e1f55c3694c5af5dacfd942bc2e2a6c7d69506cf5b2258ee43905f8"
+      },
+      "seconds": 49.631
+    },
+    "original": {
+      "result": [
+        {
+          "exit_code": 0,
+          "group": "prior_6_3",
+          "seconds": 82.629
+        },
+        {
+          "exit_code": 0,
+          "group": "base_592",
+          "seconds": 82.714
+        },
+        {
+          "exit_code": 0,
+          "group": "additional_10",
+          "seconds": 599.892
+        },
+        {
+          "exit_code": 0,
+          "group": "boundary",
+          "seconds": 4.923
+        }
+      ],
+      "seconds": 779.578
+    },
+    "signed0": {
+      "result": {
+        "chamber": 0,
+        "nodes": 3252525,
+        "replays": [
+          {
+            "branch": 0,
+            "direct": 1494,
+            "from": 0,
+            "gram": 101045,
+            "interval": 4649,
+            "local": 0,
+            "lp": 887956,
+            "nodes": 1411725,
+            "order": 0,
+            "replay": "independent",
+            "retained": 23236,
+            "roots": 625035,
+            "run": "first0",
+            "seconds": 385.329,
+            "splits": 393345,
+            "status": "PASS",
+            "to": 625035,
+            "version": 2,
+            "weights": 66569600
+          },
+          {
+            "branch": 0,
+            "direct": 211,
+            "from": 0,
+            "gram": 393,
+            "interval": 20,
+            "local": 100,
+            "lp": 816824,
+            "nodes": 1615320,
+            "order": 0,
+            "replay": "independent",
+            "retained": 214,
+            "roots": 20204,
+            "run": "saved0",
+            "seconds": 478.928,
+            "splits": 797558,
+            "status": "PASS",
+            "to": 20204,
+            "version": 2,
+            "weights": 66416928
+          },
+          {
+            "branch": 0,
+            "direct": 58,
+            "from": 20204,
+            "gram": 51,
+            "interval": 14,
+            "local": 39,
+            "lp": 92088,
+            "nodes": 181516,
+            "order": 0,
+            "replay": "independent",
+            "retained": 24,
+            "roots": 3032,
+            "run": "second0p1",
+            "seconds": 32.6641,
+            "splits": 89242,
+            "status": "PASS",
+            "to": 23236,
+            "version": 2,
+            "weights": 7445392
+          },
+          {
+            "branch": 0,
+            "direct": 0,
+            "from": 0,
+            "gram": 0,
+            "interval": 0,
+            "local": 1,
+            "lp": 22100,
+            "nodes": 43964,
+            "order": 0,
+            "replay": "independent",
+            "retained": 0,
+            "roots": 238,
+            "run": "third0",
+            "seconds": 11.9778,
+            "splits": 21863,
+            "status": "PASS",
+            "to": 238,
+            "version": 2,
+            "weights": 1885325
+          }
+        ],
+        "retained": 0,
+        "status": "CLOSED"
+      },
+      "seconds": 926.581
+    },
+    "signed1": {
+      "result": {
+        "chamber": 1,
+        "nodes": 945418,
+        "replays": [
+          {
+            "branch": 1,
+            "direct": 77,
+            "from": 0,
+            "gram": 1454,
+            "interval": 10,
+            "local": 0,
+            "lp": 620850,
+            "nodes": 945418,
+            "order": 0,
+            "replay": "independent",
+            "retained": 0,
+            "roots": 299364,
+            "run": "first1",
+            "seconds": 346.58,
+            "splits": 323027,
+            "status": "PASS",
+            "to": 299364,
+            "version": 1,
+            "weights": 78094298
+          }
+        ],
+        "retained": 0,
+        "status": "CLOSED"
+      },
+      "seconds": 367.851
+    },
+    "signed2": {
+      "result": {
+        "chamber": 2,
+        "nodes": 2804036,
+        "replays": [
+          {
+            "branch": 2,
+            "direct": 191,
+            "from": 0,
+            "gram": 5167,
+            "interval": 4161,
+            "local": 0,
+            "lp": 1031534,
+            "nodes": 1545977,
+            "order": 0,
+            "replay": "independent",
+            "retained": 22577,
+            "roots": 581283,
+            "run": "first2",
+            "seconds": 486.223,
+            "splits": 482347,
+            "status": "PASS",
+            "to": 581283,
+            "version": 2,
+            "weights": 84059143
+          },
+          {
+            "branch": 2,
+            "direct": 0,
+            "from": 0,
+            "gram": 2,
+            "interval": 0,
+            "local": 3,
+            "lp": 231122,
+            "nodes": 456452,
+            "order": 0,
+            "replay": "independent",
+            "retained": 8,
+            "roots": 5818,
+            "run": "saved2",
+            "seconds": 145.678,
+            "splits": 225317,
+            "status": "PASS",
+            "to": 5818,
+            "version": 2,
+            "weights": 17783763
+          },
+          {
+            "branch": 2,
+            "direct": 0,
+            "from": 5818,
+            "gram": 8,
+            "interval": 0,
+            "local": 4,
+            "lp": 139523,
+            "nodes": 273545,
+            "order": 0,
+            "replay": "independent",
+            "retained": 0,
+            "roots": 5525,
+            "run": "second2p1",
+            "seconds": 64.9997,
+            "splits": 134010,
+            "status": "PASS",
+            "to": 11343,
+            "version": 2,
+            "weights": 11303225
+          },
+          {
+            "branch": 2,
+            "direct": 4,
+            "from": 11343,
+            "gram": 7,
+            "interval": 0,
+            "local": 3,
+            "lp": 146059,
+            "nodes": 285030,
+            "order": 0,
+            "replay": "independent",
+            "retained": 0,
+            "roots": 7116,
+            "run": "second2p2",
+            "seconds": 87.4504,
+            "splits": 138957,
+            "status": "PASS",
+            "to": 18459,
+            "version": 2,
+            "weights": 11949470
+          },
+          {
+            "branch": 2,
+            "direct": 1,
+            "from": 18459,
+            "gram": 0,
+            "interval": 2,
+            "local": 4,
+            "lp": 123313,
+            "nodes": 242522,
+            "order": 0,
+            "replay": "independent",
+            "retained": 0,
+            "roots": 4118,
+            "run": "second2p3",
+            "seconds": 53.9411,
+            "splits": 119202,
+            "status": "PASS",
+            "to": 22577,
+            "version": 2,
+            "weights": 10037878
+          },
+          {
+            "branch": 2,
+            "direct": 0,
+            "from": 0,
+            "gram": 0,
+            "interval": 0,
+            "local": 0,
+            "lp": 259,
+            "nodes": 510,
+            "order": 0,
+            "replay": "independent",
+            "retained": 0,
+            "roots": 8,
+            "run": "third2",
+            "seconds": 0.0999477,
+            "splits": 251,
+            "status": "PASS",
+            "to": 8,
+            "version": 2,
+            "weights": 18378
+          }
+        ],
+        "retained": 0,
+        "status": "CLOSED"
+      },
+      "seconds": 851.689
+    }
+  },
+  "status": "PASS"
+}

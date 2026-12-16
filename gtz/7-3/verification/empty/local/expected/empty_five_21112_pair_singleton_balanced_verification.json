@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "endpoint": "empty_five_21112_pair_singleton",
+  "balanced_pivot": [
+    2,
+    3,
+    4
+  ],
+  "all_maxvolume_pivots": [
+    [
+      2,
+      3,
+      4
+    ]
+  ],
+  "balance_scales": [
+    "1/2",
+    "1/2",
+    "133/1024",
+    "363/1024",
+    "363/1024",
+    "47/512",
+    "47/512"
+  ],
+  "balanced_diagonal_squares": [
+    "1",
+    "1",
+    "265335/262144",
+    "131769/131072",
+    "131769/131072",
+    "33135/32768",
+    "33135/32768"
+  ],
+  "direct_chart_conversion_gamma": "4121/4096",
+  "maximum_volume_box_radius": "1/64",
+  "verified_local_radius": "4121/262144",
+  "determinant_slope_lower_bound": "675366162416542047812552539158167603001/419537586169614072385264103400983756800",
+  "projection_difference_bound": "523165071/4024893440",
+  "minimum_center_shifted_gap": "13001/65536",
+  "normalization_bound": "238644154461068433/11258999068426240",
+  "growth_constant": "10720097816135588060516706970764565127/48414501378682594813681726788995288924160",
+  "previous_box_radius": "1/16384",
+  "improvement_factor": "256",
+  "center_chamber_gap_lower_bound": "3/50",
+  "canonical_center_count": 1,
+  "canonical_centers": [
+    [
+      [
+        [
+          1,
+          "18/25"
+        ],
+        [
+          1,
+          "18/25"
+        ],
+        [
+          1,
+          "3/5"
+        ]
+      ],
+      [
+        [
+          1,
+          "18/25"
+        ],
+        [
+          1,
+          "18/25"
+        ],
+        [
+          1,
+          "3/5"
+        ]
+      ],
+      [
+        [
+          1,
+          "3/5"
+        ],
+        [
+          1,
+          "3/5"
+        ],
+        [
+          0,
+          "0"
+        ]
+      ],
+      [
+        [
+          1,
+          "3/5"
+        ],
+        [
+          1,
+          "3/5"
+        ],
+        [
+          0,
+          "0"
+        ]
+      ]
+    ]
+  ],
+  "seconds": 1.9030272960662842,
+  "scope": "Exact balanced-chart local certificate and direct maximum-volume coordinate bound; does not establish global GTZ exclusion."
+}

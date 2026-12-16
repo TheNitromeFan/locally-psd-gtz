@@ -1,0 +1,1 @@
+{"status":"CLOSED_INPUT_RANGE_OR_RETAINED","branch":1,"start":0,"goal_end":299364,"roots":299364,"nodes":945418,"retained":0,"splits":323027,"gram":1454,"local":0,"order":0,"empty":10,"direct":77,"lp":620850,"extra_depth":16,"max_cost":2041,"seconds":507.879}

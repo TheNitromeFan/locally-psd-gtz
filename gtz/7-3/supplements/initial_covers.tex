@@ -1,0 +1,680 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\title{Initial interval covers for real GTZ$(7,3)$}
+\author{}
+\date{12 December 2026}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\maketitle
+The three charts in the main proof reduce the empty and singleton marked
+families to $1{,}505{,}682$ closed boxes for the signed Pl\"ucker calculation.
+We give the exchange inequalities, interval tests and queue partitions used in that
+reduction. In the chart descriptions the row indices start at zero.
+A pivot $J$ of maximum absolute determinant fixes the three rows of $Y_J$ to the
+identity by a change of basis. The four remaining rows form $X$.
+
+\section{Marked exchange inequalities and a matrix refinement}
+
+Let $U\in\mathbb R^{7\times3}$ have orthonormal columns, write its rows
+as column vectors $u_i$, and let $A$ be a marked triple.  Thus
+$B_A=\sum_{a\in A}u_au_a^{\mathsf T}$ has eigenvalues
+$0\le\alpha,\beta<1/7<\gamma\le1$.  In the generic counterexample
+reduction every ordinary triple minor is nonzero.  Write
+$P=UU^{\mathsf T}$, $C=[7]\setminus A$ and extend $p_{abc}=\det U_{abc}$ alternatingly,
+with $p_{abc}=0$ when indices repeat.
+
+\paragraph{Twelve scalar exchange inequalities.}
+For each $\{a,b\}\subset A$ and $c\in C$,
+\[
+\boxed{\quad
+ \sum_{\ell\in C\setminus\{c\}}
+       (p_{ac\ell}^2+p_{bc\ell}^2)>6p_{abc}^2.
+\quad}
+\]
+Indeed, use the invertible chart with pivot rows $a,b,c$.  If $x$ is
+the chart row of the third member of $A$, and $z_1,z_2,z_3$ are the
+other three nonpivot rows, the restriction to the first two coordinates
+of $7Y_A^{\mathsf T}Y_A-Y^{\mathsf T}Y$ is
+\[
+ H=6I_2+6vv^{\mathsf T}-\sum_{\ell=1}^3w_\ell w_\ell^{\mathsf T},
+ \qquad v=x[12],\quad w_\ell=z_\ell[12].
+\]
+The full matrix has two negative eigenvalues, so its two-dimensional
+restriction has a negative direction.  Hence
+$\lambda_{\max}(\sum_\ell w_\ell w_\ell^{\mathsf T})>6$, and its trace
+is greater than six.  Cramer's rule gives the displayed inequality.
+This proof uses no maximum-volume assumption.
+
+\paragraph{Four inequalities obtained with a better metric.}
+The same argument gives
+$\lambda_{\max}((I+vv^{\mathsf T})^{-1/2}
+ (\sum_\ell w_\ell w_\ell^{\mathsf T})
+ (I+vv^{\mathsf T})^{-1/2})>6$.
+Taking its trace and clearing $1+\|v\|^2$ yields
+\[
+ \sum_\ell\bigl(\|w_\ell\|^2+\det(v,w_\ell)^2\bigr)
+ >6(1+\|v\|^2).
+\]
+After Cramer's rule this is independent of the selected pair $a,b$:
+\[
+\boxed{\quad
+ \sum_{i\in A}\sum_{\ell\in C\setminus\{c\}}p_{ic\ell}^2
+ >6\sum_{\{a,b\}\subset A}p_{abc}^2,
+ \qquad c\in C.
+\quad}
+\]
+Summing these four inequalities gives $2A_1(A)>6A_2(A)$.
+The individual inequalities are not inferred solely from that sum.
+
+\paragraph{A positive semidefinite matrix of quadratic Pl\"ucker forms.}
+Define the symmetric $7\times7$ matrix
+\[
+ R_{cd}(p)=
+ \sum_{i\in A}\sum_{\ell\in C}p_{ic\ell}p_{id\ell}
+ -6\sum_{\{a,b\}\subset A}p_{abc}p_{abd}.
+\]
+Then
+\[
+\boxed{\quad R(p)=U\bigl((\operatorname{tr}B_A)I_3
+                   -B_A-8\operatorname{adj}(B_A)\bigr)U^{\mathsf T}
+             \succeq0.\quad}
+\]
+For the identity, first sum the determinant products over all seven
+indices $\ell$.  Since $\sum_\ell u_\ell u_\ell^{\mathsf T}=I_3$,
+the vector-product identity gives
+\[
+ \sum_{i\in A,\ell\in[7]}p_{ic\ell}p_{id\ell}
+ =P_{cd}\operatorname{tr}B_A-\sum_{i\in A}P_{ci}P_{id}.
+\]
+The part with $\ell\in A$ is twice
+$\sum_{\{a,b\}\subset A}p_{abc}p_{abd}$.
+The latter sum is $u_c^{\mathsf T}\operatorname{adj}(B_A)u_d$
+by the adjugate Cauchy--Binet identity.  This proves the formula.
+
+The three eigenvalues of the bracket are
+$\alpha+\beta-8\alpha\beta$,
+$\alpha+\gamma-8\alpha\gamma$, and
+$\beta+\gamma-8\beta\gamma$.
+For any low eigenvalue $0\le b<1/7$ and any other eigenvalue $0\le g\le1$,
+\[
+ b+g-8bg=b(1-g)+g(1-7b)\ge0.
+\]
+Every pair contains a low eigenvalue.  Under full spark all three
+eigenvalues of $B_A$ are positive, so these expressions are strictly
+positive.  Thus the bracket is positive definite and $R$ is positive
+semidefinite of rank three.  In particular all seven diagonal entries
+are strictly positive, because full spark also makes every row nonzero.
+Replacing the strict spectral hypotheses by
+$0\le\alpha,\beta\le1/7$ and $0\le\gamma\le1$ retains positive
+semidefiniteness, but need not retain strict positivity.
+
+For $c\in C$, $R_{cc}>0$ gives the four inequalities above.  For
+$c\in A$, the other three diagonal inequalities are
+\[
+ \sum_{i\in A\setminus\{c\}}\sum_{\ell\in C}p_{ic\ell}^2
+ >6p_A^2.
+\]
+
+\section{Uniform Gram tests on a coordinate box}
+Let $Y$ be the identity-pivot chart frame, $G=Y^TY\succ0$, and
+$P=YG^{-1}Y^T$. For a triple $I$, put $K_I=7Y_I^TY_I-G$.
+The matrices $P[I]=Y_IG^{-1}Y_I^T$ and
+$G^{-1/2}Y_I^TY_IG^{-1/2}$ have the same eigenvalues. Hence
+$K_I\succeq0$ implies $\lambda_{\min}(P[I])\geq1/7$.
+This excludes a strict counterexample, including the equality case.
+It is not a rejection of every weak necessary-inequality point.
+
+Suppose entrywise intervals $L_{ij}\leq K_{ij}\leq U_{ij}$ hold
+uniformly and symmetrically on a coordinate box. Two sufficient tests are:
+\[
+ A_{ii}=L_{ii},\qquad A_{ij}=-\max(|L_{ij}|,|U_{ij}|),\quad i\ne j,
+\]
+and
+\[
+ B_{ii}=2L_{ii}-\sum_{j\ne i}(U_{ij}-L_{ij}),\qquad
+ B_{ij}=L_{ij}+U_{ij},\quad i\ne j.
+\]
+If $A\succeq0$, then $z^TKz\geq|z|^TA|z|\geq0$.
+For the second test, write $K=C+E$, where $C=(L+U)/2$ and
+$|E_{ij}|\leq R_{ij}=(U_{ij}-L_{ij})/2$. The inequality
+$2|z_i z_j|\leq z_i^2+z_j^2$ gives
+\[
+ E\succeq-\operatorname{diag}\Bigl(\sum_jR_{ij}\Bigr),\qquad
+ K\succeq B/2.
+\]
+Thus $B\succeq0$ also suffices. It equals $2K$ on point boxes.
+Neither test dominates the other in general. For either symmetric
+$3\times3$ test matrix, nonnegativity of all seven principal minors is
+exactly the PSD criterion; diagonal and determinant checks alone do not
+suffice.
+
+With scaled coordinates $z=Sx$, the entries are integer intervals:
+\[
+ S^2(K_I)_{ab}=(7\mathbf1_{p_a\in I}-1)S^2\delta_{ab}
+ +\sum_{r=1}^4(7\mathbf1_{x_r\in I}-1)z_{ra}z_{rb}.
+\]
+Use exact square intervals when $a=b$ and product intervals otherwise.
+All coefficients are 6 or $-1$. The diagonal interval endpoints lie
+between $-5S^2$ and $18S^2$ conservatively, and off-diagonal absolute
+bounds are at most $19S^2$. For an accepted absolute-comparison test,
+its determinant expression has absolute-sum bound $39044S^6<2^{112}$
+when $S=65536$. For the midpoint test, conservative entry bounds are
+$|B_{ii}|\leq112S^2$, $|B_{ij}|\leq38S^2$, so every determinant
+expression is below $2^{118}$. After its diagonal nonnegativity check,
+$0\leq B_{ii}\leq36S^2$ yields the sharper bound $2^{115}$.
+All minor products must be widened to signed 128-bit arithmetic before multiplication.
+These certificates require no propagated scalar constraints and apply
+to any of the 35 triples.
+
+\section{Tightening the intervals by the pivot trace bound}
+Every strict counterexample has $\|X\|_F^2>6$, by the pivot Gram
+identity.  For a current box with integer endpoints $l_i,u_i$ divided
+by $S=65536$, let
+\[
+ M_i=\max(l_i^2,u_i^2),\qquad U=\sum_iM_i.
+\]
+If $U\le6S^2$, the existing Frobenius test excludes the box.  Otherwise
+each surviving point necessarily satisfies
+\[
+ (Sx_i)^2>6S^2-\sum_{j\ne i}M_j=:R_i.
+\]
+When $R_i>0$ and the coordinate interval has fixed sign, this gives a
+valid interval contraction.  Define $m_i=\lfloor\sqrt{R_i}\rfloor$.
+For a nonnegative interval increase its lower endpoint to at least
+$m_i$; for a nonpositive interval decrease its upper endpoint to at
+most $-m_i$.  A sign-straddling interval is retained without this
+lower-bound contraction.  The floor, rather than the ceiling, is
+essential because the chart variables are continuous and are not
+restricted to the endpoint grid.  Strictness is relaxed when storing
+the new closed box.
+
+For $U>6S^2$, $R_i\le M_i\le S^2$.  Thus the exact integer binary
+square-root search has a fixed finite range.  The Python coverage
+checker independently uses arbitrary-precision \texttt{isqrt} and
+checks $m_i^2\le R_i<(m_i+1)^2$.
+
+The search first applies the valid singleton symmetry orderings,
+then this trace contraction, then reapplies the same orderings.
+It logs the resulting box.  Independent replay reconstructs these
+steps from the parent box before checking any exclusion or split.
+Counters for changed nodes and changed coordinates must agree with
+the recorded report.  Every removed point violates a necessary
+counterexample condition or an admissible chamber ordering.
+No additional rejection computation is required at an unchanged
+split node; the trace contraction itself costs only twelve endpoint
+square calculations and integer square roots.
+
+\section{Chart 0. Empty marked family}
+The initial chart has pivot $345$ with free rows $0126$.
+The signed calculation relabels these lists in order to $012$ and $3456$.
+This leaves the $4\times3$ free matrix $X$ unchanged.
+Independent row and column sign changes make its first row and column nonnegative.
+Row and column permutations place a largest absolute entry at the upper left,
+order the last two entries in the first row, and order the last three entries in
+the first column, in each case from largest to smallest. All ties are allowed.
+The integer endpoints have grid denominator $65536$.
+
+The local certificates prove the following maximum-volume chart radii: $1/128$ for the twelve
+\texttt{22111\_same\_pair} centers, and $1/64$ for the
+twelve \texttt{21211\_separate\_pairs} centers and the one
+\texttt{21112\_pair\_singleton} center.  The twenty
+tetrahedral centers retain radius $1/256$.  The exact centers are
+unchanged, and all maximum-volume pivots are covered by the local
+bridge verifications.
+
+The initial breadth-first search visits one million nodes with three
+linear propagation passes.  It rejects 187,483 boxes and retains
+625,035 unresolved boxes, reaches depth 23, and has no grid-limited
+leaves.  The local rule is enabled but does not fire on these initial boxes.
+All retained boxes pass to the signed verification.
+
+\section{Chart 1. Singleton with one shared pivot row}
+Fix the unique marked triple $A=\{0,1,2\}$ and a maximum-volume pivot
+$J=\{2,3,4\}$.  The pivot rows of $Y$ are $I_3$; its rows $0,1,5,6$
+are, in this order, the four rows $a,b,c,d$ of $X$.
+Put $G=Y^{\mathsf T}Y=I_3+X^{\mathsf T}X$, $N=\det G$, and
+$q_I=\det(Y_I)^2$.  Then $q_J=1$, $N=\sum_Iq_I$, and maximum volume
+gives $|x_{rs}|\le1$ and $q_I\le1$ for all $I$.
+This chart covers the singleton subcase $|A\cap J|=1$.
+It does not cover the remaining overlap-zero subcase.
+
+\subsection{Restricted symmetry chamber}
+The permutation group preserving both $A$ and $J$ has order eight:
+swap $a,b$; swap $c,d$; and swap columns $1,2$.  Column zero is marked
+and cannot be exchanged with these two columns.  There are also
+$2^{4+3-1}=64$ independent row/column sign actions on $X$.
+After a sign gauge, the first row and first column are nonnegative.
+The permitted row swaps arrange $a_0\ge b_0$ and $c_0\ge d_0$.
+Regauge columns 1 and 2 to make the new first row nonnegative, then
+swap those columns to arrange $a_1\ge a_2$.  These operations preserve
+the first-column orderings and all counterexample conditions.
+For generic matrices these choices are unique.  The closed chamber
+covers zero entries and ties by taking limits and a constant subsequence
+of the finite symmetry actions.  Its Euclidean volume is
+$2^{12}/(64\cdot8)=8$.
+
+The initial enclosing rectangle has its six first-row/first-column
+coordinates in $[0,1]$ and its six remaining coordinates in $[-1,1]$,
+so its volume is $64$.  The only subsequent symmetry contractions are
+$a_0\ge b_0$, $c_0\ge d_0$, and $a_1\ge a_2$.
+In particular there is no global-largest-entry condition on $a_0$.
+The exact audit constructs the eight permutations, verifies closure,
+checks preservation of $A,J$ and every scalar row, and checks the full
+512-element action on a generic rational chart.  The preceding argument
+supplies the general chamber-covering proof.
+
+\subsection{Necessary polynomial inequalities}
+For every triple $T$, Cauchy--Binet gives the exact identity
+\[
+ L_T=\det(7Y_T^{\mathsf T}Y_T-G)
+     =\sum_I(-1,6,-36,216)_{|I\cap T|}q_I.
+\]
+The singleton branch requires $L_A\ge0$ and $-L_T\ge0$ for $T\ne A$.
+These nonstrict conditions contain the generic strict-counterexample
+branch.  The independent checker expands all thirty-five identities
+as integer-coefficient polynomials in this precise row layout.  It also
+checks $q_J=1$, $N=\det G$, and
+\[
+ \sum_{|I\cap J|=2}q_I=\|X\|_F^2.
+\]
+
+The complete staged list contains 356 unique primitive rows $Hq\ge0$.
+It includes the determinant signs; the marked second shifted
+elementary-symmetric condition; leverage, triple-trace and pair
+conditions; the marked trace and pair restrictions; disjoint marked
+complement bounds; all existing spectral-box facets; the general and
+high disjoint middle-eigenvalue upper bounds; twelve marked exchanges;
+four strengthened exchanges; the other three diagonal entries of the
+marked exchange PSD matrix; the marked spectral-gap scalar; 34
+maximum-volume rows $q_J-q_I\ge0$; and the pivot Gram trace row.
+The main proof derives the spectral bounds, and Section~1 gives the marked exchanges.
+
+For clarity, the scalar spectral-gap row has overlap coefficients
+$(-13,8,372,-4752)$ and corresponds to
+\[
+ -13+21e_1(B_A)+343e_2(B_A)-5831e_3(B_A)\ge0.
+\]
+It is multi-affine in the eigenvalues and nonnegative at all eight
+corners of $[0,1/7]^2\times[13/21,1]$.  The other spectral facets
+are checked at all eighty associated corner/facet pairs.  These
+finite corner tests prove the inequalities on their entire boxes by
+multi-affine interpolation.  They do not themselves prove the earlier
+spectral bounds defining those boxes.
+
+\subsection{Global pivot Gram exclusions}
+Writing $Q=YG^{-1/2}$ gives
+\[
+ \sigma_{\min}(Q_J)^2
+ =\frac{1}{1+\lambda_{\max}(X^{\mathsf T}X)}.
+\]
+Hence any whole-box certificate of $X^{\mathsf T}X\preceq6I$ excludes
+a strict counterexample by certifying the smallest singular value.
+This is distinct from the maximum-volume overlap lemma, which only
+bounds the middle eigenvalue and excludes marked triples.
+The four sufficient tests are
+Frobenius norm, the three-by-three Gram row-sum bound, the four-by-four
+Gram row-sum bound, and all seven principal minors of the three-by-three
+comparison matrix.  See Section~2 for the comparison test.
+A strict counterexample also necessarily has
+\[
+ \sum_{|I\cap J|=2}q_I-6q_J>0;
+\]
+its nonstrict relaxation is included in the linear rows.
+
+No local endpoint neighborhood is removed in this chart.  The known
+singleton endpoints fail the overlap-one maximum-volume requirement;
+this fact does not classify all possible weak endpoints.
+
+\subsection{Exact arithmetic and retained coverage}
+All box endpoints use denominator $S=65536$.  Determinant endpoints
+are bounded by $6S^3<2^{63}$.  Squared minors and all subsequent
+operations use signed 128-bit integers.  The largest linear row has
+one-norm $9412$, and $9412S^6<2^{127}$; the Gram comparison determinant
+bound is $632S^6<2^{127}$.  Independent replay uses arbitrary-precision
+integers and exact fractions, with no floating-point rejection.
+
+The search uses outward-rounded linear propagation in the squared-minor
+intervals, preserving their interpretation as continuous variables.
+Every split, symmetry contraction, exclusion and grid-limited leaf is
+recorded.  Replay reconstructs the queue and requires exact agreement
+with the saved frontier.  Unvisited and grid-limited boxes remain in
+that frontier.  The sum of their Euclidean box volumes is an upper
+bound for the unresolved region; division by the initial rectangle's
+volume 64 is not a fraction of the chamber of volume 8.
+
+\section{Factored interval bounds for the marked Schur condition}
+Let $K=7Y_A^{\mathsf T}Y_A-G$ and partition it by the marked pivot
+coordinate as
+\[
+ K=\begin{pmatrix}k&v^{\mathsf T}\\v&D\end{pmatrix}.
+\]
+With $a,b,c,d$ the free rows defined in Section~5, the first diagonal entry satisfies
+\[
+ k=4+6a_0^2+6b_0^2+(1-c_0^2)+(1-d_0^2)\ge4 .
+\]
+Congruence eliminates $v$ and preserves inertia, so the two negative
+eigenvalues of a strict marked triple imply
+$D-vv^{\mathsf T}/k\prec0$.  Consequently
+\[
+ B=vv^{\mathsf T}-kD\succ0,
+\]
+and $B\succeq0$ is necessary on the weak closure.
+
+For a fixed integer vector $w=(u,v)$, define the scalar linear forms
+$\ell_r=u x_{r1}+v x_{r2}$ and the row weights
+$\eta=(6,6,-1,-1)$.  Then
+\[
+ k=6+\sum_r\eta_r x_{r0}^2,\qquad
+ z=\sum_r\eta_r x_{r0}\ell_r,\qquad
+ t=-\|w\|^2+\sum_r\eta_r\ell_r^2,
+ \qquad w^{\mathsf T}Bw=z^2-kt.
+\]
+The exact verifier expands this factored expression and the matrix
+quadratic form independently for all eight directions
+\[
+ (1,0),(0,1),(1,1),(1,-1),(1,2),(1,-2),(2,1),(2,-1).
+\]
+Each identity is degree four in the twelve chart coordinates.
+
+On a box, ordinary interval arithmetic supplies $k^-,t^-$ and an
+interval $[z^-,z^+]$.  If $t^-\le0$ the implementation does not use
+this direction.  Otherwise $k^-\ge4$ and
+\[
+ w^{\mathsf T}Bw\le
+ \max((z^-)^2,(z^+)^2)-k^-t^-.
+\]
+A strictly negative right-hand side excludes the entire box.
+The independent Python checker computes the minimum of all four
+endpoint products for the interval $kt$, including sign cases, and
+verifies the recorded direction.  Thus its bound does not rely on
+silently assuming a positive interval product.
+
+With grid denominator $S=65536$, the intermediate intervals $k,z,t$
+have denominator $S^2$.  Their numerators have absolute bounds
+$18S^2$, $42S^2$, and $131S^2$, respectively, within signed 64-bit
+range.  The final expression has denominator $S^4$ and conservative
+numerator bound $4122S^4<2^{127}$; its products use signed 128-bit
+arithmetic.  The bounds and eight polynomial identities pass the
+standard-library exact audit.
+
+The full node ledger and unresolved frontier are retained.  As before,
+safe splits and retained boxes need no proof that every possible
+rejection failed.  Coverage requires that every actual exclusion is
+valid, each split covers its parent after valid chamber contraction,
+and the final frontier equals the remaining search queue and terminal
+boxes.  Finite fixed directions are only sufficient rejection tests;
+they are not a complete test of the Schur matrix PSD condition.
+
+\section{Squared-minor feedback with independently checked witnesses}
+This stage preserves the singleton overlap-one chart, symmetry chamber,
+356 necessary scalar rows, Gram and Schur exclusions, and initial trace
+contraction described above.  It adds at most two
+squared-minor feedback phases per visited box.  Every unprocessed or
+grid-limited box remains in the saved frontier.
+
+\paragraph{Recorded scalar-bound implications.}
+Write the integer-scaled squared-minor bounds as
+$l_i\le Q_i\le u_i$, where $Q_i=S^6q_i$ and $S=65536$.
+For a necessary row $\sum_i h_iQ_i\ge0$, let
+\[
+ U=\sum_{h_i>0}h_i u_i+\sum_{h_i<0}h_i l_i.
+\]
+For $h_i=c>0$, the row implies
+$Q_i\ge u_i-U/c$.  A recorded integer lower bound $L$ is therefore
+valid whenever $cL\le cu_i-U$.  For $h_i=-a<0$, the row implies
+$Q_i\le l_i+U/a$; a recorded upper bound $V$ is valid whenever
+$aV\ge al_i+U$.  Each update must also be monotone and leave a
+nonempty interval.  The verifier checks these implications directly
+using arbitrary-precision integers.  It does not assume that the
+discovery program chose the best bound, nor that a continuous $Q_i$
+must lie on the integer grid.  Reusing a larger earlier upper bound
+$U$ only weakens either update and is safe.
+
+Only phases that actually shrink chart coordinates are recorded.
+Each witness contains a node label, consecutive phase number, and a
+sequence of row/index/side/value records.  Replay starts from freshly
+computed raw squared-minor intervals for the phase's current box and
+checks each cited implication.  This avoids rescanning all 356 rows
+at every split node.  A witness is rejected if a scalar contradiction
+is concealed inside it; such boxes must instead have an explicit
+verified exclusion.
+
+\paragraph{Outward conversion to chart-coordinate bounds.}
+Replacing pivot row $j$ by nonpivot row $r$ gives a squared minor
+$q_I=x_{rj}^2$.  For $z=Sx_{rj}$, a certified squared-minor interval
+therefore gives
+\[
+ \frac{l_I}{S^4}\le z^2\le\frac{u_I}{S^4}.
+\]
+Intersect $z$ with the absolute upper bound
+$|z|\le\lceil\sqrt{u_I/S^4}\rceil$.  On a fixed-sign interval one
+may also use $|z|\ge\lfloor\sqrt{l_I/S^4}\rfloor$.
+The upper ceiling and lower floor deliberately retain possible
+continuous values between the exact radical and its grid endpoint.
+No lower absolute bound is imposed on a sign-straddling interval.
+The checker uses integer square roots and verifies the defining
+integer inequalities, so no floating-point comparison enters.
+
+After each coordinate update the permitted chamber orderings are
+reapplied.  If this intersection is empty, the resulting order
+exclusion is valid because every preceding contraction retained all
+possible counterexamples.  Otherwise the next phase or ordinary
+interval test acts on the contracted box.  Replay reconstructs this
+entire sequence before comparing the node with the search ledger.
+
+Every witness must be consumed exactly once, in its node's visit order;
+phase numbers begin at zero and stay within the declared limit.  All
+contraction counters and witness-file hashes are checked, together
+with all exclusions, split unions, node labels and the entire final
+frontier.  A nonempty frontier still prevents a global exclusion.
+
+\paragraph{Arithmetic range.}
+The scalar updates use the existing $9412S^6<2^{127}$ row bound.
+The exchange intervals satisfy $0\le l_I\le u_I\le S^6$, so the
+integer square-root input $\lfloor u_I/S^4\rfloor$ is at most $S^2$.
+Root comparisons multiply by $S^4$ in signed 128-bit arithmetic and
+are bounded by $(S+1)^2S^4<2^{127}$.  Witnesses store these exact
+integers in decimal; the independent checker uses unbounded integers.
+
+\section{Contraction from a squared two-by-two minor}
+Write the four scaled chart coordinates as $(a,b,c,d)$ and put
+$\Delta=ad-bc$. Chart coordinates are continuous real numbers despite
+integer interval endpoints. If the coordinate grid scale is $S$, replacing
+two identity-pivot rows gives $p_I=\pm\Delta/S^2$. Thus the squared-minor
+scale used by the existing verifier is
+\[
+ Q_I=S^6p_I^2=S^2\Delta^2.
+\]
+Assume previously certified bounds $0\leq Q_{\rm lo}\leq Q_I\leq
+Q_{\rm hi}\leq S^6$. Define
+\[
+ L=\left\lfloor\sqrt{Q_{\rm lo}/S^2}\right\rfloor,\qquad
+ U=\left\lceil\sqrt{Q_{\rm hi}/S^2}\right\rceil.
+\]
+These are conservative bounds on the absolute determinant. The lower
+floor and upper ceiling are essential for continuous coordinates; an
+integer-grid assumption on the unknown point would be invalid.
+
+\paragraph{Determinant sign and coordinate division.}
+Compute exact outward product intervals $A=[a][d]$, $C=[b][c]$, and
+$D=A-C$. If $D_{\rm lo}\geq0$, intersect $D$ with $[L,U]$; if
+$D_{\rm hi}\leq0$, intersect it with $[-U,-L]$; otherwise intersect with
+$[-U,U]$. In a sign-straddling interval the forbidden interior gap cannot
+be imposed without branching. An empty intersection excludes the box.
+For the resulting interval $D'$, use
+\[
+ ad\in C+D',\qquad bc\in A-D'.
+\]
+To update one factor, divide its product target by the interval of the
+other factor only if that denominator interval is strictly positive or
+strictly negative. The image of a rectangle under division by a nonzero
+fixed-sign denominator has extrema among its four endpoint quotients.
+Take the floor of the minimum quotient and the ceiling of the maximum,
+then intersect with the existing coordinate interval. A denominator
+interval containing zero, even at an endpoint, must be skipped.
+
+The reference recomputes $A,C,D$ before each coordinate update, in order
+$a,d,b,c$. Every step contains every feasible point of the preceding box,
+so sequential updates preserve coverage. An empty determinant or quotient
+intersection may be encoded deterministically as $[1,0]$ at the current
+entry and terminates contraction. The representation of an already
+proved empty box is immaterial. All 18 two-by-two minors are processed
+in lexicographic row-pair/column-pair order, stopping on emptiness.
+
+\paragraph{Integer arithmetic bounds.}
+At $S=65536$, the square-root input can equal $S^4=2^{64}$, and the root
+can equal $S^2=2^{32}$. The old single-coordinate root routine, returning
+a signed 32-bit value, cannot be reused. Binary-search endpoints need
+64 bits and midpoint-square/root comparisons need explicitly widened
+128-bit multiplication. The largest conservative comparison
+$(S^2+1)^2S^2$ is below $2^{97}$, hence below signed-128 capacity.
+
+Coordinate products have absolute value at most $S^2$, raw determinant
+endpoints at most $2S^2$, and the root-clipped determinant at most $S^2$.
+Product targets are therefore bounded by $2S^2$. After sign-normalizing
+denominators, rational endpoint comparisons have cross-products bounded
+by $2S^3<2^{63}$. Raw quotient endpoints can still reach $2S^2=2^{33}$,
+so they must remain in 64- or 128-bit integers until after intersection
+with the current coordinate bounds and empty-box detection. Casting
+them to signed 32 bits first is unsafe. Every multiplication used to
+form $S^2$ or a product must be widened before the multiplication.
+
+For a positive denominator, C++ truncation-toward-zero division is
+converted to a floor by subtracting one when the remainder is negative,
+and to a ceiling by adding one when the remainder is positive. A negative
+denominator is first normalized by negating both numerator and denominator.
+
+\paragraph{Zero-update witnesses are necessary.}
+Consider the scaled chart rows
+\[
+ (S,S,0),\quad(S,t,0),\quad(S,S,0),\quad(S,S,0),\qquad -S\leq t\leq0.
+\]
+The first two rows and columns have $\Delta=St-S^2$. The raw lower
+squared-minor bound and maximum-volume upper clipping both equal $S^6$,
+so the determinant is forced to $-S^2$, and division forces $t=0$.
+Single-exchange feedback does not contract this box and no scalar-row
+bound update is needed. The box lies in the stated symmetry chamber;
+its surviving endpoint satisfies every maximum-volume minor bound.
+No claim of feasibility for all other branch constraints is intended.
+The new witness parser must therefore permit a phase with zero scalar
+updates, while still verifying fresh minor bounds and a real coordinate
+contraction. A phase with no coordinate change remains unnecessary.
+
+\section{Rational combinations of the singleton inequalities}
+Let $H_1,\dots,H_{356}\in\mathbb Z^{35}$ be the previously verified
+singleton overlap-one necessary inequalities, with $H_hq\geq0$.
+For any nonnegative rational multipliers $\lambda_h$, the row
+\[
+ r=\sum_{h=1}^{356}\lambda_h H_h
+ \quad\hbox{satisfies}\quad rq\geq0.
+\]
+Suppose independently checked interval contractions give
+$l_i\leq S^6q_i\leq u_i$, where $S=65536$. Then
+\[
+ S^6rq\leq U(r;l,u):=
+ \sum_{r_i>0}r_i u_i+\sum_{r_i<0}r_i l_i.
+\]
+An exact negative value of $U$ excludes the entire contracted box.
+The contractions preserve every admissible point in its original
+frontier box. Hence such a certificate also excludes that original box
+within the necessary-constraint set.
+
+Numerical linear programming is used only to discover multipliers.
+Each program maximizes a common margin $\eta$ subject to
+$(H_h/\|H_h\|_\infty)q\geq\eta$ and the exported bounds.
+Dual weights are converted back to the original integer rows, rounded
+to nonnegative integers at a selected common scale, and aggregated.
+The aggregate row and its multipliers are divided by the greatest common
+divisor of the aggregate coefficients. Every accepted certificate is
+then verified by exact rational summation and an exact integer support
+bound. Neither numerical infeasibility nor a negative floating-point
+margin is accepted as a certificate on its own.
+
+The overlap-one calculation uses sixteen such rows in addition to the
+$356$ base rows. Each coefficient has absolute value at most $531067$,
+and the row $\ell^1$ norm is at most $1698717$. Thus the absolute
+support is at most $1698717S^6<2^{127}$ on the scaled intervals $[0,S^6]$.
+
+\section{The four passes over chart 1}
+\paragraph{Replay induction.}
+At every visited node the checker first recomputes each chamber and
+trace contraction. The latter uses $\|X\|_F^2>6$ for a bad pivot;
+integer square-root floors enlarge the exact lower absolute bound.
+It recomputes squared-minor intervals from all six determinant terms,
+verifies each nonnegative linear-row implication in the recorded
+bound chain, and replays the single-exchange or two-minor contractors.
+It verifies every logged rejection with arbitrary-precision integers.
+A split replaces a box by the union of two closed subboxes; the common
+face is present in both. Unvisited and terminal boxes are retained.
+Thus induction on the ledger proves coverage of all initial feasible
+points by the final frontier. The checker need not prove that a split
+was the earliest possible action or that every failed test really failed.
+
+\paragraph{Four exact stages.}
+The first stage visits 623291 nodes from the full chamber and retains
+260872 boxes. The second visits precisely these roots once and retains
+238510 boxes. The third visits the first 231597 roots of that FIFO
+queue, retaining 6913 unvisited roots followed by 292386 children.
+The fourth verifies those 6913 roots against both the end of the third
+stage's original input and the beginning of its saved frontier, visits
+each once, and retains 6978 children. Concatenating the untouched
+292386 children with these 6978 children, and resetting only record
+IDs, yields 299364 boxes. Every bridge is checked exactly by the
+launcher and by pinned byte hashes. Total visits are 1122673.
+
+\section{Chart 2. Singleton disjoint from the pivot}
+Let $Y_{345}=I_3$ and write the remaining rows, in order $0,1,2,6$, as
+$X=\binom{A}{d}$, with $A\in\mathbb R^{3\times3}$ the marked rows.
+Maximum volume gives $|x_{ij}|\le1$ and every squared chart minor at
+most one. The legal symmetry group permutes the three marked rows and
+the three pivot columns and changes row and column signs. It has
+$36\cdot64$ actions on a generic chart. A chamber requires the first
+row and column nonnegative, $a_{00}=\max_{0\le i,j<3}|a_{ij}|$,
+$a_{01}\ge a_{02}$ and $a_{10}\ge a_{20}$. The fourth row has no order
+relation to the marked rows. The generic chamber volume before further
+inequalities is $64/36=16/9$.
+
+The pivot compression is $(I+X^TX)^{-1}$. A strict counterexample thus
+requires $\lambda_{\max}(X^TX)>6$, hence $\|X\|_F^2>6$.
+Since $\|d\|^2\le3$, this implies $\|A\|_F^2>3$ and
+$a_{00}^2>1/3$. On the grid $z=Sx$, $S=65536$, start the first coordinate
+at $\lfloor S/\sqrt3\rfloor$; this is outward rounding for continuous
+coordinates. The initial box is intersected with the chamber at every
+node. The necessary norm inequality may also raise lower absolute
+bounds for coordinates whose current signs are fixed.
+
+For the marked triple the established branch condition is at most one
+positive direction of
+\[
+K=7A^TA-(I+A^TA+d^Td)=6A^TA-I-d^Td.
+\]
+Moreover
+$k=K_{00}\ge6a_{00}^2-1-d_0^2>1-d_0^2\ge0$.
+Writing $K=\left(\begin{smallmatrix}k&v^T\\v&D\end{smallmatrix}\right)$,
+Sylvester inertia gives $D-vv^T/k\preceq0$, so
+$B=vv^T-kD\succeq0$. For any fixed rational two-vector $w$, a negative
+uniform upper bound for $(v^Tw)^2-k(w^TDw)$ excludes the whole box.
+The implementation uses full four-corner interval products: the box's
+lower bound for $k$ need not be positive after outward rounding.
+Any uniformly positive definite $2\times2$ principal submatrix of $K$
+also contradicts the marked inertia condition.
+
+The pivot Gram tests independently exclude boxes on which
+$X^TX\preceq6I$, including equality. Squared-minor constraints are the
+previously proved intrinsic singleton spectral, leverage, gap and
+exchange inequalities, together with maximum-volume and pivot-trace
+conditions. They are regenerated with pivot $345$; overlap-one LP cuts
+are not imported. Every use is an exact interval upper-support test.
+
+The coverage ledger records each chamber/norm contraction, rejection,
+split and retained terminal box. The independent checker uses arbitrary
+precision integers and reconstructs the complete queue and frontier.
+Splitting or retaining a box need not establish that all available
+rejection tests fail. After one million node visits, $581{,}283$ boxes remain.
+Every retained box, including any zero-volume box, passes to the signed verification.
+\end{document}

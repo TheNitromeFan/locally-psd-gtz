@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "scope": "Pre-signed exact outer cover of the singleton overlap-one counterexample chamber; no exclusion is claimed by this package alone.",
+  "scale": 65536,
+  "stages": [
+    {
+      "key": "qback",
+      "prefix": "pilot_cuts16_1m",
+      "budget": 623291,
+      "checker": "verify_search_coverage_cached.py",
+      "expected": {
+        "initial.tsv": {
+          "sha256": "7d05e5772ccee27eafcea3f9263312c79c6bbccf8964cf001047fbfe1828f9cd",
+          "bytes": 140,
+          "newline": "CRLF"
+        },
+        "ledger.tsv": {
+          "sha256": "b7239b215c13f5563d71b8f2fd2aad554b3d9e71f584daa8bd63669be61249ba",
+          "bytes": 101731191,
+          "newline": "CRLF"
+        },
+        "q_witness.tsv": {
+          "sha256": "53254719604082470c8784092f18a245647f2934ce7f2a8d9e673c66e42d7eab",
+          "bytes": 454980623,
+          "newline": "CRLF"
+        },
+        "frontier.tsv": {
+          "sha256": "776e90a91d9caaf194e7ceb37828b8e41d793bf71c9add4c56e8c0fbbd6bb3f4",
+          "bytes": 39997001,
+          "newline": "CRLF"
+        }
+      },
+      "unresolved": 260872
+    },
+    {
+      "key": "minor",
+      "prefix": "full",
+      "budget": 260872,
+      "checker": "verify_search_coverage.py",
+      "expected": {
+        "initial.tsv": {
+          "sha256": "ae8c063deeb9052d13cd828aacfe7a27acea7f86c310d09be11598c76a369343",
+          "bytes": 39885891,
+          "newline": "CRLF"
+        },
+        "ledger.tsv": {
+          "sha256": "98d028f0bb8015c33e1759494422e721c38cb25420a68beaa119acc6b53ac92c",
+          "bytes": 43174110,
+          "newline": "CRLF"
+        },
+        "q_witness.tsv": {
+          "sha256": "9fddd00a3269ca0bc84c5bd5821d92739d185db969fb45fc57316a64bed51252",
+          "bytes": 188585663,
+          "newline": "CRLF"
+        },
+        "frontier.tsv": {
+          "sha256": "e93d6faca207f136760857a76a1d2d23e3bc1f941ddeca1ab3bf14eaf3af7493",
+          "bytes": 36599712,
+          "newline": "CRLF"
+        }
+      },
+      "unresolved": 238510
+    },
+    {
+      "key": "pivot",
+      "prefix": "full",
+      "budget": 231597,
+      "checker": "verify_search_coverage.py",
+      "expected": {
+        "initial.tsv": {
+          "sha256": "401d699b1f38615085f8d723dff38e0142b32620f5a191e06b15e935ebd4c2ac",
+          "bytes": 36488602,
+          "newline": "CRLF"
+        },
+        "ledger.tsv": {
+          "sha256": "b87a2e4f54e85ad05cf139c0c31d4321c174e2ab3efcbc8ba7eec55b9f67e81d",
+          "bytes": 38424225,
+          "newline": "CRLF"
+        },
+        "q_witness.tsv": {
+          "sha256": "db92277a5bc759c8b4d5fe15f629e642f233a519a51da5f9cdc2e1a3bfa1c574",
+          "bytes": 197053517,
+          "newline": "CRLF"
+        },
+        "frontier.tsv": {
+          "sha256": "1987308860e2120d9595c9b069e667efc40e608ac5bfef49a7b2f150b663b2c1",
+          "bytes": 46013339,
+          "newline": "CRLF"
+        }
+      },
+      "unresolved": 299299
+    },
+    {
+      "key": "tail",
+      "prefix": "tail",
+      "budget": 6913,
+      "checker": "verify_search_coverage.py",
+      "expected": {
+        "initial.tsv": {
+          "sha256": "9bb5e0ec2c603b673b4362046de2c8c541b991228df185bb921dead72f1281d6",
+          "bytes": 1055086,
+          "newline": "CRLF"
+        },
+        "ledger.tsv": {
+          "sha256": "bfea085ed5dff7ace03607202595177288b2941afdc74739246ca1a0f25ab585",
+          "bytes": 1145598,
+          "newline": "CRLF"
+        },
+        "q_witness.tsv": {
+          "sha256": "c7800f57f6fa4783b8bc244279d56dea568ad710bb9af943cd44c2fbbd266022",
+          "bytes": 3583180,
+          "newline": "CRLF"
+        },
+        "frontier.tsv": {
+          "sha256": "0192ed19cba02e25bc663ace0651c54f37ec184f228519bf63db528be689331b",
+          "bytes": 1074093,
+          "newline": "CRLF"
+        }
+      },
+      "unresolved": 6978
+    }
+  ],
+  "total_nodes": 1122673,
+  "final_frontier": {
+    "rows": 299364,
+    "sha256": "0a18b95500b9d6b4ecb2a53243d7620a139060adf6155747dbeb471f270346a6",
+    "bytes": 45916365,
+    "newline": "CRLF",
+    "exact_volume": "200641195739411917514851357203662303976621989685198222791/3138550867693340381917894711603833208051177722232017256448"
+  },
+  "source_equivalence": [
+    {
+      "package": "stages/qback/verify_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/verify_constraints.py",
+      "sha256": "d25c4f8456f2674862757e5919da41b537ffa69419edacfca2c219f573c659c3",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/verify_base_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/verify_base_constraints.py",
+      "sha256": "7f5e96ae535555c0b90ea4454b929927d7da4f8d26f8bc7f9edb847509815edb",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/verify_schur_bounds.py",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/verify_schur_bounds.py",
+      "sha256": "0b3100de6c2946f8057a79869ed3a404913572e55a50c21c10a19d98126eb958",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/q_intervals.py",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/q_intervals.py",
+      "sha256": "03a4d4ff2ef397afdf8fd553109de7321c7f0efe43b920c32984d09bc60b1292",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/base_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/base_generators.tsv",
+      "sha256": "a31adb944fd91f776d0f755bb1cb4c0ac14c9c96ed434fb244e63d4b2f837ef2",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/interval_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/interval_generators.tsv",
+      "sha256": "bb3ea3257f54b9e77ca8ddfa6997771cc886ba751415399a907ef70801d9ebad",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/combined_row_certificates.json",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/combined_row_certificates.json",
+      "sha256": "6f2b58038c488b5b47a43c1de3da1f794cc24a5171e7d26194878300dd896250",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/input_provenance.json",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/input_provenance.json",
+      "sha256": "69748f4e9b25e8f14af16dd38f185cb9e5e57b90843982790b87d32ca6be907a",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/verify_search_coverage_cached.py",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/verify_search_coverage_cached.py",
+      "sha256": "0478c3292f7072b0335ae6344ebe0134fe1465774049163dc06743b9bd716b41",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/qback/search.cpp",
+      "source": "interval_dec4/singleton_overlap1_qback_cuts16/interval_singleton_bounded.cpp",
+      "original_sha256": "2cc3d12e905e33ccbbb1bc776a80f7b93a94151e59aa119f50f07a4f2b93f9e6",
+      "package_sha256": "0013b373623e3bc8ecf0bc03abc4ff23687886fb098c36d43a1dd816ee493013",
+      "transformation": "Remove only node-boundary wall-clock stop; fixed historical node budget supplied by launcher"
+    },
+    {
+      "package": "stages/minor/verify_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/verify_constraints.py",
+      "sha256": "d25c4f8456f2674862757e5919da41b537ffa69419edacfca2c219f573c659c3",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/verify_base_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/verify_base_constraints.py",
+      "sha256": "7f5e96ae535555c0b90ea4454b929927d7da4f8d26f8bc7f9edb847509815edb",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/verify_schur_bounds.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/verify_schur_bounds.py",
+      "sha256": "0b3100de6c2946f8057a79869ed3a404913572e55a50c21c10a19d98126eb958",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/q_intervals.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/q_intervals.py",
+      "sha256": "03a4d4ff2ef397afdf8fd553109de7321c7f0efe43b920c32984d09bc60b1292",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/base_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/base_generators.tsv",
+      "sha256": "a31adb944fd91f776d0f755bb1cb4c0ac14c9c96ed434fb244e63d4b2f837ef2",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/interval_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/interval_generators.tsv",
+      "sha256": "bb3ea3257f54b9e77ca8ddfa6997771cc886ba751415399a907ef70801d9ebad",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/combined_row_certificates.json",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/combined_row_certificates.json",
+      "sha256": "6f2b58038c488b5b47a43c1de3da1f794cc24a5171e7d26194878300dd896250",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/input_provenance.json",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/input_provenance.json",
+      "sha256": "69748f4e9b25e8f14af16dd38f185cb9e5e57b90843982790b87d32ca6be907a",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/verify_search_coverage.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/verify_search_coverage.py",
+      "sha256": "5e8939ae13a45f21fb4363bbbe301cd913007a1ab10b48129dea434b8b9165c4",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/compact_initial.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/compact_initial.py",
+      "sha256": "9f10a97788a74bc0cfbdc51b7f33ad468dd6e20bb929bab429c33647610624dc",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/two_minor_reference.py",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/two_minor_reference.py",
+      "sha256": "e0ceac4ca84929cb04bf8c3b1797cdb6525a5cff2c071700c9b014e8c35db6db",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/minor/search.cpp",
+      "source": "interval_dec4/singleton_overlap1_minor_frontier_pass/interval_singleton.cpp",
+      "original_sha256": "2c30486a9f60990a94f175b057126421192b80615d8e729ddc4cf2d88493dffe",
+      "package_sha256": "a3797e28680c1ba07af145b9e3cdb7f1065a4c8126d9d3be73675a5eb10497e5",
+      "transformation": "Text LF normalization only"
+    },
+    {
+      "package": "stages/pivot/verify_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/verify_constraints.py",
+      "sha256": "d25c4f8456f2674862757e5919da41b537ffa69419edacfca2c219f573c659c3",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/verify_base_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/verify_base_constraints.py",
+      "sha256": "7f5e96ae535555c0b90ea4454b929927d7da4f8d26f8bc7f9edb847509815edb",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/verify_schur_bounds.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/verify_schur_bounds.py",
+      "sha256": "0b3100de6c2946f8057a79869ed3a404913572e55a50c21c10a19d98126eb958",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/q_intervals.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/q_intervals.py",
+      "sha256": "03a4d4ff2ef397afdf8fd553109de7321c7f0efe43b920c32984d09bc60b1292",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/base_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/base_generators.tsv",
+      "sha256": "a31adb944fd91f776d0f755bb1cb4c0ac14c9c96ed434fb244e63d4b2f837ef2",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/interval_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/interval_generators.tsv",
+      "sha256": "bb3ea3257f54b9e77ca8ddfa6997771cc886ba751415399a907ef70801d9ebad",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/combined_row_certificates.json",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/combined_row_certificates.json",
+      "sha256": "6f2b58038c488b5b47a43c1de3da1f794cc24a5171e7d26194878300dd896250",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/input_provenance.json",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/input_provenance.json",
+      "sha256": "69748f4e9b25e8f14af16dd38f185cb9e5e57b90843982790b87d32ca6be907a",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/verify_search_coverage.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/verify_search_coverage.py",
+      "sha256": "18f411980dd57e966c56d9c449a85c1382719fbb010b050856be6b99877c581c",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/compact_initial.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/compact_initial.py",
+      "sha256": "9f10a97788a74bc0cfbdc51b7f33ad468dd6e20bb929bab429c33647610624dc",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/two_minor_reference.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/two_minor_reference.py",
+      "sha256": "e0ceac4ca84929cb04bf8c3b1797cdb6525a5cff2c071700c9b014e8c35db6db",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/verify_integer_quotient.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/verify_integer_quotient.py",
+      "sha256": "50dcca1593e46bc37b0069fcebcea5f1d598ccc076850c844fe3475736222d90",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/all_triple_gram_reference.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/all_triple_gram_reference.py",
+      "sha256": "52f4183fcea2dcd072a1886f3cfc93029c446e9b2d2490dbe635628e3177a2ba",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/pivot_radius.inc",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/pivot_radius.inc",
+      "sha256": "2bbbc73dd446596ea053ea8e118f8d6d8cafbba5f3e152f8ca49813dc84781d3",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/pivot/search.cpp",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_frontier_pass/interval_singleton.cpp",
+      "original_sha256": "23a0977b4b3be5cd3decdefef50d9316f73bf05361f3eb93417848617a789680",
+      "package_sha256": "2a23d7ec8cf109c79c57600bb38132547f9cddfa182b7511ef743ca7df2635ab",
+      "transformation": "Remove only node-boundary wall-clock stop; fixed historical node budget supplied by launcher"
+    },
+    {
+      "package": "stages/tail/verify_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/verify_constraints.py",
+      "sha256": "d25c4f8456f2674862757e5919da41b537ffa69419edacfca2c219f573c659c3",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/verify_base_constraints.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/verify_base_constraints.py",
+      "sha256": "7f5e96ae535555c0b90ea4454b929927d7da4f8d26f8bc7f9edb847509815edb",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/verify_schur_bounds.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/verify_schur_bounds.py",
+      "sha256": "0b3100de6c2946f8057a79869ed3a404913572e55a50c21c10a19d98126eb958",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/q_intervals.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/q_intervals.py",
+      "sha256": "03a4d4ff2ef397afdf8fd553109de7321c7f0efe43b920c32984d09bc60b1292",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/base_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/base_generators.tsv",
+      "sha256": "a31adb944fd91f776d0f755bb1cb4c0ac14c9c96ed434fb244e63d4b2f837ef2",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/interval_generators.tsv",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/interval_generators.tsv",
+      "sha256": "bb3ea3257f54b9e77ca8ddfa6997771cc886ba751415399a907ef70801d9ebad",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/combined_row_certificates.json",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/combined_row_certificates.json",
+      "sha256": "6f2b58038c488b5b47a43c1de3da1f794cc24a5171e7d26194878300dd896250",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/input_provenance.json",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/input_provenance.json",
+      "sha256": "69748f4e9b25e8f14af16dd38f185cb9e5e57b90843982790b87d32ca6be907a",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/verify_search_coverage.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/verify_search_coverage.py",
+      "sha256": "18f411980dd57e966c56d9c449a85c1382719fbb010b050856be6b99877c581c",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/compact_initial.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/compact_initial.py",
+      "sha256": "9f10a97788a74bc0cfbdc51b7f33ad468dd6e20bb929bab429c33647610624dc",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/two_minor_reference.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/two_minor_reference.py",
+      "sha256": "e0ceac4ca84929cb04bf8c3b1797cdb6525a5cff2c071700c9b014e8c35db6db",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/verify_integer_quotient.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/verify_integer_quotient.py",
+      "sha256": "50dcca1593e46bc37b0069fcebcea5f1d598ccc076850c844fe3475736222d90",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/all_triple_gram_reference.py",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/all_triple_gram_reference.py",
+      "sha256": "52f4183fcea2dcd072a1886f3cfc93029c446e9b2d2490dbe635628e3177a2ba",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/pivot_radius.inc",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/pivot_radius.inc",
+      "sha256": "2bbbc73dd446596ea053ea8e118f8d6d8cafbba5f3e152f8ca49813dc84781d3",
+      "transformation": "byte-identical"
+    },
+    {
+      "package": "stages/tail/search.cpp",
+      "source": "interval_dec4/singleton_overlap1_pivot_radius_tail_dec12/interval_singleton.cpp",
+      "original_sha256": "23a0977b4b3be5cd3decdefef50d9316f73bf05361f3eb93417848617a789680",
+      "package_sha256": "2a23d7ec8cf109c79c57600bb38132547f9cddfa182b7511ef743ca7df2635ab",
+      "transformation": "Remove only node-boundary wall-clock stop; fixed historical node budget supplied by launcher"
+    }
+  ]
+}

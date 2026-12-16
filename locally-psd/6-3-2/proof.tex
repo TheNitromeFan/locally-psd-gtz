@@ -1,0 +1,729 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\spec}{\operatorname{spec}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cI}{\mathcal I}
+\title{The exact doubled-triangle endpoint\\for the case $(n,d,k)=(6,3,2)$}
+\author{}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that the minimum repeated eigenvalue in the case
+$(n,d,k)=(6,3,2)$ is $\sqrt3-2$. A rational rank-two projection gives an
+explicit attaining matrix over $\Q(\sqrt3)$. Its six squared complex frame
+coordinates trace an equilateral triangle with each side split in two,
+explaining the description ``doubled triangle.'' The global lower bound
+has two independent exact certificates: a signed-permutation invariant
+positive-weighted sum-of-squares identity of degree eight with nineteen
+orbit terms, and a
+cyclic-chamber identity of degree six with nonnegative coefficient
+multipliers. We give the complete logical reductions, including zero and
+parallel frame rows, and an explicit strictly positive term for each
+certificate. The accompanying finite coefficient data and standard-library
+Python programs verify the identities over $\Q(\sqrt3)$ without numerical
+tolerances or optimization software.
+\end{abstract}
+
+\section{Statement and parameter convention}
+In the notation $(n,d,k)$, an $n\times n$ real symmetric matrix
+is positive semidefinite on every principal submatrix of order at most $d$
+and has spectrum $(1^{n-k},\tau^k)$. Set
+\[
+s=\sqrt3>0,\qquad \tau_*=s-2,\qquad c_*=1-\tau_*=3-s.
+\]
+The endpoint lies in $(-1,0)$ and satisfies
+\begin{equation}\label{eq:tau-polynomial}
+\tau_*^2+4\tau_*+1=0.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There exists a $3$-locally positive semidefinite real symmetric
+$6\times6$ matrix with spectrum $(1^4,\tau^2)$ if and only if
+\[
+\boxed{\tau\ge\sqrt3-2.}
+\]
+Equality is attained by the doubled-triangle construction below.
+\end{theorem}
+
+The construction proves the upper bound on the minimum. The lower bound
+is a computer-assisted exact proof: finite polynomial identities with
+coefficients in $\Q(\sqrt3)$ supply the arithmetic step, and the displayed
+arguments prove their global implications for arbitrary real matrices.
+
+\section{The attaining projection and the origin of the radical}
+\subsection{An exact orthonormal frame}
+Take the $6\times2$ frame
+\begin{equation}\label{eq:U}
+U=\begin{pmatrix}
+s/3&0\\s/3&0\\s/6&1/2\\s/6&1/2\\-s/6&1/2\\-s/6&1/2
+\end{pmatrix},\qquad U^{\mathsf T}U=I_2.
+\end{equation}
+Its rows have length $1/\sqrt3$ and angles
+\[
+0,0,\pi/3,\pi/3,2\pi/3,2\pi/3.
+\]
+The orthogonal projection onto its column space is rational:
+\begin{equation}\label{eq:P}
+P_*=UU^{\mathsf T}=\frac16
+\begin{pmatrix}
+2&2&1&1&-1&-1\\
+2&2&1&1&-1&-1\\
+1&1&2&2&1&1\\
+1&1&2&2&1&1\\
+-1&-1&1&1&2&2\\
+-1&-1&1&1&2&2
+\end{pmatrix}.
+\end{equation}
+Thus
+\begin{equation}\label{eq:A}
+A_*=I_6-(3-s)P_*
+\end{equation}
+has spectrum $(1,1,1,1,s-2,s-2)$. Its diagonal is $s/3$.
+
+A rational row basis of the same negative eigenspace $V\subseteq\R^6$ is
+\[
+W=\begin{pmatrix}
+1&1&1/2&1/2&-1/2&-1/2\\
+0&0&1&1&1&1
+\end{pmatrix},\qquad WW^{\mathsf T}=\diag(3,4).
+\]
+Its sorted pair minors are zero on $12,34,56$ and one on the other twelve
+pairs. Their squared norm is $12$. The normalized Pl\"ucker coordinates
+of $U$ are consequently
+\begin{equation}\label{eq:attaining-plucker}
+p_{ij}=\begin{cases}
+0,&ij\in\{12,34,56\},\\
+s/6,&\text{otherwise}.
+\end{cases}
+\end{equation}
+Both the orthonormal frame and its normalized coordinates already lie in
+$\Q(\sqrt3)$.
+
+\subsection{All principal-pair and principal-triple types}
+Partition the indices into the three paired groups
+$\{1,2\},\{3,4\},\{5,6\}$. For principal pairs, direct calculation gives
+\begin{center}
+\begin{tabular}{@{}lcl@{}}\toprule
+Pair type&Number&Spectrum of $A_*[J]$\\\midrule
+Within one paired group&3&$1,\ (2s-3)/3$\\
+Across distinct groups&12&$(s-1)/2,\ (3+s)/6$\\\bottomrule
+\end{tabular}
+\end{center}
+All these eigenvalues are positive. There are only two types of triples:
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}\toprule
+Group counts&Number&Spectrum of $P_*[K]$&Spectrum of $A_*[K]$\\\midrule
+$(2,1,0)$&12&$0,\ (3-s)/6,\ (3+s)/6$&$0,\ s-1,\ 1$\\
+$(1,1,1)$&8&$0,\ 1/2,\ 1/2$&$1,\ (s-1)/2,\ (s-1)/2$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $A_*$ is $3$-locally PSD. Exactly twelve principal triples are
+singular; the eight transversal triples have determinant $(2-s)/2>0$.
+
+The same calculation explains the radical in the answer. A triple of type
+$(2,1,0)$ has projection trace $1$ and product of its two nonzero
+eigenvalues $1/6$. For the fixed projection $P_*$ and a general parameter
+$\tau$,
+\begin{equation}\label{eq:det-curve}
+\det\bigl(I_3-(1-\tau)P_*[K]\bigr)
+=1-(1-\tau)+\frac{(1-\tau)^2}{6}
+=\frac{\tau^2+4\tau+1}{6}.
+\end{equation}
+The first zero reached as $\tau$ decreases from zero is
+$\tau=-2+\sqrt3$. Equivalently, its largest projection eigenvalue is
+$(3+s)/6$, and
+\[
+1-(1-\tau)\frac{3+s}{6}\ge0
+\quad\Longleftrightarrow\quad \tau\ge s-2.
+\]
+This explains the sharp value for this construction. The global lower
+bound for arbitrary frames is proved in Sections~\ref{sec:reduction}--\ref{sec:sos}.
+
+\section{What ``doubled triangle'' means}
+The report encodes a two-dimensional subspace by the squared complex
+columns of an orthonormal-row frame. With the transpose of \eqref{eq:U},
+these numbers are
+\begin{equation}\label{eq:z}
+z_j=(u_{j,1}+\mathrm i u_{j,2})^2,
+\qquad
+(z_1,\ldots,z_6)=\frac13(1,1,\omega,\omega,\omega^2,\omega^2),
+\qquad \omega=e^{2\pi\mathrm i/3}.
+\end{equation}
+They have equal lengths $1/3$ and sum zero. Each of three edge directions
+is repeated twice. In the indicated order, they trace one equilateral
+triangle of side length $2/3$, with every side bisected into two equal
+consecutive edges. This is the doubled triangle.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{doubled_triangle_frame.pdf}
+\caption{Six equal-length frame vectors have three repeated directions.
+Squaring the complex coordinates doubles the $60^\circ$ turns into
+$120^\circ$ triangle turns. The six polygon edges form an equilateral
+triangle with a marked midpoint on each side. Common scales are suppressed.}
+\label{fig:triangle}\end{figure}
+
+More generally, orthonormality of the two frame rows implies
+\[
+\sum_jz_j
+=\sum_j u_{j,1}^2-\sum_j u_{j,2}^2
+ +2\mathrm i\sum_j u_{j,1}u_{j,2}=0,
+\]
+which explains the closed-polygon encoding. The subspace $V$ itself lies
+in $\R^6$; its six coordinate columns are represented by vectors in the
+plane of the drawing.
+
+\section{Global reduction and the degenerate cases}\label{sec:reduction}
+\subsection{It suffices to exclude strict feasibility at the endpoint}
+Every candidate with $\tau<\tau_*$ has the form
+$A_\tau=I_6-(1-\tau)P$ for a rank-two orthogonal projection $P$.
+If $A_\tau$ is $3$-locally PSD, then
+\begin{equation}\label{eq:interpolation}
+A_{\tau_*}=\lambda A_\tau+(1-\lambda)I_6,
+\qquad \lambda=\frac{1-\tau_*}{1-\tau}\in(0,1),
+\end{equation}
+is positive definite on every principal triple. We will show that this
+strict endpoint feasibility is impossible.
+
+Write $P=UU^{\mathsf T}$ with $U^{\mathsf T}U=I_2$, and let $u_i$ be its
+six planar rows. The following exclusions hold even for weak endpoint
+local PSD.
+
+\begin{lemma}\label{lem:degeneracies}
+If $I_6-(3-s)P$ is $3$-locally PSD, every row $u_i$ is nonzero and no
+three rows have the same projective direction.
+\end{lemma}
+\begin{proof}
+If $u_i=0$, deleting that coordinate leaves a matrix with spectrum
+$(1,1,1,\tau_*,\tau_*)$. The sum of its principal-triple determinants is
+\[
+e_3(1,1,1,\tau_*,\tau_*)
+=1+6\tau_*+3\tau_*^2=10-6s<0,
+\]
+contradicting nonnegativity of those minors.
+
+If three nonzero rows indexed by $H$ lie in one line, take a unit vector
+$v$ perpendicular to that line and put $K=H^c$, so $|K|=3$. Then
+\[
+v^{\mathsf T}U_K^{\mathsf T}U_Kv
+=\sum_{i\in K}(u_i\cdot v)^2=1,
+\]
+because $U^{\mathsf T}U=I_2$ and the rows in $H$ contribute zero.
+Since $0\preceq U_K^{\mathsf T}U_K\preceq I_2$, its largest eigenvalue is
+$1$. The same nonzero eigenvalue occurs in $P[K]=U_KU_K^{\mathsf T}$.
+Thus the corresponding block of $I_6-(3-s)P$ has eigenvalue
+$1-(3-s)=\tau_*<0$, another contradiction.
+\end{proof}
+
+\subsection{Pl\"ucker coordinates and an ordered sign choice}
+For $i<j$, set $p_{ij}=\det(u_i,u_j)$. Cauchy--Binet gives
+$\sum_{i<j}p_{ij}^2=1$. The Pl\"ucker equations are
+\begin{equation}\label{eq:plucker}
+\Delta_{abcd}:=p_{ac}p_{bd}-p_{ab}p_{cd}-p_{ad}p_{bc}=0,
+\qquad a<b<c<d.
+\end{equation}
+Let $\cI$ be the ideal generated by these fifteen quadrics. For a triple
+$K$, its endpoint determinant is
+\begin{equation}\label{eq:g}
+g_K(p):=\det\bigl(I_3-(3-s)P[K]\bigr)
+=\sum_{|J|=2}\tau_*^{|J\cap K|}p_J^2.
+\end{equation}
+The coefficients are $1,-2+s,7-4s$ according as the intersection size is
+$0,1,2$. Strict endpoint feasibility implies $g_K>0$ for every triple.
+
+Individual row sign changes and a coordinate permutation preserve the
+spectrum and all principal PSD conditions. Using Lemma~\ref{lem:degeneracies},
+choose these operations so that the nonzero rows have angles
+\begin{equation}\label{eq:angles}
+0\le\theta_1\le\cdots\le\theta_6<\pi.
+\end{equation}
+Then every $p_{ij}\ge0$. Since no three rows are parallel,
+\begin{equation}\label{eq:strict-minors}
+p_{14}>0,\qquad p_{25}>0,\qquad p_{36}>0.
+\end{equation}
+For example, $p_{14}=0$ would make all four rows from $1$ through $4$
+parallel. We will use the sign choice only to prove that one cubic
+multiplier is nonzero; the sum-of-squares identity below applies to all
+real Pl\"ucker coordinates.
+
+\section{The compact exact SOS certificate}\label{sec:sos}
+\subsection{The identity and its exact finite data}
+Appendix~\ref{app:catalog} and the equivalent accompanying file
+\texttt{compact\_sos\_certificate.json} specify five quartics
+$Q_1,\ldots,Q_5$ and fourteen cubics $F_1,\ldots,F_{14}$.
+Their weights $\alpha_i,\beta_j\in\Q(\sqrt3)$ are positive, and their exact identity is
+\begin{equation}\label{eq:sos}
+\boxed{
+\mathcal C(p):=
+\Sym\left(
+\sum_{i=1}^{5}\alpha_i Q_i(p)^2
++g_{123}(p)\sum_{j=1}^{14}\beta_j F_j(p)^2
+\right)\equiv0\pmod{\cI}.
+}
+\end{equation}
+Every summand has degree eight. In the usual SOS order convention this is
+an order-four certificate.
+
+Here $\Sym$ is the average over signed coordinate permutations. Extend the
+coordinate notation by $p_{ji}=-p_{ij}$. A permutation $\sigma$ acts by
+$p_{ij}\mapsto p_{\sigma(i),\sigma(j)}$, with this oriented sign, and row
+signs act by $p_{ij}\mapsto\varepsilon_i\varepsilon_jp_{ij}$.
+Each listed polynomial has a fixed coordinate-sign parity, so its square
+is invariant under the row signs. The same is true of $g_K$. Therefore
+\eqref{eq:sos} is computed by the ordinary average over the $720$ vertex
+permutations, retaining the oriented Pl\"ucker signs.
+
+The data contain nineteen weighted orbit terms in total, with integer
+polynomial coefficients and exact field weights. A weight is stored as a
+pair of rational numbers $[a,b]$ meaning $a+b\sqrt3$ in the embedding
+$\sqrt3>0$. Thus the file specifies a finite exact identity, rather than
+an approximate Gram matrix. The verification programs expand the squares,
+perform the permutation average, and reduce by \eqref{eq:plucker}; the
+remainder is exactly zero. All nineteen weights are checked to be
+strictly positive by rational arithmetic. The complete coefficient catalog
+is deferred to Appendix~\ref{app:catalog} to keep the main argument readable.
+
+This is a positive-weighted sum-of-squares certificate in the positive real
+embedding of $\Q(\sqrt3)$. The square polynomials have integer coefficients,
+and their scalar weights lie in $\Q(\sqrt3)$ and are positive. Absorbing the
+square roots of those weights into the factors could enlarge the field;
+no such absorption or field extension is needed for the exact verification.
+
+\subsection{A distinguished cubic gives strictness}
+One of the fourteen localizer cubics has weight exactly $1$ and is
+\begin{equation}\label{eq:F}
+\begin{split}
+F_*={}&2p_{12}p_{34}p_{56}-p_{12}p_{35}p_{46}
+-p_{13}p_{24}p_{56}\\
+&-p_{13}p_{25}p_{46}+3p_{14}p_{25}p_{36}.
+\end{split}
+\end{equation}
+Its positivity in the ordered chamber follows from explicit Pl\"ucker
+rewrites. Define the five noncrossing monomials
+\[
+\begin{aligned}
+a&=p_{12}p_{34}p_{56},&
+b&=p_{12}p_{36}p_{45},&
+c&=p_{14}p_{23}p_{56},\\
+d&=p_{16}p_{23}p_{45},&
+e&=p_{16}p_{25}p_{34}.&&
+\end{aligned}
+\]
+The equations \eqref{eq:plucker} give
+\begin{align*}
+p_{12}p_{35}p_{46}&=a+b,&
+p_{13}p_{24}p_{56}&=a+c,\\
+p_{13}p_{25}p_{46}&=a+b+c+d,&
+p_{14}p_{25}p_{36}&=a+b+c+d+e.
+\end{align*}
+Consequently,
+\begin{equation}\label{eq:F-positive}
+F_*=2a+b+c+2d+3e
+\ge a+b+c+d+e=p_{14}p_{25}p_{36}>0,
+\end{equation}
+where all five monomials are nonnegative and the final strict inequality
+is \eqref{eq:strict-minors}.
+
+\begin{proof}[Global lower bound in Theorem~\ref{thm:main}]
+Suppose strict endpoint local positive definiteness held. Make the signed
+coordinate change \eqref{eq:angles}. Every transformed localizer in the
+average \eqref{eq:sos} is a positive triple determinant, and all weights
+are positive. All pure square terms are nonnegative. The identity
+permutation contributes the term $g_{123}F_*^2/720$, so
+\[
+\mathcal C(p)\ge\frac1{720}g_{123}(p)F_*(p)^2>0.
+\]
+But $p$ is a Pl\"ucker vector, and \eqref{eq:sos} gives
+$\mathcal C(p)=0$. This contradiction excludes strict endpoint
+feasibility. Interpolation \eqref{eq:interpolation} then excludes every
+feasible $\tau<\tau_*$. Attainment was proved in Section 2.
+Finally, for $\tau\ge\tau_*$ the same projection gives
+$A_\tau=A_*+(\tau-\tau_*)P_*$. Every principal block is the sum of its
+PSD endpoint block and a PSD matrix, so all such $\tau$ are feasible.
+\end{proof}
+
+\section{An independent degree-six chamber certificate}
+The second certificate uses the same reductions and coordinates but a
+different positivity mechanism. Its exact identity is
+\begin{equation}\label{eq:chamber}
+\boxed{
+\sum_{|K|=3}\Lambda_K(p)g_K(p)
++\sum_{a<b<c<d}R_{abcd}(p)\Delta_{abcd}(p)+H(p)=0.
+}
+\end{equation}
+Here $\Lambda_K,R_{abcd}$ are homogeneous quartics, $H$ has degree six,
+and every coefficient of each $\Lambda_K$ and $H$ is nonnegative in
+$\Q(\sqrt3)$. Their nonnegativity is used in the chamber $p_{ij}\ge0$;
+no global SOS property is asserted for these quartic multipliers.
+
+The exact data file \texttt{chamber\_certificate.json} gives orbit seeds
+for the twelve dihedral maps
+\[
+i\longmapsto1+\bigl(\varepsilon(i-1)+r\bmod6\bigr),
+\qquad \varepsilon\in\{1,-1\},\quad r=0,\ldots,5.
+\]
+In this positive cyclic chamber the action uses unsigned sorted edge
+labels. Each distinct transformed generator/multiplier pair is included
+once; each distinct transformed remainder monomial is included once.
+The certificate has the following sizes:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Family&Orbit seeds&Terms after orbit expansion\\\midrule
+Determinant multipliers&149&1764\\
+Pl\"ucker multipliers&395&4560\\
+Positive remainder monomials&34&408\\\bottomrule
+\end{tabular}
+\end{center}
+Every determinant and remainder seed coefficient is strictly positive.
+Expansion and collection of all degree-six monomials verifies
+\eqref{eq:chamber} exactly.
+
+For strictness, one orbit seed is
+\[
+C\,p_{12}^3p_{35}g_{123},
+\qquad C=28003218576257100570893203967198024>0.
+\]
+Rotating labels by $-1$ gives the term
+\begin{equation}\label{eq:chamber-strict}
+C\,p_{16}^3p_{24}g_{126}.
+\end{equation}
+In the ordered frame, rank two implies $p_{16}>0$. Also $p_{24}>0$,
+because its vanishing would make rows $2,3,4$ parallel, contrary to
+Lemma~\ref{lem:degeneracies}. Under strict endpoint feasibility,
+\eqref{eq:chamber-strict} is strictly positive. Every other determinant
+term and every remainder monomial is nonnegative, and the Pl\"ucker terms
+vanish. This contradicts \eqref{eq:chamber}, giving an independent exact
+proof of the same lower bound.
+
+The two symmetry choices have different roles. The SOS identity averages
+over the full symmetry group of the problem. The chamber identity uses
+the dihedral symmetries of the cyclic ordering chosen to make all sorted
+minors nonnegative. Neither argument assumes that the unknown optimizing
+matrix itself has either symmetry.
+
+\section{Verification, exactness, and the role of computation}
+The \texttt{verification/} directory contains the two exact coefficient
+files and their standard-library Python checkers. Run
+\texttt{python3 verification/verify\_all.py} from the case directory to
+check attainment and both certificates, including the independent audits.
+The primary checks have these roles:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item \texttt{verify\_compact\_sos.py} checks all nineteen positive field
+weights, the degree-eight identity after averaging over permutations,
+and the two Pl\"ucker rewrites proving positivity of the distinguished cubic.
+\item \texttt{verify\_chamber\_certificate.py} checks the complete
+degree-six identity, every required coefficient sign, and the explicit
+strictness orbit. It also checks an optional stronger support statement
+against all 171 partitions of six nonzero rows into at least three
+direction classes.
+\item \texttt{verify\_attainment.py} checks the frame and rational
+projection, full spectrum, all 41 required principal minors, all 120
+indexed Pl\"ucker relations, all 41 original identities for determinant
+polynomials, the pair/triple spectral types, and the exact doubled-triangle
+geometry.
+\end{itemize}
+A field element is stored as $a+b\sqrt3$ with rational $a,b$. For opposite
+signs of $a,b$, its sign is decided by comparing $a^2$ and $3b^2$.
+All certificate decisions are therefore exact. The global conclusion
+uses the mathematical arguments above together with the verified finite
+identities; it does not assume that numerical feasibility tolerances or
+a finite SOS relaxation automatically prove exactness.
+
+The certificates establish infeasibility of \emph{strict} local positive
+definiteness at the endpoint. Weak local PSD at the endpoint is feasible,
+as the explicit twelve singular principal triples demonstrate. The strict
+interpolation argument is what converts these zero identities into a
+sharp lower bound for the original optimization problem.
+\clearpage
+\appendix
+\section{Complete coefficients of the nineteen-orbit certificate}
+\label{app:catalog}
+This appendix specifies every coefficient in the main certificate.
+For uniform indexing, put $f_i=Q_i$, $c_i=\alpha_i$ for $1\le i\le5$
+and $f_{5+j}=F_j$, $c_{5+j}=\beta_j$ for $1\le j\le14$.
+Let $s=\sqrt3>0$. With the signed $S_6$ action used in the proof, the identity is
+\[
+\operatorname{Sym}_{S_6}\!\left(
+\sum_{i=1}^{5}c_i f_i(p)^2
++g_{123}(p)\sum_{i=6}^{19}c_i f_i(p)^2
+\right)\equiv0\pmod{\mathcal I}.
+\]
+Every $f_i$ below has integer coefficients. Each $c_i$ is positive
+in the chosen real embedding, and is written as $(A_i+B_i s)/D$.
+For legible exact integers, define the base-$10^9$ notation
+\[\left\langle d_0,d_1,\ldots,d_m\right\rangle
+=\sum_{j=0}^{m}d_j(10^9)^{m-j}.
+\]
+Leading zeroes within a block are retained for readability. A minus
+sign before brackets negates the whole integer. The common denominator is
+{\small\[D=\left\langle 59485176,028928695,397486848,066410577,244231595,857522883,000676567,311524144\right\rangle>0.\]}
+The exact coefficient file and both independent verifiers use ordinary
+integer and rational arithmetic; the block notation is only typography.
+\begingroup\small\allowdisplaybreaks[1]
+\subsection*{Term 1: pure square}
+\begin{align*}
+A_{1}&=\left\langle 9751070,922526166,845130459,633933761,147716988,681090284,748109377,236749712\right\rangle,\\
+B_{1}&=-\left\langle 5624119,126940315,625348057,998502945,791240412,340378168,495357193,077390032\right\rangle.
+\end{align*}
+\begin{align*}
+f_{1}(p)={}&-p_{12}^{4} -8p_{12}^{2}p_{14}^{2} +14p_{12}^{2}p_{15}^{2} +2p_{12}^{2}p_{23}^{2}\\
+&-13p_{12}^{2}p_{24}^{2} +22p_{12}^{2}p_{25}^{2} +4p_{12}^{2}p_{34}^{2} -10p_{12}^{2}p_{35}^{2}\\
+&-p_{12}^{2}p_{36}^{2} -p_{12}^{2}p_{45}^{2} -p_{12}^{2}p_{56}^{2} -5p_{12}p_{13}p_{24}p_{34}\\
+&-p_{12}p_{13}p_{26}p_{36} -p_{12}p_{14}p_{25}p_{45} -p_{12}p_{14}p_{26}p_{46} -4p_{13}^{4}\\
+&+p_{13}^{2}p_{15}^{2} +p_{13}^{2}p_{23}^{2} +3p_{13}^{2}p_{24}^{2} -4p_{13}^{2}p_{25}^{2}\\
+&-10p_{13}^{2}p_{34}^{2} +23p_{13}^{2}p_{35}^{2} -p_{13}^{2}p_{46}^{2} +p_{13}^{2}p_{56}^{2}\\
+&-p_{13}p_{14}p_{36}p_{46} +p_{13}p_{15}p_{36}p_{56} -p_{14}^{4} +2p_{14}^{2}p_{16}^{2}\\
+&-p_{14}^{2}p_{24}^{2} +p_{14}^{2}p_{26}^{2} +p_{14}^{2}p_{36}^{2} +5p_{14}^{2}p_{45}^{2}\\
+&+2p_{14}^{2}p_{56}^{2} -p_{14}p_{15}p_{46}p_{56} -3p_{15}^{4} -p_{15}^{2}p_{16}^{2}\\
+&+3p_{15}^{2}p_{25}^{2} -p_{15}^{2}p_{26}^{2} +2p_{15}^{2}p_{35}^{2} -3p_{15}^{2}p_{45}^{2}\\
+&-2p_{15}^{2}p_{46}^{2} -2p_{16}^{4} +p_{16}^{2}p_{36}^{2} -3p_{16}^{2}p_{46}^{2}\\
+&+5p_{16}^{2}p_{56}^{2} -2p_{23}^{4} +2p_{23}^{2}p_{24}^{2} -2p_{23}^{2}p_{25}^{2}\\
+&+p_{23}^{2}p_{35}^{2} +p_{23}^{2}p_{45}^{2} -3p_{23}^{2}p_{46}^{2} +2p_{23}^{2}p_{56}^{2}\\
+&-p_{23}p_{24}p_{36}p_{46} +p_{23}p_{25}p_{36}p_{56} +p_{24}^{4} -p_{24}^{2}p_{25}^{2}\\
+&+2p_{24}^{2}p_{26}^{2} +2p_{24}^{2}p_{34}^{2} +2p_{24}^{2}p_{45}^{2} +2p_{24}^{2}p_{56}^{2}\\
+&-4p_{25}^{4} -2p_{25}^{2}p_{26}^{2} -p_{25}^{2}p_{35}^{2} +p_{25}^{2}p_{36}^{2}\\
+&-2p_{25}^{2}p_{45}^{2} -2p_{25}^{2}p_{46}^{2} -p_{25}^{2}p_{56}^{2} -p_{26}^{4}\\
+&+p_{26}^{2}p_{36}^{2} -p_{26}^{2}p_{46}^{2} +p_{26}^{2}p_{56}^{2} +2p_{34}^{4}\\
+&+p_{34}^{2}p_{36}^{2} -4p_{35}^{4} -2p_{35}^{2}p_{36}^{2} -p_{35}^{2}p_{46}^{2}\\
+&-p_{36}^{2}p_{56}^{2} -2p_{45}^{2}p_{46}^{2} +p_{45}^{2}p_{56}^{2} +4p_{46}^{4}\\
+&-p_{46}^{2}p_{56}^{2} -3p_{56}^{4}.
+\end{align*}
+\subsection*{Term 2: pure square}
+\begin{align*}
+A_{2}&=-\left\langle 2606570,421936332,546854758,347021840,035347050,635402289,159368963,398120288\right\rangle,\\
+B_{2}&=\left\langle 1506094,938104260,770808834,493600814,114485368,765307355,450170009,396513808\right\rangle.
+\end{align*}
+\begin{align*}
+f_{2}(p)={}&-16p_{12}^{4} +5p_{12}^{2}p_{13}^{2} -13p_{12}^{2}p_{14}^{2} +30p_{12}^{2}p_{15}^{2}\\
+&+9p_{12}^{2}p_{23}^{2} -26p_{12}^{2}p_{24}^{2} +46p_{12}^{2}p_{25}^{2} +9p_{12}^{2}p_{34}^{2}\\
+&-21p_{12}^{2}p_{35}^{2} -p_{12}^{2}p_{36}^{2} -p_{12}^{2}p_{45}^{2} -p_{12}^{2}p_{46}^{2}\\
+&-3p_{12}^{2}p_{56}^{2} -6p_{12}p_{13}p_{24}p_{34} +6p_{12}p_{13}p_{25}p_{35} -p_{12}p_{13}p_{26}p_{36}\\
+&-6p_{12}p_{14}p_{25}p_{45} -p_{12}p_{14}p_{26}p_{46} -6p_{13}^{4} +2p_{13}^{2}p_{15}^{2}\\
+&+p_{13}^{2}p_{16}^{2} +p_{13}^{2}p_{23}^{2} +7p_{13}^{2}p_{24}^{2} -9p_{13}^{2}p_{25}^{2}\\
+&+p_{13}^{2}p_{26}^{2} -24p_{13}^{2}p_{34}^{2} +38p_{13}^{2}p_{35}^{2} -3p_{13}^{2}p_{46}^{2}\\
+&+2p_{13}^{2}p_{56}^{2} -p_{13}p_{14}p_{35}p_{45} -2p_{13}p_{14}p_{36}p_{46} +p_{13}p_{15}p_{36}p_{56}\\
+&-2p_{14}^{4} +5p_{14}^{2}p_{16}^{2} -2p_{14}^{2}p_{24}^{2} +2p_{14}^{2}p_{26}^{2}\\
+&+2p_{14}^{2}p_{36}^{2} +10p_{14}^{2}p_{45}^{2} +3p_{14}^{2}p_{56}^{2} -p_{14}p_{15}p_{46}p_{56}\\
+&-6p_{15}^{4} -2p_{15}^{2}p_{16}^{2} +5p_{15}^{2}p_{25}^{2} -p_{15}^{2}p_{26}^{2}\\
+&+4p_{15}^{2}p_{35}^{2} -p_{15}^{2}p_{36}^{2} -6p_{15}^{2}p_{45}^{2} -4p_{15}^{2}p_{46}^{2}\\
+&-p_{15}^{2}p_{56}^{2} -3p_{16}^{4} +p_{16}^{2}p_{26}^{2} +p_{16}^{2}p_{36}^{2}\\
+&-5p_{16}^{2}p_{46}^{2} +10p_{16}^{2}p_{56}^{2} -4p_{23}^{4} +3p_{23}^{2}p_{24}^{2}\\
+&-3p_{23}^{2}p_{25}^{2} +p_{23}^{2}p_{26}^{2} +2p_{23}^{2}p_{35}^{2} +p_{23}^{2}p_{45}^{2}\\
+&-5p_{23}^{2}p_{46}^{2} +5p_{23}^{2}p_{56}^{2} +p_{23}p_{24}p_{35}p_{45} -2p_{23}p_{24}p_{36}p_{46}\\
+&+2p_{23}p_{25}p_{36}p_{56} +2p_{24}^{4} -p_{24}^{2}p_{25}^{2} +5p_{24}^{2}p_{26}^{2}\\
+&+3p_{24}^{2}p_{34}^{2} -p_{24}^{2}p_{36}^{2} +4p_{24}^{2}p_{45}^{2} +p_{24}^{2}p_{46}^{2}\\
+&+4p_{24}^{2}p_{56}^{2} -p_{24}p_{25}p_{46}p_{56} -8p_{25}^{4} -4p_{25}^{2}p_{26}^{2}\\
+&-p_{25}^{2}p_{35}^{2} +p_{25}^{2}p_{36}^{2} -3p_{25}^{2}p_{45}^{2} -5p_{25}^{2}p_{46}^{2}\\
+&-2p_{25}^{2}p_{56}^{2} -p_{26}^{4} +p_{26}^{2}p_{36}^{2} -2p_{26}^{2}p_{46}^{2}\\
+&+3p_{26}^{2}p_{56}^{2} +4p_{34}^{4} -p_{34}^{2}p_{35}^{2} +3p_{34}^{2}p_{36}^{2}\\
+&-p_{34}^{2}p_{45}^{2} +p_{34}^{2}p_{56}^{2} -7p_{35}^{4} -3p_{35}^{2}p_{36}^{2}\\
+&-2p_{35}^{2}p_{46}^{2} -p_{36}^{2}p_{56}^{2} -p_{45}^{4} -3p_{45}^{2}p_{46}^{2}\\
+&+2p_{45}^{2}p_{56}^{2} +7p_{46}^{4} -p_{46}^{2}p_{56}^{2} -6p_{56}^{4}.
+\end{align*}
+\subsection*{Term 3: pure square}
+\begin{align*}
+A_{3}&=-\left\langle 14151011,428631189,849194993,332528697,936895080,489741075,100490559,458448080\right\rangle,\\
+B_{3}&=\left\langle 8185316,347218363,100412583,107133710,636329600,614126955,381221480,552291648\right\rangle.
+\end{align*}
+\begin{align*}
+f_{3}(p)={}&15p_{12}^{3}p_{13} -38p_{12}^{2}p_{24}p_{34} -22p_{12}^{2}p_{25}p_{35} -12p_{12}^{2}p_{26}p_{36}\\
+&+12p_{12}p_{13}^{3} -34p_{12}p_{13}p_{14}^{2} +6p_{12}p_{13}p_{15}^{2} -26p_{12}p_{13}p_{23}^{2}\\
+&+34p_{12}p_{13}p_{24}^{2} +10p_{12}p_{13}p_{25}^{2} +2p_{12}p_{13}p_{26}^{2} +40p_{12}p_{13}p_{34}^{2}\\
+&+8p_{12}p_{13}p_{35}^{2} +2p_{12}p_{13}p_{36}^{2} +2p_{12}p_{13}p_{45}^{2} -10p_{12}p_{13}p_{56}^{2}\\
+&+10p_{12}p_{14}p_{35}p_{45} +2p_{12}p_{14}p_{36}p_{46} -2p_{12}p_{15}p_{36}p_{56} -41p_{13}^{2}p_{24}p_{34}\\
+&-19p_{13}^{2}p_{25}p_{35} -11p_{13}^{2}p_{26}p_{36} +2p_{13}p_{14}p_{25}p_{45} +2p_{13}p_{14}p_{26}p_{46}\\
+&-4p_{13}p_{15}p_{26}p_{56} +16p_{14}^{2}p_{24}p_{34} +2p_{14}^{2}p_{25}p_{35} +4p_{14}^{2}p_{26}p_{36}\\
+&+10p_{15}^{2}p_{25}p_{35} +4p_{15}^{2}p_{26}p_{36} +6p_{16}^{2}p_{26}p_{36} +2p_{23}^{2}p_{24}p_{34}\\
+&+4p_{23}^{2}p_{25}p_{35} -2p_{23}^{2}p_{26}p_{36} +4p_{23}p_{24}p_{25}p_{45} +2p_{23}p_{24}p_{26}p_{46}\\
+&+2p_{23}p_{25}p_{26}p_{56} -6p_{23}p_{34}p_{35}p_{45} -6p_{23}p_{34}p_{36}p_{46} +2p_{23}p_{35}p_{36}p_{56}\\
+&+2p_{23}p_{45}p_{46}p_{56} +2p_{24}^{3}p_{34} +4p_{24}^{2}p_{25}p_{35} +6p_{24}^{2}p_{26}p_{36}\\
+&+4p_{24}p_{34}p_{35}^{2} +6p_{24}p_{34}p_{36}^{2} -2p_{24}p_{34}p_{45}^{2} -10p_{24}p_{34}p_{46}^{2}\\
+&+10p_{24}p_{34}p_{56}^{2} +4p_{25}^{3}p_{35} -6p_{25}^{2}p_{26}p_{36} +4p_{25}p_{35}^{3}\\
+&-4p_{25}p_{35}p_{36}^{2} -18p_{25}p_{35}p_{45}^{2} +12p_{25}p_{35}p_{46}^{2} -2p_{25}p_{35}p_{56}^{2}\\
+&+6p_{26}^{3}p_{36} +4p_{26}p_{36}^{3} -20p_{26}p_{36}p_{46}^{2} +4p_{26}p_{36}p_{56}^{2}.
+\end{align*}
+\subsection*{Term 4: pure square}
+\begin{align*}
+A_{4}&=-\left\langle 2,568919806,543447099,072707587,903791301,003960112,452791650,334140586,178888608\right\rangle,\\
+B_{4}&=\left\langle 1,483252738,483020961,289477659,571581622,218481182,236778153,490293663,198483920\right\rangle.
+\end{align*}
+\begin{align*}
+f_{4}(p)={}&p_{12}^{2}p_{13}p_{24} +p_{12}p_{13}^{2}p_{34} +5p_{12}p_{13}p_{15}p_{45} +p_{12}p_{13}p_{16}p_{46}\\
+&+2p_{12}p_{14}^{2}p_{34} +2p_{12}p_{14}p_{15}p_{35} +4p_{12}p_{14}p_{16}p_{36} -4p_{12}p_{23}^{2}p_{34}\\
+&-8p_{12}p_{23}p_{25}p_{45} -4p_{12}p_{23}p_{26}p_{46} -4p_{12}p_{24}p_{25}p_{35} -2p_{12}p_{24}p_{26}p_{36}\\
+&+2p_{12}p_{34}p_{35}^{2} -2p_{13}^{3}p_{24} +2p_{13}p_{14}p_{15}p_{25} +2p_{13}p_{14}p_{16}p_{26}\\
+&+12p_{13}p_{23}p_{35}p_{45} +4p_{13}p_{23}p_{36}p_{46} +2p_{13}p_{24}p_{25}^{2} -6p_{13}p_{24}p_{35}^{2}\\
+&-2p_{13}p_{24}p_{36}^{2} -2p_{13}p_{24}p_{45}^{2} +2p_{13}p_{25}p_{46}p_{56} +4p_{14}p_{24}p_{35}p_{45}\\
+&+4p_{14}p_{24}p_{36}p_{46} -8p_{15}p_{25}p_{35}p_{45} -2p_{15}p_{25}p_{36}p_{46} -8p_{16}p_{26}p_{36}p_{46}.
+\end{align*}
+\subsection*{Term 5: pure square}
+\begin{align*}
+A_{5}&=\left\langle 101126472,303368283,040256315,968694500,169959159,408811786,899409963,775602892\right\rangle,\\
+B_{5}&=-\left\langle 58380384,323910998,371426543,943685078,860681871,038765090,521191787,298566140\right\rangle.
+\end{align*}
+\begin{align*}
+f_{5}(p)={}&-10p_{12}^{3}p_{34} +20p_{12}^{2}p_{13}p_{24} +12p_{12}p_{13}^{2}p_{34} +26p_{12}p_{13}p_{15}p_{45}\\
+&+22p_{12}p_{13}p_{16}p_{46} +4p_{12}p_{14}^{2}p_{34} +12p_{12}p_{14}p_{15}p_{35} +16p_{12}p_{14}p_{16}p_{36}\\
+&-2p_{12}p_{23}^{2}p_{34} -28p_{12}p_{23}p_{25}p_{45} -24p_{12}p_{23}p_{26}p_{46} -26p_{12}p_{24}p_{25}p_{35}\\
+&-14p_{12}p_{24}p_{26}p_{36} +14p_{12}p_{34}p_{35}^{2} +4p_{12}p_{34}p_{46}^{2} -2p_{12}p_{34}p_{56}^{2}\\
+&-4p_{12}p_{35}p_{46}p_{56} -8p_{13}^{3}p_{24} +10p_{13}p_{14}p_{15}p_{25} +12p_{13}p_{14}p_{16}p_{26}\\
+&-2p_{13}p_{23}^{2}p_{24} +46p_{13}p_{23}p_{35}p_{45} +24p_{13}p_{23}p_{36}p_{46} -2p_{13}p_{24}^{3}\\
+&+12p_{13}p_{24}p_{25}^{2} -4p_{13}p_{24}p_{34}^{2} -24p_{13}p_{24}p_{35}^{2} -6p_{13}p_{24}p_{36}^{2}\\
+&-8p_{13}p_{24}p_{45}^{2} -2p_{13}p_{24}p_{46}^{2} -4p_{13}p_{24}p_{56}^{2} +12p_{13}p_{25}p_{46}p_{56}\\
+&+18p_{14}p_{24}p_{35}p_{45} +20p_{14}p_{24}p_{36}p_{46} -40p_{15}p_{25}p_{35}p_{45} -14p_{15}p_{25}p_{36}p_{46}\\
+&-36p_{16}p_{26}p_{36}p_{46}.
+\end{align*}
+\subsection*{Term 6: triple-determinant multiplier}
+\begin{align*}
+A_{6}&=\left\langle 1,369818186,870014960,525702268,767271455,341741996,032656715,326319974,840812488\right\rangle,\\
+B_{6}&=-\left\langle 790840250,697878507,286089499,566893627,411266023,903352310,940475177,702112440\right\rangle.
+\end{align*}
+\begin{align*}
+f_{6}(p)={}&-p_{12}^{2}p_{45} +2p_{12}p_{14}p_{25} +p_{13}p_{14}p_{35} -p_{14}^{2}p_{45}\\
+&+p_{14}p_{16}p_{56} -p_{23}p_{24}p_{35} +p_{24}^{2}p_{45} -p_{24}p_{26}p_{56}.
+\end{align*}
+\subsection*{Term 7: triple-determinant multiplier}
+\begin{align*}
+A_{7}&=-\left\langle 140811343,330064815,448306132,224683199,111984609,708741756,656593508,047205900\right\rangle,\\
+B_{7}&=\left\langle 81641962,303302913,143168626,316494588,963004336,370069718,395692804,672346524\right\rangle.
+\end{align*}
+\begin{align*}
+f_{7}(p)={}&4p_{12}^{2}p_{45} -8p_{12}p_{14}p_{25} -4p_{13}p_{14}p_{35} +3p_{14}^{2}p_{45}\\
+&-2p_{14}p_{16}p_{56} -2p_{15}^{2}p_{45} -p_{15}p_{16}p_{46} +4p_{23}p_{24}p_{35}\\
+&-3p_{24}^{2}p_{45} +2p_{24}p_{26}p_{56} +2p_{25}^{2}p_{45} +p_{25}p_{26}p_{46}.
+\end{align*}
+\subsection*{Term 8: triple-determinant multiplier}
+\begin{align*}
+A_{8}&=\left\langle 28912553,906041656,428009848,347419665,903128760,428032339,462169636,889312578\right\rangle,\\
+B_{8}&=-\left\langle 16475851,963682390,890005399,832865242,665734776,067951477,849864124,503052198\right\rangle.
+\end{align*}
+\begin{align*}
+f_{8}(p)={}&6p_{12}^{2}p_{45} -12p_{12}p_{14}p_{25} +p_{13}^{2}p_{45} -6p_{13}p_{14}p_{35}\\
+&+5p_{14}^{2}p_{45} -3p_{14}p_{16}p_{56} -3p_{15}^{2}p_{45} -p_{15}p_{16}p_{46}\\
+&-p_{23}^{2}p_{45} +6p_{23}p_{24}p_{35} -5p_{24}^{2}p_{45} +3p_{24}p_{26}p_{56}\\
+&+3p_{25}^{2}p_{45} +p_{25}p_{26}p_{46}.
+\end{align*}
+\subsection*{Term 9: triple-determinant multiplier}
+\begin{align*}
+A_{9}&=\left\langle 36214554,318639242,913474838,288737546,178613459,761819334,563037025,590533926\right\rangle,\\
+B_{9}&=-\left\langle 20814366,666627609,948616997,843142233,046115886,643414415,773134262,963006144\right\rangle.
+\end{align*}
+\begin{align*}
+f_{9}(p)={}&2p_{14}p_{15}^{2} +2p_{14}p_{16}^{2} -2p_{14}p_{24}^{2} -2p_{14}p_{34}^{2}.
+\end{align*}
+\subsection*{Term 10: triple-determinant multiplier}
+\begin{align*}
+A_{10}&=\left\langle 15557221,675807579,228779487,006441976,996843090,415487625,561204845,697782725\right\rangle,\\
+B_{10}&=-\left\langle 8981638,054327305,188618403,508995999,511431485,098999192,024919480,389657329\right\rangle.
+\end{align*}
+\begin{align*}
+f_{10}(p)={}&18p_{12}^{2}p_{14} -4p_{12}p_{23}p_{34} -14p_{12}p_{25}p_{45} -10p_{12}p_{26}p_{46}\\
+&-2p_{13}^{2}p_{14} -8p_{13}p_{23}p_{24} -4p_{14}^{3} -2p_{14}p_{15}^{2}\\
+&-2p_{14}p_{16}^{2} +2p_{14}p_{24}^{2} +6p_{14}p_{25}^{2} +4p_{14}p_{26}^{2}\\
+&-2p_{14}p_{34}^{2} +2p_{14}p_{36}^{2} +2p_{14}p_{45}^{2} +2p_{14}p_{46}^{2}\\
+&-2p_{14}p_{56}^{2} -2p_{15}p_{46}p_{56}.
+\end{align*}
+\subsection*{Term 11: triple-determinant multiplier}
+\begin{align*}
+A_{11}&=-\left\langle 6550688,966666656,588166344,884364487,257386964,213027606,606680709,187240856\right\rangle,\\
+B_{11}&=\left\langle 3790787,620971166,838193409,354113624,330087882,474696345,725665649,262742110\right\rangle.
+\end{align*}
+\begin{align*}
+f_{11}(p)={}&34p_{12}^{2}p_{14} -8p_{12}p_{23}p_{34} -28p_{12}p_{25}p_{45} -20p_{12}p_{26}p_{46}\\
+&-2p_{13}^{2}p_{14} -16p_{13}p_{23}p_{24} -10p_{14}^{3} -2p_{14}p_{15}^{2}\\
+&-4p_{14}p_{16}^{2} +4p_{14}p_{24}^{2} +14p_{14}p_{25}^{2} +8p_{14}p_{26}^{2}\\
+&-4p_{14}p_{34}^{2} +2p_{14}p_{35}^{2} +4p_{14}p_{36}^{2} +2p_{14}p_{45}^{2}\\
+&+2p_{14}p_{46}^{2} -2p_{14}p_{56}^{2} -4p_{15}p_{46}p_{56}.
+\end{align*}
+\subsection*{Term 12: triple-determinant multiplier}
+\begin{align*}
+A_{12}&=\left\langle 715628,112072496,895295235,478213270,841120356,684562943,377235295,033047359\right\rangle,\\
+B_{12}&=-\left\langle 410963,909721089,916197427,562268512,135336826,847294911,788898102,865531975\right\rangle.
+\end{align*}
+\begin{align*}
+f_{12}(p)={}&66p_{12}^{2}p_{14} -14p_{12}p_{23}p_{34} -54p_{12}p_{25}p_{45} -40p_{12}p_{26}p_{46}\\
+&-6p_{13}^{2}p_{14} -32p_{13}p_{23}p_{24} -2p_{13}p_{35}p_{45} -18p_{14}^{3}\\
+&-6p_{14}p_{15}^{2} -10p_{14}p_{16}^{2} +10p_{14}p_{24}^{2} +28p_{14}p_{25}^{2}\\
+&+18p_{14}p_{26}^{2} -8p_{14}p_{34}^{2} +4p_{14}p_{35}^{2} +6p_{14}p_{36}^{2}\\
+&+6p_{14}p_{45}^{2} +6p_{14}p_{46}^{2} -4p_{14}p_{56}^{2} -8p_{15}p_{46}p_{56}.
+\end{align*}
+\subsection*{Term 13: triple-determinant multiplier}
+\begin{align*}
+A_{13}&=\left\langle 55452125,828005552,601706270,249031744,477347928,454974338,889890521,468537736\right\rangle,\\
+B_{13}&=-\left\langle 31961221,302235402,127175650,558652086,449368453,269111467,600283934,769794984\right\rangle.
+\end{align*}
+\begin{align*}
+f_{13}(p)={}&2p_{12}^{2}p_{14} -6p_{12}p_{23}p_{34} -2p_{12}p_{25}p_{45} -2p_{12}p_{26}p_{46}\\
+&-4p_{13}^{2}p_{14} +2p_{13}p_{23}p_{24} +2p_{13}p_{35}p_{45} +2p_{13}p_{36}p_{46}\\
+&+2p_{14}^{3} +2p_{14}p_{15}^{2} +2p_{14}p_{16}^{2} +2p_{14}p_{24}^{2}\\
+&-2p_{14}p_{35}^{2} -2p_{14}p_{36}^{2} -2p_{14}p_{45}^{2} -2p_{14}p_{46}^{2}.
+\end{align*}
+\subsection*{Term 14: triple-determinant multiplier}
+\begin{align*}
+A_{14}&=-\left\langle 18046813,221817293,039876061,822958479,487562012,737747399,430225204,578866056\right\rangle,\\
+B_{14}&=\left\langle 10424407,962535191,288551790,819573886,801813483,813897356,433171579,714846104\right\rangle.
+\end{align*}
+\begin{align*}
+f_{14}(p)={}&p_{12}^{2}p_{14} -19p_{12}p_{23}p_{34} -9p_{12}p_{25}p_{45} -6p_{12}p_{26}p_{46}\\
+&-10p_{13}^{2}p_{14} +4p_{13}p_{23}p_{24} +9p_{13}p_{35}p_{45} +6p_{13}p_{36}p_{46}\\
+&+4p_{14}^{3} +7p_{14}p_{15}^{2} +6p_{14}p_{16}^{2} +5p_{14}p_{24}^{2}\\
+&+2p_{14}p_{25}^{2} -2p_{14}p_{26}^{2} -6p_{14}p_{35}^{2} -4p_{14}p_{36}^{2}\\
+&-4p_{14}p_{45}^{2} -4p_{14}p_{46}^{2}.
+\end{align*}
+\subsection*{Term 15: triple-determinant multiplier}
+\begin{align*}
+A_{15}&=\left\langle 6023341,585063903,756916272,001689627,192775945,880369692,934477999,935270553\right\rangle,\\
+B_{15}&=-\left\langle 3459326,367981957,420139028,155297345,658861270,265953130,380809589,220113931\right\rangle.
+\end{align*}
+\begin{align*}
+f_{15}(p)={}&8p_{12}^{2}p_{14} -36p_{12}p_{23}p_{34} -18p_{12}p_{25}p_{45} -12p_{12}p_{26}p_{46}\\
+&-20p_{13}^{2}p_{14} +10p_{13}p_{23}p_{24} +12p_{13}p_{35}p_{45} +10p_{13}p_{36}p_{46}\\
+&+6p_{14}^{3} +14p_{14}p_{15}^{2} +10p_{14}p_{16}^{2} +10p_{14}p_{24}^{2}\\
+&+4p_{14}p_{25}^{2} -4p_{14}p_{26}^{2} -10p_{14}p_{35}^{2} -10p_{14}p_{36}^{2}\\
+&-6p_{14}p_{45}^{2} -6p_{14}p_{46}^{2} -2p_{15}p_{46}p_{56}.
+\end{align*}
+\subsection*{Term 16: triple-determinant multiplier}
+\begin{align*}
+A_{16}&=-\left\langle 825159,714196993,867669062,985044330,486601365,971787347,538372800,943367728\right\rangle,\\
+B_{16}&=\left\langle 490901,994581929,759001139,787655354,839060573,783587493,092914415,644812248\right\rangle.
+\end{align*}
+\begin{align*}
+f_{16}(p)={}&22p_{12}^{2}p_{14} -72p_{12}p_{23}p_{34} -36p_{12}p_{25}p_{45} -26p_{12}p_{26}p_{46}\\
+&-40p_{13}^{2}p_{14} +18p_{13}p_{23}p_{24} +24p_{13}p_{35}p_{45} +22p_{13}p_{36}p_{46}\\
+&+12p_{14}^{3} +26p_{14}p_{15}^{2} +20p_{14}p_{16}^{2} +18p_{14}p_{24}^{2}\\
+&+6p_{14}p_{25}^{2} -6p_{14}p_{26}^{2} -2p_{14}p_{34}^{2} -20p_{14}p_{35}^{2}\\
+&-20p_{14}p_{36}^{2} -14p_{14}p_{45}^{2} -12p_{14}p_{46}^{2} -4p_{15}p_{46}p_{56}.
+\end{align*}
+\subsection*{Term 17: triple-determinant multiplier}
+\begin{align*}
+A_{17}&=-\left\langle 3,724771381,840018241,584492043,388816085,999580034,528814049,926611250,293675492\right\rangle,\\
+B_{17}&=\left\langle 2,153482193,299017048,555062712,753803084,425177254,727893844,750577526,779795340\right\rangle.
+\end{align*}
+\begin{align*}
+f_{17}(p)={}&p_{12}p_{13}p_{14} -p_{12}p_{23}p_{24} +p_{13}p_{23}p_{34} -p_{14}p_{24}p_{34}.
+\end{align*}
+\subsection*{Term 18: triple-determinant multiplier}
+\begin{align*}
+A_{18}&=\left\langle 1,281991861,677132180,006738150,586322619,024657835,053234990,493624094,532047916\right\rangle,\\
+B_{18}&=-\left\langle 738659237,310269613,429217499,938119247,342962616,880327431,273066345,166313660\right\rangle.
+\end{align*}
+\begin{align*}
+f_{18}(p)={}&2p_{12}p_{13}p_{14} -2p_{12}p_{23}p_{24} +p_{13}p_{23}p_{34} -p_{13}p_{25}p_{45}\\
+&-p_{13}p_{26}p_{46} -p_{14}p_{24}p_{34} +p_{14}p_{25}p_{35} +p_{14}p_{26}p_{36}.
+\end{align*}
+\subsection*{Term 19: triple-determinant multiplier}
+\[c_{19}=1.\]
+\begin{align*}
+f_{19}(p)={}&2p_{12}p_{34}p_{56} -p_{12}p_{35}p_{46} -p_{13}p_{24}p_{56} -p_{13}p_{25}p_{46}\\
+&+3p_{14}p_{25}p_{36}.
+\end{align*}
+\endgroup
+\end{document}

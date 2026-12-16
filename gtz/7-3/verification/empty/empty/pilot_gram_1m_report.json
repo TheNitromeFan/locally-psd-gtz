@@ -1,0 +1,23 @@
+{
+"queue_policy":"bfs",
+"scope":"Exact integer interval diagnostic for strict empty-family counterexamples; four endpoint neighborhoods and pivot Gram tests exclude whole boxes; unresolved frontier is retained",
+"domain":"full canonical max-volume chamber",
+"propagation_passes":3,
+"branch_policy":"widest",
+"smallest_local_radius":"1/256",
+"local_centers":45,
+"local_pruned":0,
+"gram_prunes":[45789,103656,24640],
+"grid_denominator":65536,
+"initial_boxes":1,
+"visited":1000000,
+"splits":812517,
+"all_pruned":187483,
+"symmetry_order_pruned":0,
+"maxvolume_pruned":9813,
+"unresolved":625035,
+"grid_terminal":0,
+"max_depth":23,
+"seconds":82.7331,
+"constraint_prunes":[3,0,0,0,0,0,0,0,0,15,57,1,622,21,16,0,0,0,1,36,31,5,12,0,0,80,47,6,0,0,0,1242,693,499,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,22,1,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,126]
+}

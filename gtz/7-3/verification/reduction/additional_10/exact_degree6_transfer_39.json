@@ -1,0 +1,132 @@
+{
+  "format": "gtz733_degree6_transfer_v1",
+  "representative": 39,
+  "marked": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "source_file": "exact_degree6_branch_35.json",
+  "source_sha256": "caeaea8a7fa6fad01257f08026ff2a8f9b115eb170b47e8694d7b3bbaa46d830",
+  "bound": {
+    "positive_numerator": 44308468444226400,
+    "loss_numerator": 22913539165481136,
+    "gap_numerator": 21394929278745264,
+    "denominator": 12000000000000000000,
+    "invalid_terms": [
+      {
+        "term_index": 18,
+        "permutation_index": 0,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 216,
+        "trace_numerator": 24922377541548,
+        "loss_numerator": 5383233548974368
+      },
+      {
+        "term_index": 18,
+        "permutation_index": 1,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 216,
+        "trace_numerator": 24922377541548,
+        "loss_numerator": 5383233548974368
+      },
+      {
+        "term_index": 18,
+        "permutation_index": 6,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 216,
+        "trace_numerator": 24922377541548,
+        "loss_numerator": 5383233548974368
+      },
+      {
+        "term_index": 18,
+        "permutation_index": 7,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 216,
+        "trace_numerator": 24922377541548,
+        "loss_numerator": 5383233548974368
+      },
+      {
+        "term_index": 61,
+        "permutation_index": 0,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 11,
+        "trace_numerator": 31377385672356,
+        "loss_numerator": 345151242395916
+      },
+      {
+        "term_index": 61,
+        "permutation_index": 1,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 11,
+        "trace_numerator": 31377385672356,
+        "loss_numerator": 345151242395916
+      },
+      {
+        "term_index": 61,
+        "permutation_index": 6,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 11,
+        "trace_numerator": 31377385672356,
+        "loss_numerator": 345151242395916
+      },
+      {
+        "term_index": 61,
+        "permutation_index": 7,
+        "mapped_subset": [
+          0,
+          1,
+          4
+        ],
+        "negative_generator_bound": 11,
+        "trace_numerator": 31377385672356,
+        "loss_numerator": 345151242395916
+      }
+    ]
+  }
+}

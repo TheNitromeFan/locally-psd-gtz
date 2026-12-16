@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\spec}{\operatorname{spec}}
+\title{The exact endpoint for the\texorpdfstring{\\}{ }\((6,2,2)\) locally PSD spectral problem}
+\author{A computer-assisted proof with an exact integer certificate}
+\date{November 19, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The least real number \(\tau\) for which \((1,1,1,1,\tau,\tau)\) is
+the spectrum of a real symmetric \(6\times6\) matrix with all principal
+\(2\times2\) blocks positive semidefinite is \(-2/3\). A simple exact
+matrix attains this value. The global lower bound is proved by an exact
+degree-six polynomial certificate in fifteen variables. Two independently
+written integer checkers verify all 38,760 possible coefficients: 34,793
+are negative and 3,967 are exactly zero. The certificate data are part of
+the proof. Numerical experiments with 200 initializations independently
+support the endpoint, but are not used in the proof.
+\end{abstract}
+
+\section{Statement and attainment}
+Let \(S^{6,2}\) denote the real symmetric \(6\times6\) matrices whose
+principal submatrices of order at most two are positive semidefinite.
+\begin{theorem}\label{thm:main}
+There exists \(A\in S^{6,2}\) with spectrum \((1,1,1,1,\tau,\tau)\)
+if and only if
+\[
+\boxed{\tau\ge-\frac23.}
+\]
+\end{theorem}
+Set
+\begin{equation}\label{eq:V}
+V=\begin{pmatrix}
+\sqrt3&0\\ \sqrt3&0\\ 0&\sqrt3\\ 0&\sqrt3\\
+\sqrt2&\sqrt2\\ \sqrt2&-\sqrt2
+\end{pmatrix},\qquad A_0=I_6-\frac16VV^\top.
+\end{equation}
+Since \(V^\top V=10I_2\), the nonzero eigenvalues of \(VV^\top\)
+are \(10,10\). Therefore
+\[\spec(A_0)=(1,1,1,1,-2/3,-2/3).\]
+Writing \(s=1/\sqrt6\), the matrix is
+\begin{equation}\label{eq:A}
+A_0=\begin{pmatrix}
+\frac12&-\frac12&0&0&-s&-s\\
+-\frac12&\frac12&0&0&-s&-s\\
+0&0&\frac12&-\frac12&-s&s\\
+0&0&-\frac12&\frac12&-s&s\\
+-s&-s&-s&-s&\frac13&0\\
+-s&-s&s&s&0&\frac13
+\end{pmatrix}.
+\end{equation}
+All diagonal entries are positive. Among the fifteen principal minors
+of order two, the five nonzero ones are
+\[
+\det A_0[13]=\det A_0[14]=\det A_0[23]=\det A_0[24]=\frac14,
+\qquad \det A_0[56]=\frac19.
+\]
+The remaining ten vanish. Thus \(A_0\in S^{6,2}\).
+
+For \(-2/3\le\tau\le1\), set
+\[
+A_\tau=cA_0+(1-c)I_6,\qquad c=\frac{3(1-\tau)}5\in[0,1].
+\]
+Every principal pair block is PSD, and
+\(\spec(A_\tau)=(1,1,1,1,\tau,\tau)\). For \(\tau\ge1\), a
+diagonal matrix with that spectrum is PSD. This proves sufficiency.
+
+\section{Strict interpolation reduces the lower bound to the endpoint}
+Every real symmetric matrix with spectrum \((1,1,1,1,\tau,\tau)\),
+where \(\tau<1\), has the form
+\[
+A=I_6-(1-\tau)P,\qquad P=P^\top=P^2,\quad \operatorname{tr}P=2.
+\]
+Suppose such an \(A\) is locally PSD and \(\tau<-2/3\). Then
+\[
+c=\frac5{3(1-\tau)}\in(0,1),\qquad
+B=cA+(1-c)I_6=I_6-\frac53P.
+\]
+For every pair \(e\),
+\[ B[e]=cA[e]+(1-c)I_2\succ0. \]
+It is therefore enough to exclude strict local positive definiteness at
+this endpoint. The attaining matrix is consistent with this obstruction
+because ten of its pair blocks are singular.
+
+\section{Pl\"ucker coordinates and the endpoint minor map}
+Write \(P=UU^\top\), where \(U\in\R^{6\times2}\) and
+\(U^\top U=I_2\). Let \(u_i^\top\) be row \(i\) of \(U\), and put
+\[
+x_{ij}=\det(u_i,u_j),\qquad y_{ij}=x_{ij}^2\quad(i<j).
+\]
+Extend \(x_{ji}=-x_{ij}\), \(x_{ii}=0\), and \(y_{ji}=y_{ij}\).
+Cauchy--Binet and \(\sum_j u_ju_j^\top=I_2\) give
+\[
+\sum_{i<j}y_{ij}=1,\qquad
+\sum_{j\ne i}y_{ij}=\|u_i\|^2.
+\]
+For the latter identity, write \(\det(u_i,u_j)=u_i^\top Ju_j\),
+where \(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\),
+and sum the squares over \(j\).
+
+Use lexicographic edge and quadruple orders
+\[
+\E=\binom{[6]}2=(12,13,14,15,16,23,24,25,26,34,35,36,45,46,56),
+\qquad \Q=\binom{[6]}4.
+\]
+For \(a>0\), the determinant of the pair block of
+\(I_6-(1+a)P\) at \(e=\{i,j\}\) is
+\begin{align*}
+\ell_e(a)
+&=1-(1+a)(\|u_i\|^2+\|u_j\|^2)+(1+a)^2y_{ij}\\
+&=a^2y_e-a\sum_{|e\cap f|=1}y_f+
+                  \sum_{e\cap f=\varnothing}y_f.
+\end{align*}
+At \(a=2/3\), define
+\begin{equation}\label{eq:NT}
+N_{ef}=\begin{cases}4&e=f,\\-6&|e\cap f|=1,\\9&e\cap f=\varnothing,
+\end{cases}
+\qquad
+T_{ef}=\begin{cases}37&e=f,\\-3&|e\cap f|=1,\\27&e\cap f=\varnothing.
+\end{cases}
+\end{equation}
+Then
+\begin{equation}\label{eq:inverse}
+Ny=9(\ell_e(2/3))_e,\qquad NT=TN=1750I_{15}.
+\end{equation}
+Both inverse products are checked directly using integers in each
+verifier. For an elementary matrix calculation, let \(D\) be adjacency
+of disjoint edges and \(J_{15}\) the all-ones matrix. Counting common
+neighbors gives \(D^2=3I-2D+3J_{15}\) and
+\(DJ_{15}=J_{15}D=6J_{15}\). Since
+\[
+N=10I+15D-6J_{15},\qquad T=40I+30D-3J_{15},
+\]
+their product is \(1750I\).
+
+Under strict local positive definiteness, all \(\ell_e(2/3)>0\).
+Consequently
+\begin{equation}\label{eq:w}
+w:=\frac{Ny}{1750}>0,\qquad y=Tw.
+\end{equation}
+The normalization is \(\sum_e w_e=1/175\), because every row and
+column of \(T\) sums to \(175\); the homogeneous certificate does not
+need this additional equation.
+
+\subsection*{Zero coordinates must be allowed}
+The matrix \(T\) has negative entries. Therefore \(w>0\) does not
+imply \(y>0\), and no nonvanishing assumption on the Pl\"ucker
+coordinates is made. Sign each nonzero row \(u_i\) so that its angle
+lies in a fixed half-open interval of length \(\pi\), then sort the
+angles nondecreasingly. Place any zero rows arbitrarily. Ordered angle
+differences lie in \([0,\pi)\), hence
+\[x_{ij}\ge0\quad(i<j).\]
+Coincident directions and zero rows give zero determinants and cause
+no difficulty. Signed permutations preserve local positive definiteness
+by orthogonal congruence. Squaring removes the row signs, and edge
+permutations preserve the intersection-defined matrices \(N,T\), so
+\eqref{eq:w} remains valid after this operation.
+
+For \(Q=(i,j,k,l)\), \(i<j<k<l\), the Pl\"ucker relation is
+\[x_{ik}x_{jl}=x_{ij}x_{kl}+x_{il}x_{jk}.\]
+Define
+\begin{align}
+H_Q(y)&=y_{ik}y_{jl}-y_{ij}y_{kl}-y_{il}y_{jk},\label{eq:H}\\
+F_Q(y)&=H_Q(y)^2-4y_{ij}y_{kl}y_{il}y_{jk}.\label{eq:F}
+\end{align}
+Squaring the Pl\"ucker relation gives the necessary conditions
+\begin{equation}\label{eq:HF}
+H_Q(y)=2x_{ij}x_{kl}x_{il}x_{jk}\ge0,\qquad F_Q(y)=0.
+\end{equation}
+Only these necessary implications are used. No converse to the squared
+relations, strict positivity of \(H_Q\), or entrywise positivity of
+\(T\) is required.
+
+\section{The exact sextic certificate}
+The file \texttt{certificate.json} supplies fifteen homogeneous
+degree-four polynomials \(\Lambda_Q(w)\) with nonnegative integer
+coefficients and fifteen homogeneous degree-two polynomials \(R_Q(w)\)
+with arbitrary integer coefficients. Define
+\begin{equation}\label{eq:certificate}
+\Phi(w)=\sum_{Q\in\Q}\Lambda_Q(w)H_Q(Tw)
+       +\sum_{Q\in\Q}R_Q(w)F_Q(Tw).
+\end{equation}
+Full exact expansion yields the following counts:
+\[
+\begin{array}{lr}
+\toprule
+\text{Quantity}&\text{Count}\\\midrule
+\text{Variables}&15\\
+\text{Total degree}&6\\
+\text{Positive monomial terms in all }\Lambda_Q&2,400\\
+\text{Signed monomial terms in all }R_Q&1,545\\
+\text{Possible sextic monomials }\binom{20}{6}&38,760\\
+\text{Strictly negative coefficients of }\Phi&34,793\\
+\text{Exactly zero coefficients of }\Phi&3,967\\
+\text{Positive coefficients of }\Phi&0\\\bottomrule
+\end{array}
+\]
+Every monomial is touched during expansion, so the zeros are exact
+cancellations. It follows that \(\Phi(w)<0\) whenever all fifteen
+coordinates of \(w\) are positive. But \eqref{eq:HF} gives
+\[
+\Phi(w)=\sum_Q\Lambda_Q(w)H_Q(y)\ge0.
+\]
+This contradiction excludes strict local positive definiteness of
+\(I_6-\frac53P\). Strict interpolation proves \(\tau\ge-2/3\), and
+the attaining construction completes Theorem~\ref{thm:main}.
+
+The proof is computer assisted: the complete finite coefficient data
+are essential. The PDF alone is not the entire certificate. The exact
+integer checks are independent of all numerical solver tolerances and
+of the symmetry used in discovery.
+
+\subsection*{Boundary consistency}
+Take the rows of \(V\) in the order \((1,2,5,3,4,6)\) and reverse
+the sign of the last row. Their angles become
+\(0,0,\pi/4,\pi/2,\pi/2,3\pi/4\). The ordered Pl\"ucker
+coordinates are nonnegative; \(x_{12}=x_{45}=0\). In this ordering,
+\[
+y=\frac1{100}(0,6,9,9,6,6,9,9,6,6,6,16,0,6,6)
+\]
+and
+\[
+w=\frac{9e_{14}+9e_{15}+9e_{24}+9e_{25}+4e_{36}}{7000}.
+\]
+The independent checker verifies \(H_Q(Tw)\ge0\), \(F_Q(Tw)=0\),
+and \(\Phi(w)=0\), using an integer multiple of this point and
+homogeneity. Some \(H_Q\) vanish here. The argument does not require
+each \(\Lambda_Q\) to vanish separately.
+
+\section{Connection to Problem 5.6}
+The minors of \(U=V/\sqrt{10}\) give real Pl\"ucker coordinates
+with \(\sum x_{ij}^2=1\). For any \(U\) with orthonormal columns,
+the order-one and order-two expressions in Problem 5.6 are respectively
+\begin{align*}
+\sum_e y_e\tau^{|e\cap\{i\}|}
+ &=1-(1-\tau)\|u_i\|^2=A_{ii},\\
+\sum_e y_e\tau^{|e\cap\{i,j\}|}
+ &=1-(1-\tau)(\|u_i\|^2+\|u_j\|^2)+(1-\tau)^2y_{ij}
+ =\det A[ij],
+\end{align*}
+where \(A=I_6-(1-\tau)UU^\top\).
+
+Conversely, normalized real Pl\"ucker coordinates arise as these
+minors. Choose \(x_{pq}\ne0\) and let row \(i\) of a real matrix
+\(C\) be \((x_{pi},x_{qi}/x_{pq})\). The Pl\"ucker relations give
+\(\det C[ij]=x_{ij}\). Hence \(C\) has rank two and
+\(\det(C^\top C)=\sum x_{ij}^2=1\). The matrix
+\(U=C(C^\top C)^{-1/2}\) has orthonormal columns and the same minors,
+because the right-hand factor has determinant one. Thus the stated
+spectral result gives exactly the minimum in Problem 5.6.
+
+\section{The sharp six-vector inequality}
+An equivalent consequence is
+\begin{equation}\label{eq:complex}
+\boxed{\max_{i<j}\bigl(|z_i|+|z_j|+|z_i+z_j|\bigr)
+\ge\frac35\sum_{i=1}^6|z_i|,\qquad
+z_i\in\C,\quad\sum_{i=1}^6z_i=0.}
+\end{equation}
+Indeed, if \(S=\sum|z_i|>0\), choose complex square roots
+\(v_i^2=z_i\) and use rows
+\(u_i^\top=\sqrt{2/S}(\Re v_i,\Im v_i)\). The zero-sum condition
+gives \(U^\top U=I_2\). The pairwise eigenvalue formula is
+\[
+\lambda_{\max}((UU^\top)[ij])
+=\frac{|z_i|+|z_j|+|z_i+z_j|}{S}.
+\]
+The strict endpoint obstruction implies that at least one such
+eigenvalue is at least \(3/5\). If \(S=0\), the claim is immediate.
+Equality is attained at
+\[(z_1,\ldots,z_6)=(3,3,4i,-3,-3,-4i),\]
+whose total modulus is \(20\) and maximum pair perimeter is \(12\).
+This proves the \(n=6\) case of the even-index rectangle conjecture,
+Conjecture 5.4 in version 3 of \cite{ABDLR}. No uniqueness assertion or
+claim for all larger even indices is made.
+
+\section{Discovery, numerical results, and reproduction}
+The independent numerical experiment minimizes
+\[
+\rho=\max_{i<j}\lambda_{\max}(U[ij,:]^\top U[ij,:]),
+\qquad U^\top U=I_2,
+\]
+using SLSQP with analytic derivatives and 200 Gaussian QR initializations.
+All 200 runs met the numerical constraints to
+\(10^{-8}\). Their objective values ranged from
+\(0.5999999999999711\) to \(0.6000000000000568\), consistent with
+\(\rho=3/5\) and \(\tau=1-1/\rho=-2/3\). This experiment is
+evidence separate from the exact proof.
+
+The certificate was discovered by linear programming in monomial
+coefficients, with the twelve dihedral symmetries of six cyclic labels.
+At total degree six, the reduced coefficient matrix has 3,408 rows and
+4,293 nonnegative split variables. The solution selected 221 inequality
+multiplier orbits and 148 identity multiplier orbits. Exact reconstruction
+used a \(368\times369\) integer kernel system and modular arithmetic
+with rational reconstruction. The exported primitive coefficient vector
+has between 1,141 and 1,147 digits per entry. These are properties of the
+certificate found, not claims of minimal degree, support, or coefficient size.
+
+The \texttt{verification/} directory contains \texttt{certificate.json}
+and three checkers that use only Python's standard library. To run them
+all, use \texttt{python verify\_all.py} from that directory.
+To run the checks separately, use
+\begin{verbatim}
+python verify_certificate.py
+python verify_certificate_independent.py
+python verify_attainment.py
+\end{verbatim}
+The first two independently build and expand \eqref{eq:certificate}.
+One represents monomials as sorted variable-index tuples; the other
+packs exponent vectors in base 16. The construction checker uses exact
+rational arithmetic in \(\mathbb Q(\sqrt6)\), checks
+\((6A_0)^2-2(6A_0)-24I=0\) and the trace to recover the spectrum,
+and checks all principal pair minors.
+
+The SHA-256 digest of the coefficient data is
+\begin{center}\small\texttt{05121a32aa4d58970a14afd76d99502559366e0edf3c7153588c03b9c5f5bcc4}.\end{center}
+
+\begin{thebibliography}{1}
+\bibitem{ABDLR}
+J.~Acevedo, G.~Blekherman, S.~Debus, S.~Lee, and C.~Riener,
+\emph{Eigenvalues of locally positive semidefinite matrices:
+Non-convexity and Geometry}, arXiv:2608.15444v3 (2026), Conjecture 5.4.
+\url{https://arxiv.org/abs/2608.15444}.
+\end{thebibliography}
+\end{document}
