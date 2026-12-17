@@ -4,18 +4,22 @@ This repository contains computer-assisted proofs of four sharp spectral bounds 
 
 Each case pairs a written proof with executable checks. The papers explain why the finite calculations suffice. The verifiers check the constructions and certificates with exact arithmetic. Numerical optimization, linear programming (LP) and sum-of-squares (SOS) relaxations helped find the certificates.
 
-A companion paper, expected to appear on arXiv soon, will link to this repository.
+## Companion paper
+
+Jose Acevedo, Grigoriy Blekherman, Sebastian Debus, Seokbin Lee, and Cordian Riener. *[Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ Conjecture](https://arxiv.org/abs/2612.26932)*. arXiv:2612.26932 [math.RA] (2026). [PDF](https://arxiv.org/pdf/2612.26932)
+
+The paper cites this repository as [reference 24](https://arxiv.org/html/2612.26932v1#bib.bib37). The theorem links below refer to the version posted on December 16, 2026.
 
 ## Locally PSD spectra
 
 A real symmetric matrix is $d$-locally PSD if every principal submatrix of order at most $d$ is positive semidefinite. Let $t_{n,d,k}$ be the smallest real $t$ for which a $d$-locally PSD matrix has spectrum consisting of $n-k$ copies of $1$ and $k$ copies of $t$. For each case below, the feasible values are exactly $t\geq t_{n,d,k}$.
 
-| $(n,d,k)$ | $t_{n,d,k}$ | Attaining construction | Certificate or argument | Files |
+| $(n,d,k)$ | $t_{n,d,k}$ | Attaining construction | Certificate or argument | References |
 |---|---|---|---|---|
-| $(5,2,2)$ | $-2/5$ | House | Degree-eight integer certificate with 24,310 coefficients | [Proof](locally-psd/5-2-2/proof.pdf) · [Verification](locally-psd/5-2-2/verification) |
-| $(6,2,2)$ | $-2/3$ | Rectangle | Degree-six integer certificate with 38,760 coefficients | [Proof](locally-psd/6-2-2/proof.pdf) · [Verification](locally-psd/6-2-2/verification) |
-| $(6,3,2)$ | $\sqrt{3}-2$ | Doubled Triangle | Independent degree-eight SOS and degree-six chamber identities | [Proof](locally-psd/6-3-2/proof.pdf) · [Verification](locally-psd/6-3-2/verification) |
-| $(6,3,3)$ | $4\sqrt{5}-9$ | Icosahedral real ETF | Plücker sign patterns, rational transport certificates and a sharp product inequality | [Proof](locally-psd/6-3-3/proof.pdf) · [Verification](locally-psd/6-3-3/verification) |
+| $(5,2,2)$ | $-2/5$ | House | Degree-eight integer certificate with 24,310 coefficients | [Theorem 3.14](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem14) · [Proof](locally-psd/5-2-2/proof.pdf) · [Verification](locally-psd/5-2-2/verification) |
+| $(6,2,2)$ | $-2/3$ | Rectangle | Degree-six integer certificate with 38,760 coefficients | [Theorem 3.15](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem15) · [Proof](locally-psd/6-2-2/proof.pdf) · [Verification](locally-psd/6-2-2/verification) |
+| $(6,3,2)$ | $\sqrt{3}-2$ | Doubled Triangle | Independent degree-eight SOS and degree-six chamber identities | [Theorem 3.16](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem16) · [Proof](locally-psd/6-3-2/proof.pdf) · [Verification](locally-psd/6-3-2/verification) |
+| $(6,3,3)$ | $4\sqrt{5}-9$ | Icosahedral real ETF | Plücker sign patterns, rational transport certificates and a sharp product inequality | [Theorem 3.17](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem17) · [Proof](locally-psd/6-3-3/proof.pdf) · [Verification](locally-psd/6-3-3/verification) |
 
 The House and Rectangle describe the polygons traced by the complex edge vectors in the two $d=2$ cases. The Icosahedral real equiangular tight frame (ETF) consists of six unit vectors, one along each axis through a pair of opposite icosahedron vertices. Every pair has absolute inner product $1/\sqrt{5}$.
 
@@ -27,10 +31,10 @@ Let $U$ be a real $k\times n$ matrix with orthonormal rows. The conjecture asks 
 
 The proofs and verification scripts use the transposed convention. Selecting rows of $U^\top$ gives the transpose of the selected column block $U_S$, which has the same singular values.
 
-| $(n,k)$ | Guaranteed smallest singular value | Proof and certificates |
+| $(n,k)$ | Guaranteed smallest singular value | References |
 |---|---|---|
-| $(6,3)$ | $1/\sqrt{6}$ | [Proof](gtz/6-3/proof.pdf) · [Verification](gtz/6-3/verification) |
-| $(7,3)$ | $1/\sqrt{7}$ | [Proof](gtz/7-3/proof.pdf) · [Supporting lemmas](gtz/7-3/supplements) · [Verification](gtz/7-3/verification) |
+| $(6,3)$ | $1/\sqrt{6}$ | [Theorem 3.30](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem30) · [Proof](gtz/6-3/proof.pdf) · [Verification](gtz/6-3/verification) |
+| $(7,3)$ | $1/\sqrt{7}$ | [Theorem 3.31](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem31) · [Proof](gtz/7-3/proof.pdf) · [Supporting lemmas](gtz/7-3/supplements) · [Verification](gtz/7-3/verification) |
 | $(7,4)$ | $1/\sqrt{7}$ | Follows from $(7,3)$ by complementary column selection |
 
 For **six columns**, rational linear certificates exclude 192 of 194 symmetry classes of possible counterexamples. Polynomial certificates of degrees six and ten exclude the other two.
